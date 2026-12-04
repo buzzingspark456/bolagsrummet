@@ -7,6 +7,7 @@ import { siteConfig } from '@/lib/siteConfig';
 export const metadata: Metadata = {
   title: 'Prenumerera på nyhetsbrevet',
   description: `Få de viktigaste nyheterna från ${siteConfig.displayName} direkt i inkorgen.`,
+  alternates: { canonical: '/anmalan' },
 };
 
 export default function SignupPage() {

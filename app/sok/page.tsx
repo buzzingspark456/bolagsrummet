@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: 'Sök i nyhetsarkivet',
   description:
     'Sök bland svenska nyheter, skatteguider, tester av bokföringsprogram och företagande.',
+  robots: { index: false, follow: true },
 };
 
 export default async function SearchPage({

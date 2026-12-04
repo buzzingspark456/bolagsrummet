@@ -6,6 +6,7 @@ import { Megaphone, CheckCircle2, Mail, ArrowRight } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Annonsera & Partnerinnehåll',
   description: `Nå svenska företagsledare, ägarledda bolag och entreprenörer via native-artiklar och riktade placeringar på ${siteConfig.displayName}.`,
+  alternates: { canonical: '/annonsera' },
 };
 
 export default function AnnonseraPage() {

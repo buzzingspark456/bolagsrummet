@@ -5,22 +5,26 @@ import { siteConfig, getCategoryMeta } from '@/lib/siteConfig';
 export default function JsonLd({ article }: { article: Article }) {
   const category = getCategoryMeta(article.category);
   const articleUrl = `${siteConfig.url}/artikel/${article.slug}`;
+  const imageUrl = new URL(article.coverImage, siteConfig.url).toString();
 
   const newsArticleSchema = {
     '@context': 'https://schema.org',
     '@type': article.articleType === 'news' ? 'NewsArticle' : 'Article',
     headline: article.title,
     description: article.seoDescription || article.ingress,
-    image: [`${siteConfig.url}${article.coverImage}`],
+    image: [imageUrl],
+    articleSection: category?.name || article.category,
+    keywords: article.tags,
+    inLanguage: 'sv-SE',
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
-    author: {
-      '@type': 'Person',
-      name: article.author.name,
-    },
+    author: article.author.role.toLowerCase().includes('redaktion')
+      ? { '@type': 'Organization', name: article.author.name }
+      : { '@type': 'Person', name: article.author.name },
     publisher: {
       '@type': 'Organization',
-      name: siteConfig.domainName,
+      name: siteConfig.displayName,
+      url: siteConfig.url,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',

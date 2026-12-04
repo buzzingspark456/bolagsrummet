@@ -6,6 +6,7 @@ import { ShieldCheck, Mail, BookOpen } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Om redaktionen och våra källor',
   description: `Så arbetar redaktionen på ${siteConfig.displayName} med källor, rättelser och annonsmärkning.`,
+  alternates: { canonical: '/redaktionen' },
 };
 
 export default function RedaktionenPage() {

@@ -4,6 +4,7 @@ import { getArticleBySlug, getSeedArticles } from '@/lib/articles';
 import { siteConfig } from '@/lib/siteConfig';
 import ArticleView from '@/components/ArticleView';
 import JsonLd from '@/components/JsonLd';
+import { notFound } from 'next/navigation';
 
 export async function generateMetadata({
   params,
@@ -17,12 +18,14 @@ export async function generateMetadata({
     return {
       title: 'Artikel',
       description: siteConfig.description,
+      robots: { index: false, follow: false },
     };
   }
 
   return {
     title: article.title,
     description: article.seoDescription || article.ingress,
+    alternates: { canonical: `/artikel/${article.slug}` },
     openGraph: {
       type: 'article',
       title: article.title,
@@ -49,9 +52,11 @@ export default async function ArticlePage({
   const all = getSeedArticles();
   const article = getArticleBySlug(slug, all);
 
+  if (!article) notFound();
+
   return (
     <>
-      {article && <JsonLd article={article} />}
+      <JsonLd article={article} />
       <ArticleView
         slug={slug}
         initialArticle={article}

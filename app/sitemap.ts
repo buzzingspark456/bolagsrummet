@@ -4,52 +4,37 @@ import { getSeedArticles } from '@/lib/articles';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const articles = getSeedArticles();
+  const latestArticleDate = articles.reduce<Date | undefined>((latest, article) => {
+    const date = new Date(article.updatedAt || article.publishedAt);
+    return !latest || date > latest ? date : latest;
+  }, undefined);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: siteConfig.url,
-      lastModified: new Date('2026-12-03T17:15:00+01:00'),
-      changeFrequency: 'daily',
-      priority: 1.0,
+      ...(latestArticleDate ? { lastModified: latestArticleDate } : {}),
     },
-    {
-      url: `${siteConfig.url}/redaktionen`,
-      lastModified: new Date('2026-12-03T00:00:00+01:00'),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${siteConfig.url}/annonsera`,
-      lastModified: new Date('2026-12-03T00:00:00+01:00'),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${siteConfig.url}/anmalan`,
-      lastModified: new Date('2026-12-04T00:00:00+01:00'),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${siteConfig.url}/sok`,
-      lastModified: new Date('2026-12-03T00:00:00+01:00'),
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    },
+    { url: `${siteConfig.url}/redaktionen` },
+    { url: `${siteConfig.url}/annonsera` },
+    { url: `${siteConfig.url}/anmalan` },
   ];
 
-  const categoryRoutes: MetadataRoute.Sitemap = siteConfig.categories.map((cat) => ({
-    url: `${siteConfig.url}/kategori/${cat.slug}`,
-    lastModified: new Date('2026-12-03T16:00:00+01:00'),
-    changeFrequency: 'daily',
-    priority: 0.85,
-  }));
+  const categoryRoutes: MetadataRoute.Sitemap = siteConfig.categories.map((cat) => {
+    const categoryArticles = articles.filter((article) => article.category === cat.slug);
+    const lastModified = categoryArticles.reduce<Date | undefined>((latest, article) => {
+      const date = new Date(article.updatedAt || article.publishedAt);
+      return !latest || date > latest ? date : latest;
+    }, undefined);
+
+    return {
+      url: `${siteConfig.url}/kategori/${cat.slug}`,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 
   const articleRoutes: MetadataRoute.Sitemap = articles.map((art) => ({
     url: `${siteConfig.url}/artikel/${art.slug}`,
     lastModified: new Date(art.updatedAt || art.publishedAt),
-    changeFrequency: 'weekly',
-    priority: art.articleType === 'guide' || art.articleType === 'comparison' ? 0.9 : 0.8,
   }));
 
   return [...staticRoutes, ...categoryRoutes, ...articleRoutes];
