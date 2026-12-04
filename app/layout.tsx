@@ -64,15 +64,15 @@ export default function RootLayout({
       lang="sv"
       className={`${inter.variable} ${newsreader.variable} ${sourceSerif.variable} h-full`}
     >
+      <Script id="google-tag-init" strategy="beforeInteractive">
+        {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
+      </Script>
+      <Script
+        id="google-tag"
+        src="https://www.googletagmanager.com/gtm.js?id=GTM-TDNRXGTC"
+        strategy="beforeInteractive"
+      />
       <body className="min-h-full flex flex-col bg-white text-[#202A32]">
-        <Script id="google-tag-init" strategy="afterInteractive">
-          {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
-        </Script>
-        <Script
-          id="google-tag"
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-WTW7WJZ2"
-          strategy="afterInteractive"
-        />
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
