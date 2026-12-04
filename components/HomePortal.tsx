@@ -1,0 +1,62 @@
+'use client';
+
+import React, { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
+import { ArrowRight, Clock } from 'lucide-react';
+import type { Article } from '@/lib/types';
+import { getCategoryMeta } from '@/lib/siteConfig';
+import { ARTICLES_UPDATED_EVENT, formatSwedishDate, isYouthEnterpriseFocused, loadArticlesClient } from '@/lib/articles';
+import ArticleCard from './ArticleCard';
+import AdSlot from './AdSlot';
+
+export default function HomePortal({ initialArticles }: { initialArticles: Article[] }) {
+  const [articles, setArticles] = useState(initialArticles);
+  useEffect(() => {
+    const refresh = () => setArticles(loadArticlesClient());
+    window.addEventListener(ARTICLES_UPDATED_EVENT, refresh);
+    return () => window.removeEventListener(ARTICLES_UPDATED_EVENT, refresh);
+  }, []);
+
+  const { lead, latest, featured, business, economy, innovation } = useMemo(() => {
+    const editorial = articles.filter((article) => !article.isSponsored);
+    const leadArticle = editorial.find((article) => article.isLead) ?? editorial[0];
+    const used = new Set(leadArticle ? [leadArticle.id] : []);
+    const newsEligible = (article: Article) => !article.isSponsored && !isYouthEnterpriseFocused(article);
+    const wire = articles.filter((article) => article.id !== leadArticle?.id && article.isWire && newsEligible(article));
+    const latestArticles = [...wire, ...editorial.filter((article) => article.id !== leadArticle?.id && !wire.some((item) => item.id === article.id) && newsEligible(article))].slice(0, 5);
+    latestArticles.forEach((article) => used.add(article.id));
+    const remaining = articles.filter((article) => !used.has(article.id));
+    const ordinary = remaining.filter((article) => !article.isSponsored && newsEligible(article)).slice(0, 2);
+    ordinary.forEach((article) => used.add(article.id));
+    const partner = articles.find((article) => article.isSponsored && !used.has(article.id) && !isYouthEnterpriseFocused(article));
+    const featuredArticles = [...ordinary, ...(partner ? [partner] : [])];
+    featuredArticles.forEach((article) => used.add(article.id));
+    const rest = articles.filter((article) => !used.has(article.id) && newsEligible(article));
+    return {
+      lead: leadArticle,
+      latest: latestArticles,
+      featured: featuredArticles,
+      business: rest.filter((article) => article.category === 'foretagande' || article.category === 'naringsliv').slice(0, 4),
+      economy: rest.filter((article) => article.category === 'ekonomi-politik').slice(0, 4),
+      innovation: rest.filter((article) => article.category === 'tech-innovation' || article.category === 'debatt-analys').slice(0, 4),
+    };
+  }, [articles]);
+
+  const leadCategory = lead ? getCategoryMeta(lead.category) : undefined;
+  return (
+    <main className="space-y-14 pb-16 sm:space-y-20">
+      <section className="px-4 pt-7 sm:px-6 sm:pt-10"><AdSlot position="top-leaderboard" /></section>
+      <section aria-label="Huvudnyheter" className="mx-auto max-w-7xl px-4 sm:px-6">
+        <div className="mb-8 border-b border-slate-200 pb-5"><p className="mb-2 text-[11px] font-bold uppercase tracking-[.18em] text-[#173D58]">Bolagsrummet · Nyheter & insikter</p><h1 className="font-headline text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">Det viktiga. Förklarat.</h1></div>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+          {lead && <article className="lg:col-span-8"><Link href={`/artikel/${lead.slug}`} className="group block"><div className="mb-6 aspect-[16/9] overflow-hidden rounded-lg bg-slate-100"><img src={lead.coverImage} alt={lead.title} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]" /></div><div className="mb-3 text-xs font-bold uppercase tracking-wider text-[#173D58]">{leadCategory?.name ?? 'Nyheter'}</div><h2 className="mb-4 max-w-4xl font-headline text-3xl font-semibold leading-[1.1] tracking-tight text-[#102B3F] sm:text-5xl">{lead.title}</h2><p className="mb-5 max-w-3xl text-base leading-7 text-slate-600 sm:text-lg">{lead.ingress}</p><div className="flex flex-wrap items-center gap-3 text-xs text-slate-500"><span className="font-semibold text-slate-800">{lead.author.name}</span><span>·</span><span>{formatSwedishDate(lead.publishedAt)}</span><span>·</span><span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />{lead.readingTimeMinutes} min</span></div></Link></article>}
+          <aside className="border-t-2 border-[#102B3F] bg-[#F7F6F2] px-5 pb-5 pt-4 lg:col-span-4"><div className="mb-3 flex items-center gap-2 border-b border-slate-200 pb-4"><span className="h-2 w-2 rounded-full bg-[#173D58]" /><h2 className="text-sm font-bold text-slate-900">Senaste nytt</h2></div><div className="divide-y divide-slate-200">{latest.map((article) => <ArticleCard key={article.id} article={article} variant="compact" />)}</div><Link href="/kategori/nyheter" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-[#173D58] hover:text-[#315F7F]">Visa alla nyheter <ArrowRight className="h-4 w-4" /></Link></aside>
+        </div>
+      </section>
+      {featured.length > 0 && <section className="mx-auto max-w-7xl px-4 sm:px-6"><div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Redaktionens urval</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Utvalt just nu</h2></div><Link href="/kategori/nyheter" className="hidden items-center gap-1 text-sm font-medium text-slate-600 hover:text-[#173D58] sm:flex">Fler artiklar <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">{featured.map((article) => <ArticleCard key={article.id} article={article} />)}</div></section>}
+      {business.length > 0 && <section className="mx-auto max-w-7xl px-4 sm:px-6"><div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Bolagen och människorna bakom</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Så drivs och utvecklas företag</h2></div><Link href="/kategori/foretagande" className="inline-flex items-center gap-1 text-sm font-semibold text-[#173D58]">Allt om företagande <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">{business.map((article) => <ArticleCard key={article.id} article={article} />)}</div></section>}
+      {economy.length > 0 && <section className="bg-[#F8FAFC] py-12 sm:py-16"><div className="mx-auto max-w-7xl px-4 sm:px-6"><div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Räntor, skatter & konjunktur</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Ekonomi & marknad</h2></div><Link href="/kategori/ekonomi-politik" className="inline-flex items-center gap-1 text-sm font-semibold text-[#173D58]">Utforska ämnet <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">{economy.map((article) => <ArticleCard key={article.id} article={article} />)}</div></div></section>}
+      {innovation.length > 0 && <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Digitalisering, AI & verktyg</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Teknik & insikter</h2></div><Link href="/kategori/tech-innovation" className="inline-flex items-center gap-1 text-sm font-semibold text-[#173D58]">Fler tekniknyheter <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">{innovation.map((article) => <ArticleCard key={article.id} article={article} />)}</div></section>}
+    </main>
+  );
+}
