@@ -216,25 +216,15 @@ export default function ArticleView({
 
           {isNative && (
             <div className="mt-8 p-4 bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed">
-              <strong>Om partnerinnehåll:</strong> Denna artikel är producerad i samarbete
-              med{' '}
-              <a
-                href={siteConfig.partnerBrand.utmUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="underline font-semibold"
-              >
-                Bokix (bokix.se)
-              </a>
-              . {siteConfig.displayName} skiljer tydligt mellan redaktionella artiklar och
-              kommersiella samarbeten.
+              <img src="/brand/bokix-ordmarke.svg" alt="Bokix" className="mb-3 h-6 w-auto" />
+              <p><strong>Om partnerinnehåll:</strong> Denna artikel är producerad i samarbete med Bokix. Bolagsrummet skiljer tydligt mellan redaktionella artiklar och kommersiella samarbeten.</p>
               <a
                 href={siteConfig.partnerBrand.utmUrl}
                 target="_blank"
                 rel="noopener noreferrer sponsored"
                 className="mt-4 inline-flex items-center gap-2 bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
               >
-                Läs mer om Bokix
+                Läs mer
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
@@ -342,27 +332,27 @@ export default function ArticleView({
               <ul className="space-y-2 text-[#173D58] font-medium">
                 <li>
                   <Link
-                    href="/artikel/stort-test-basta-bokforingsprogrammet-2026"
+                    href="/artikel/enskild-firma-eller-aktiebolag-sa-valjer-du"
                     className="hover:underline inline-flex items-center gap-1"
                   >
-                    Test: Bokix vs Bokio vs Spiris vs Fortnox
+                    Guide: Välja mellan enskild firma och aktiebolag
                     <ExternalLink className="w-3 h-3" />
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/artikel/aktiebolag-eller-enskild-firma-2026-komplett-genomgang"
+                    href="/artikel/starta-aktiebolag-checklista-fore-forsta-fakturan"
                     className="hover:underline"
                   >
-                    Guide: AB eller enskild firma 2026?
+                    Starta aktiebolag: checklista före första fakturan
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/artikel/bokfora-forsaljning-i-shopify-och-stripe-moms-utland"
+                    href="/artikel/starta-ehandel-checklista-betalning-leverans-retur"
                     className="hover:underline"
                   >
-                    E-handel: Shopify & Stripe-moms
+                    Starta e-handel: betalning, leverans och returer
                   </Link>
                 </li>
               </ul>
