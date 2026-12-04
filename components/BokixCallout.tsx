@@ -10,9 +10,8 @@ export function BokixInlineCallout() {
         Företagstips — spara tid i bokföringen
       </div>
       <p className="text-sm sm:text-[15px] text-[#111111] leading-relaxed mb-3">
-        Med <strong>{siteConfig.partnerBrand.name}</strong> sköter du bokföring,
-        kvittohantering och fakturering automatiskt — byggt specifikt för småföretag,
-        enskilda firmor och e-handlare utan krångliga menyer.
+        Se hur <strong>{siteConfig.partnerBrand.name}</strong> kan hjälpa ditt företag med
+        bokföring och fakturering. Läs om funktioner och aktuella villkor hos Bokix.
       </p>
       <a
         href={siteConfig.partnerBrand.utmUrl}
@@ -20,7 +19,7 @@ export function BokixInlineCallout() {
         rel="noopener noreferrer sponsored"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#173D58] hover:underline"
       >
-        Testa Bokix gratis
+        Läs mer om Bokix
         <ArrowRight className="w-4 h-4" />
       </a>
     </aside>
@@ -31,17 +30,16 @@ export function BokixSidebarPromo() {
   return (
     <div className="bg-white border border-[#DCD8D0] p-5">
       <div className="flex items-center justify-between mb-3">
-        <span className="bg-[#FEF3C7] text-[#78350F] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+        <span className="bg-blue-50 text-blue-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
           ANNONS • PARTNER
         </span>
         <span className="text-[11px] font-semibold text-[#57534E]">bokix.se</span>
       </div>
       <h4 className="font-headline text-lg font-bold text-[#111111] leading-snug mb-2">
-        Bokföring som sköter sig själv — anpassat för småföretag
+        Verktyg för företagets fakturor och bokföring
       </h4>
       <p className="text-xs text-[#262626] leading-relaxed mb-4">
-        Fota kvittot, skicka fakturan och få färdig momsrapport utan krångel. Slipp dyra
-        tilläggsmoduler.
+        Läs om Bokix tjänster, funktioner och villkor direkt hos leverantören.
       </p>
       <a
         href={siteConfig.partnerBrand.utmUrl}

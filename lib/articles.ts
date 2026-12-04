@@ -1,8 +1,7 @@
 import { SEED_ARTICLES } from './seedArticles';
 import type { Article } from './types';
 
-export const STORAGE_KEY = 'bolagsrummet_articles_v1';
-const LEGACY_STORAGE_KEY = 'dagensbolag_articles_v1';
+export const STORAGE_KEY = 'bolagsrummet_articles_v2';
 export const ARTICLES_UPDATED_EVENT = 'bolagsrummet:articles-updated';
 
 /**
@@ -33,11 +32,12 @@ export function isYouthEnterpriseFocused(article: Article): boolean {
 export function loadArticlesClient(): Article[] {
   if (typeof window === 'undefined') return getSeedArticles();
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
+    // v2 deliberately starts from the reviewed editorial set; old mock articles
+    // from earlier prototypes must not reappear through localStorage migration.
+    const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return getSeedArticles();
     const parsed = JSON.parse(raw) as Article[];
     if (!Array.isArray(parsed) || parsed.length === 0) return getSeedArticles();
-    if (!window.localStorage.getItem(STORAGE_KEY)) window.localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
     return [...parsed].sort(
       (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );

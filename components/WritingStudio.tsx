@@ -9,12 +9,12 @@ import { loadArticlesClient, saveArticlesClient, slugifySwedish } from '@/lib/ar
 import ArticleRenderer from './ArticleRenderer';
 
 const imageChoices = [
-  { src: '/images/architecture-bank.jpg', label: 'Stad & ekonomi' },
-  { src: '/images/industry-factory.jpg', label: 'Industri' },
-  { src: '/images/finance-desk.jpg', label: 'Ekonomi' },
-  { src: '/images/office-meeting.jpg', label: 'Arbetsliv' },
-  { src: '/images/laptop-coffee.jpg', label: 'Teknik' },
-  { src: '/images/nordic-harbor.jpg', label: 'Näringsliv' },
+  { src: '/images/desk-business.jpg', label: 'Företagande' },
+  { src: '/images/finance-charts.jpg', label: 'Ekonomi' },
+  { src: '/images/desk-business.jpg', label: 'Kvitton & fakturor' },
+  { src: '/images/business-meeting.jpg', label: 'Arbetsliv' },
+  { src: '/images/office-team.jpg', label: 'Kontor' },
+  { src: '/images/small-shop.jpg', label: 'Handel' },
 ];
 
 const initialDraft = (): Article => ({
@@ -100,7 +100,7 @@ export default function WritingStudio() {
     setDraft(ready); setStatus('Publicerad i den här webbläsaren'); setChecklistOpen(false);
   };
 
-  const previewArticle: Article = { ...draft, title: draft.title || 'Din rubrik visas här', ingress: draft.ingress || 'Din ingress visas här när du börjar skriva.', body: draft.body || 'Din artikeltext visas här.', coverImage: draft.coverImage || '/images/architecture-bank.jpg', author: { ...draft.author, name: draft.author.name || 'Skribent', role: draft.author.role || 'Redaktör', initials: draft.author.initials || 'EK' }, readingTimeMinutes: estimateMinutes(draft.body) };
+  const previewArticle: Article = { ...draft, title: draft.title || 'Din rubrik visas här', ingress: draft.ingress || 'Din ingress visas här när du börjar skriva.', body: draft.body || 'Din artikeltext visas här.', coverImage: draft.coverImage || '/images/desk-business.jpg', author: { ...draft.author, name: draft.author.name || 'Skribent', role: draft.author.role || 'Redaktör', initials: draft.author.initials || 'EK' }, readingTimeMinutes: estimateMinutes(draft.body) };
 
   return (
     <main className="writing-studio min-h-screen bg-[#F8FAFC] text-slate-900">

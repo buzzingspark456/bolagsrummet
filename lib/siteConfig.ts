@@ -24,20 +24,20 @@ export const siteConfig = {
       'Nyheter om hur företag startas, drivs och växer, tillsammans med ekonomi, teknik och omvärld som påverkar företagen.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://bolagsrummet.se',
   locale: 'sv_SE',
-  editorInChief: 'Henrik Lindström',
+  editorInChief: 'Bolagsrummets redaktion',
   publisherName: 'Bokix AB',
   contactEmail: 'redaktionen@bokix.se',
   adsEmail: 'annonser@bokix.se',
   partnerBrand: {
     name: 'Bokix',
     url: 'https://bokix.se',
-    utmUrl: 'https://bokix.se/?utm_source=bolagsrummet&utm_medium=editorial&utm_campaign=newsroom',
+    utmUrl: 'https://bokix.se/?utm_source=bolagsrummet&utm_medium=partner_article&utm_campaign=newsroom',
   },
   tickerTags: [
-    { label: 'Räntebeskedet', href: '/artikel/riksbankens-rantebesked-pressar-ner-lanekostnaderna' },
-    { label: 'Skatteverkets kontroller', href: '/artikel/skatteverket-skarper-kontrollen-av-kvitton-och-utlagg' },
-    { label: 'Svensk exportindustri', href: '/artikel/svensk-exportindustri-vaxlar-upp-i-tyskland-och-norden' },
-    { label: 'Arbetsmarknad 2026', href: '/kategori/ekonomi-politik' },
+    { label: 'Clas Ohlsons e-handel', href: '/artikel/clas-ohlsons-e-handel-vaxte-38-procent-q2-2026' },
+    { label: 'Tjänsteexporten', href: '/artikel/svensk-tjansteexport-nadde-358-miljarder-q3-2026' },
+    { label: 'Skanska i USA', href: '/artikel/skanska-far-laboratorieorder-i-usa-vard-680-miljoner' },
+    { label: 'Starta aktiebolag', href: '/artikel/starta-aktiebolag-checklista-fore-forsta-fakturan' },
   ],
   categories: [
     {

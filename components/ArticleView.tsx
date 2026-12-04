@@ -97,7 +97,7 @@ export default function ArticleView({
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
       {isNative && (
-        <div className="mb-6 bg-[#FEF3C7] border border-amber-300 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#78350F]">
+        <div className="mb-6 bg-blue-50 border border-blue-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
           <span className="font-bold uppercase tracking-wider">
             ANNONS • I samarbete med {siteConfig.partnerBrand.name}
           </span>
@@ -133,7 +133,7 @@ export default function ArticleView({
         <article className="lg:col-span-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             {isNative ? (
-              <span className="bg-[#FEF3C7] text-[#78350F] px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">
+              <span className="bg-blue-50 text-blue-800 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider">
                 ANNONS • I samarbete med Bokix
               </span>
             ) : (
@@ -212,7 +212,7 @@ export default function ArticleView({
           <div className="my-10"><AdSlot position="in-article" /></div>
 
           {isNative && (
-            <div className="mt-8 p-4 bg-[#FEF3C7]/60 border border-amber-200 text-xs text-[#78350F] leading-relaxed">
+            <div className="mt-8 p-4 bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed">
               <strong>Om partnerinnehåll:</strong> Denna artikel är producerad i samarbete
               med{' '}
               <a
@@ -223,8 +223,17 @@ export default function ArticleView({
               >
                 Bokix (bokix.se)
               </a>
-              . Redaktionen på {siteConfig.displayName} skiljer alltid tydligt på oberoende
-              journalistik och kommersiella samarbeten.
+              . {siteConfig.displayName} skiljer tydligt mellan redaktionella artiklar och
+              kommersiella samarbeten.
+              <a
+                href={siteConfig.partnerBrand.utmUrl}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="mt-4 inline-flex items-center gap-2 bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
+              >
+                Läs mer om Bokix
+                <ExternalLink className="h-4 w-4" />
+              </a>
             </div>
           )}
 
@@ -307,7 +316,7 @@ export default function ArticleView({
                       </span>
                       <div>
                         {item.isSponsored && (
-                          <span className="inline-block text-[9px] font-bold uppercase tracking-wider bg-[#FEF3C7] text-[#78350F] px-1.5 py-0.2 mb-1">
+                          <span className="inline-block text-[9px] font-bold uppercase tracking-wider bg-blue-50 text-blue-800 px-1.5 py-0.2 mb-1">
                             Annons • Partner
                           </span>
                         )}

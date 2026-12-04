@@ -89,7 +89,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
                 >
                   <div className="flex items-center gap-2 text-[11px] mb-1">
                     {art.isSponsored ? (
-                      <span className="bg-[#FEF3C7] text-[#78350F] px-1.5 py-0.5 font-semibold uppercase tracking-wide">
+                      <span className="bg-blue-50 text-blue-800 px-1.5 py-0.5 font-semibold uppercase tracking-wide">
                         ANNONS • I samarbete med Bokix
                       </span>
                     ) : (

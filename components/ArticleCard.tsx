@@ -28,7 +28,7 @@ export default function ArticleCard({
         </div>
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em]">
-            {isNative ? <span className="text-amber-800">Annons · Partner</span> : <span className="text-slate-500">{category?.shortName}</span>}
+            {isNative ? <span className="text-[#1D4ED8]">Annons · Partner</span> : <span className="text-slate-500">{category?.shortName}</span>}
             <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#173D58]" />
             <span className="font-medium tracking-normal text-slate-400">{article.readingTimeMinutes} min</span>
           </div>
@@ -46,7 +46,7 @@ export default function ArticleCard({
         href={`/artikel/${article.slug}`}
         className={`group grid grid-cols-12 gap-4 rounded-md bg-white border p-4 transition-all hover:shadow-sm ${
           isNative
-            ? 'border-amber-300/80 bg-amber-50/15 hover:border-amber-400'
+            ? 'border-blue-200 bg-blue-50/30 hover:border-blue-300'
             : 'border-[#D9E0E2] hover:border-[#B8CBD9]'
         }`}
       >
@@ -61,7 +61,7 @@ export default function ArticleCard({
           <div>
             <div className="flex items-center gap-2 mb-1.5">
               {isNative ? (
-                <span className="bg-[#FEF3C7] text-[#78350F] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+                <span className="bg-blue-50 text-blue-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
                   ANNONS • I samarbete med Bokix
                 </span>
               ) : (
@@ -89,7 +89,7 @@ export default function ArticleCard({
       href={`/artikel/${article.slug}`}
       className={`group flex flex-col bg-white border rounded-md overflow-hidden transition-all hover:shadow-md h-full ${
         isNative
-          ? 'border-amber-300/90 bg-amber-50/20 hover:border-amber-400'
+          ? 'border-blue-200 bg-blue-50/30 hover:border-blue-300'
           : 'border-[#D9E0E2] hover:border-[#B8CBD9]'
       }`}
     >
@@ -105,7 +105,7 @@ export default function ArticleCard({
         <div>
           <div className="flex items-center justify-between gap-2 mb-2.5">
             {isNative ? (
-              <span className="bg-[#FEF3C7] text-[#78350F] px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
+              <span className="bg-blue-50 text-blue-800 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">
                 ANNONS • I samarbete med Bokix
               </span>
             ) : (

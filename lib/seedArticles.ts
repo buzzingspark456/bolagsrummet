@@ -1,555 +1,415 @@
 import type { Article } from './types';
 
+const editor = {
+  name: 'Bolagsrummets redaktion',
+  role: 'Redaktionen',
+  initials: 'BR',
+  bio: 'Bolagsrummet bevakar företagande och ekonomi. Våra guider bygger på myndighetskällor och uppdateras när regler ändras.',
+};
+
+const photo = {
+  desk: '/images/desk-business.jpg',
+  finance: '/images/finance-charts.jpg',
+  paperwork: '/images/desk-business.jpg',
+  meeting: '/images/business-meeting.jpg',
+  office: '/images/office-team.jpg',
+  shop: '/images/small-shop.jpg',
+};
+
 export const SEED_ARTICLES: Article[] = [
-  // 1. HERO LEAD [Ekonomi & Politik]
   {
-    id: 'art-1',
-    slug: 'riksbankens-rantebesked-pressar-ner-lanekostnaderna',
-    title: 'Riksbankens räntebesked lättar trycket på svenska småbolag: "Investeringarna kommer tillbaka"',
-    ingress:
-      'Lägre finansieringskostnader börjar nu synas i både företagslån och köpstarka hushållskassor. Flera branschorganisationer vittnar om att uppskjutna investeringar återigen skrivs in i budgeten för det kommande året.',
-    category: 'ekonomi-politik',
-    articleType: 'news',
-    isLead: true,
-    isWire: false,
-    publishedAt: '2026-12-03T17:10:00+01:00',
-    updatedAt: '2026-12-03T17:25:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/architecture-bank.jpg',
-    coverCaption: 'Finanskvarteren i Stockholm. Lägre styrränta ger andrum för både belånade fastighetsbolag och växande industriföretag.',
-    author: {
-      name: 'Henrik Lindström',
-      role: 'Chefredaktör',
-      initials: 'HL',
-      bio: 'Henrik Lindström är chefredaktör på Bolagsrummet och bevakar makroekonomi, räntepolitik och svenskt näringsliv.',
-    },
-    tags: ['Riksbanken', 'Styrränta', 'Företagslån', 'Konjunktur'],
-    seoDescription:
-      'Analys av Riksbankens senaste räntebesked och hur lägre räntor påverkar svenska småbolags investeringsvilja och lånekostnader.',
-    body: `Efter flera år där höga finansieringskostnader och försiktiga konsumenter tvingat många svenska bolag till strikt kostnadskontroll finns nu tydliga tecken på ett skifte i näringslivet.
+    id: 'news-clas-ohlson-q2-2026',
+    slug: 'clas-ohlsons-e-handel-vaxte-38-procent-q2-2026',
+    title: 'Clas Ohlsons e-handel växte 38 procent – förvärv stod för en del av ökningen',
+    ingress: 'I bolagets andra kvartal ökade onlineförsäljningen till 788 miljoner kronor. Den totala omsättningen steg också, medan rörelseresultatet blev 516 miljoner kronor.',
+    body: `Clas Ohlson redovisade på torsdagen sin delårsrapport för det andra kvartalet i räkenskapsåret 2026/27. Perioden omfattar augusti till oktober. Nettoomsättningen uppgick till 3 527 miljoner kronor, jämfört med 3 009 miljoner under motsvarande kvartal året före.
 
-När styrräntan pressas nedåt sker en dubbel effekt för ägarledda företag. Dels sjunker räntekostnaderna för checkkrediter, maskininvesteringar och rörelselån. Dels frigörs köpkraft hos både hushåll och större industrikunder som återigen vågar lägga beställningar med längre horisont.
+Onlineförsäljningen var 788 miljoner kronor, upp från 572 miljoner. Det motsvarar en ökning på 38 procent. Bolaget uppger samtidigt att 13 procentenheter av ökningen kom från förvärvade e-handelsbolag. Det är därför missvisande att beskriva hela ökningen som organisk tillväxt.
 
-## Bygg, verkstad och B2B vädrar morgonluft
+## Högre omsättning och rörelseresultat
 
-Bland de sektorer som snabbast märker förändringen syns maskintillverkare, teknikkonsulter och delar av bygg- och installationsbranschen där större beställare tidigare skjutit projekt på framtiden.
+Rörelseresultatet blev 516 miljoner kronor, mot 410 miljoner samma kvartal föregående år. Försäljningstillväxten förklaras i rapporten av både den organiska utvecklingen, förvärv och valutaeffekter. Bolaget redovisar inte i den här jämförelsen hur varje kanal bidrog till resultatförändringen.
 
-> "Förfrågningarna som låg frysta i våras börjar nu signeras. Samtidigt ser vi att företagen är betydligt mer disciplinerade kring likviditet än före räntechocken."
+För företag som följer detaljhandeln är skillnaden mellan tillväxt i omsättning och lönsamhet central. Ökad försäljning säger inte i sig hur marginalerna, lagerbindningen eller kostnaderna för att nå kunder har utvecklats. Den som jämför bolag bör därför läsa hela rapporten och följa flera perioder.
 
-Enligt nya siffror från flera svenska affärsbanker har ansökningarna om gröna investeringslån och kapacitetsutbyggnad ökat markant under det fjärde kvartalet.
+## Vad rapporten säger om handeln
 
-## Rådet från ekonomer: Stärk kassan först
+Clas Ohlson är en stor kedja med verksamhet i flera länder. Resultatet kan därför inte direkt översättas till läget för mindre svenska e-handlare. Rapporten ger däremot ett konkret exempel på hur snabbt onlinekanalen kan växa när bolaget kombinerar sin egen försäljning med förvärv.
 
-Trots ljuspunkterna varnar flera företagsekonomer för att omedelbart dra på sig höga fasta kostnader. Marginaler i underleverantörsled är fortsatt pressade, och el- samt fraktpriser varierar kraftigt mellan regioner.
+Nästa steg för den som analyserar utvecklingen är att jämföra den organiska tillväxten med förvärvad tillväxt och följa bruttomarginal, lager och kassaflöde. Det ger en bättre bild av om expansionen också skapar uthållig lönsamhet.
 
-– Det klokaste ett bolag kan göra nu är att omförhandla befintliga krediter och säkerställa att faktureringsrutiner och kassaflöde sitter som berget innan man skalar upp personalstyrkan, säger chefsekonomen Eva Wallin till Bolagsrummet.`,
+### Källkritik
+
+Uppgifterna i artikeln kommer från Clas Ohlsons delårsrapport. Procentsiffror och belopp avser bolagets rapporterade period och har inte justerats av Bolagsrummet.`,
+    category: 'naringsliv', articleType: 'news', author: editor,
+    publishedAt: '2026-12-03T08:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: photo.shop, coverCaption: 'Illustrationsbild: Zhen Yao / Unsplash. Bilden visar inte en Clas Ohlson-butik.',
+    tags: ['Clas Ohlson', 'E-handel', 'Delårsrapport'], seoDescription: 'Clas Ohlsons onlineförsäljning ökade 38 procent i Q2 2026/27. Här är rapportens siffror och vad de säger – och inte säger – om tillväxten.',
+    isWire: true,
+    sources: [
+      { label: 'Clas Ohlsons delårsrapport Q2 2026/27', url: 'https://mfn.se/a/clas-ohlson/clas-ohlsons-delarsrapport-q2-2026-2027.iframe' },
+    ],
   },
-
-  // 2. HERO SECONDARY 1 [Näringsliv]
   {
-    id: 'art-2',
-    slug: 'svensk-exportindustri-vaxlar-upp-i-tyskland-och-norden',
-    title: 'Svensk exportindustri växlar upp när orderböckerna fylls i Tyskland och Norden',
-    ingress:
-      'Underleverantörer inom verkstad och automation i Småland och Västra Götaland rapporterar starkare efterfrågan inför våren. Svagare krona ger fortsatt draghjälp åt svenska exportbolag.',
-    category: 'naringsliv',
-    articleType: 'news',
+    id: 'news-scb-services-q3-2026',
+    slug: 'svensk-tjansteexport-nadde-358-miljarder-q3-2026',
+    title: 'Svensk tjänsteexport nådde 358 miljarder under tredje kvartalet',
+    ingress: 'Exporten av tjänster ökade 7,7 procent jämfört med samma kvartal i fjol. Importen var samtidigt större, vilket lämnade ett underskott i tjänstehandeln.',
+    body: `Sveriges tjänsteexport uppgick till 357,5 miljarder kronor under tredje kvartalet 2026, enligt statistik från Statistiska centralbyrån. Tjänsteimporten var 382,3 miljarder kronor. Skillnaden innebar ett underskott på omkring 24,7 miljarder.
+
+Exportvärdet ökade med 7,7 procent jämfört med tredje kvartalet 2025. Importen steg med 6,2 procent. SCB redovisar värdena i löpande priser, vilket betyder att siffrorna inte har rensats för inflation eller valutaeffekter.
+
+## Vilka tjänster väger tungt?
+
+Andra affärstjänster var den största redovisade exportgruppen, med ett värde på drygt 104 miljarder kronor. Telekommunikations-, data- och informationstjänster stod för omkring 66,5 miljarder. Transporttjänster uppgick till cirka 42,5 miljarder.
+
+Statistiken omfattar gränsöverskridande handel med tjänster, inte enbart svenska konsultföretag. Den går därför inte att läsa som ett mått på lönsamhet eller tillväxt för varje enskilt företag. Ett högre exportvärde kan exempelvis påverkas av priser och valutor.
+
+## Vad kan tjänsteföretag ta med sig?
+
+För ett företag som säljer konsultarbete, programvara eller andra tjänster utomlands finns två separata frågor: hur marknaden utvecklas och vilka regler som gäller för den egna försäljningen. SCB:s totalsiffror svarar på den första i ett brett perspektiv, men inte på företagets momsbehandling, betalningsrisk eller lokala avtalsvillkor.
+
+Vid försäljning till ett företag i ett annat EU-land behöver säljaren bland annat kontrollera köparens momsregistreringsnummer och bedöma om omvänd betalningsskyldighet gäller. Försäljning till privatpersoner följer andra regler. Skatteverkets vägledning bör kontrolleras för den konkreta affären.
+
+### Så ska siffran läsas
+
+SCB:s jämförelse gäller nominella belopp mellan två kvartal. Den visar utvecklingen i tjänstehandeln som helhet, men är inte ett volymmått och säger inget direkt om marginalerna i en viss bransch.`,
+    category: 'ekonomi-politik', articleType: 'news', author: editor,
+    publishedAt: '2026-12-02T08:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    tags: ['SCB', 'Tjänsteexport', 'Utrikeshandel'], seoDescription: 'SCB:s statistik visar att tjänsteexporten uppgick till 357,5 miljarder kronor under Q3 2026. Vi går igenom siffrorna och deras begränsningar.',
+    isWire: true,
+    sources: [
+      { label: 'SCB: Utrikeshandel med tjänster, kvartal 3 2026', url: 'https://www.scb.se/hitta-statistik/statistik-efter-amne/naringsverksamhet-och-utrikeshandel/utrikeshandel/utrikeshandel-med-tjanster/pong/statistiknyhet/utrikeshandel-med-tjanster-kvartal-3-2026/' },
+      { label: 'Skatteverket: försäljning till andra EU-länder', url: 'https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/forsaljningtillandraeulander' },
+    ],
+  },
+  {
+    id: 'news-skanska-us-order-2026',
+    slug: 'skanska-far-laboratorieorder-i-usa-vard-680-miljoner',
+    title: 'Skanska får laboratorieorder i USA värd omkring 680 miljoner kronor',
+    ingress: 'Uppdraget gäller ombyggnad av en befintlig byggnad åt vårdaktören Sutter Health i Kalifornien. Arbetet väntas starta under första kvartalet 2027.',
+    body: `Skanska har tecknat avtal med Sutter Health om att bygga om en befintlig byggnad till ett kliniskt laboratorium i Pleasanton i Kalifornien. Kontraktet är värt 72 miljoner dollar, motsvarande cirka 680 miljoner kronor enligt bolagets pressmeddelande.
+
+Uppdraget omfattar en ombyggnad av omkring 7 100 kvadratmeter. Skanska beskriver arbetet som en omfattande invändig renovering med nya installationer och anpassningar för laboratorieverksamhet. Byggstart är planerad till första kvartalet 2027 och färdigställande till andra kvartalet 2028.
+
+## Ordern bokas i USA
+
+Enligt Skanska kommer kontraktet att ingå i orderingången för den amerikanska verksamheten under fjärde kvartalet 2026. Ordervärdet är en uppgift från bolaget och ska inte förväxlas med intäkt eller vinst. Intäkter från byggprojekt redovisas normalt över tid i takt med att arbetet utförs, enligt redovisningsprinciperna som bolaget tillämpar.
+
+Uppdraget visar hur ett svenskt börsbolag kan vinna projekt på en marknad utanför Norden. För underleverantörer och konsulter kan internationella byggprojekt skapa affärsmöjligheter, men de innebär också krav på lokala standarder, försäkringar, avtal och leveranskapacitet.
+
+## Vad som ännu inte är känt
+
+Skanskas pressmeddelande anger inte projektets beräknade marginal eller hur ordern påverkar resultatet. Bolaget har inte heller beskrivit någon påverkan på den svenska verksamheten. Artikeln bygger därför på de uppgifter som offentliggjorts om själva kontraktet.
+
+### Källor och metod
+
+Ordervärde, omfattning och tidsplan återges från Skanskas pressmeddelande den 4 december 2026. Kronbeloppet är bolagets angivna ungefärliga omräkning av 72 miljoner dollar.`,
+    category: 'naringsliv', articleType: 'news', author: editor,
+    publishedAt: '2026-12-04T07:30:00+01:00', readingTimeMinutes: 3,
+    coverImage: photo.office, coverCaption: 'Illustrationsbild: Rodeo Project Management Software / Unsplash. Bilden visar inte projektet i Kalifornien.',
+    tags: ['Skanska', 'Bygg', 'USA'], seoDescription: 'Skanska har fått ett bygguppdrag i Kalifornien värt cirka 680 miljoner kronor. Här är omfattningen, tidsplanen och vad som ännu inte framgår.',
+    isLead: true, isWire: true,
+    sources: [
+      { label: 'Skanska: pressmeddelande om laboratorieprojektet', url: 'https://www.prnewswire.com/news-releases/skanska-to-build-a-clinical-lab-in-pleasanton-california-usa-for-usd-72m-about-sek-680m-302957781.html' },
+    ],
+  },
+  {
+    id: 'guide-start-limited-company', slug: 'starta-aktiebolag-checklista-fore-forsta-fakturan',
+    title: 'Starta aktiebolag: det här behöver du ordna före första fakturan',
+    ingress: 'Från aktiekapital och registrering till F-skatt, moms och bokföring. Här är en praktisk ordning för att få bolaget på plats utan att missa grundstegen.',
+    body: `Ett aktiebolag blir en egen juridisk person när det har registrerats. Innan dess behöver grundarna fatta beslut om bland annat ägande, styrelse, verksamhet och räkenskapsår. Det är enklare att reda ut de frågorna före registreringen än när avtal och fakturor redan är på gång.
+
+## 1. Bestäm vad bolaget ska göra
+
+Skriv en kort beskrivning av verksamheten och kontrollera om den kräver särskilt tillstånd. Välj företagsnamn och fundera igenom vem som ska äga aktierna, sitta i styrelsen och kunna teckna bolagets firma. Om ni är flera grundare är ett aktieägaravtal ett sätt att dokumentera hur ni tänker hantera ansvar, arbetsinsatser och en eventuell separation.
+
+## 2. Ordna aktiekapital och bildningshandlingar
+
+För ett privat aktiebolag krävs minst 25 000 kronor i aktiekapital. Grundarna upprättar stiftelseurkund och bolagsordning. Kapitalet kan i vissa fall bestå av egendom som är till nytta för verksamheten, men då gäller särskilda krav.
+
+När handlingarna är klara skickas registreringen till Bolagsverket. De flesta nystartade bolag ska också anmäla verklig huvudman. Kontrollera aktuella avgifter och anvisningar hos myndigheten innan du skickar in ansökan.
+
+## 3. Registrera skatt och moms
+
+Efter bolagsregistreringen ansöker företaget vid behov om F-skatt och momsregistrering hos Skatteverket. Ska bolaget betala ut lön behöver det registreras som arbetsgivare. Vilka registreringar som behövs beror på verksamheten och när den börjar.
+
+F-skatt betyder inte att alla skatter är färdigbetalda. Företaget behöver fortfarande lämna deklarationer och betala preliminärskatt enligt sitt beslut. Sätt en kalenderpåminnelse för varje rapporteringsdatum.
+
+## 4. Gör vardagsrutinerna innan de behövs
+
+Öppna ett konto för företagets betalningar, välj hur bokföringen ska skötas och bestäm vem som följer upp obetalda kundfakturor. Separera privata och företagets utgifter. Spara avtal, kvitton och fakturor i ett system där de går att hitta och säkerhetskopiera.
+
+Ett aktiebolag ska upprätta årsredovisning varje år och lämna in den till Bolagsverket. Styrelsen bär ansvaret även om en redovisningskonsult hjälper till. Lägg därför in årsbokslut, bolagsstämma och inlämning i företagets kalender från början.
+
+### Checklista
+
+- Bestäm ägare, styrelse, verksamhet och räkenskapsår.
+- Upprätta stiftelseurkund och bolagsordning.
+- Ordna minst 25 000 kronor i aktiekapital och registrera bolaget.
+- Anmäl verklig huvudman när det krävs.
+- Ansök om relevanta skatteregistreringar.
+- Sätt upp fakturering, bokföring och dokumentförvaring.
+
+Behöver upplägget anpassas efter flera ägare, apportegendom eller särskilda tillstånd bör du kontrollera kraven med Bolagsverket, verksamt.se eller en kvalificerad rådgivare innan du registrerar bolaget.`,
+    category: 'foretagande', articleType: 'guide', author: editor,
+    publishedAt: '2026-12-04T06:00:00+01:00', readingTimeMinutes: 5,
+    coverImage: photo.desk, coverCaption: 'Illustrationsbild: Andrew Neel / Unsplash.',
+    tags: ['Aktiebolag', 'Starta företag', 'Bolagsverket'], seoDescription: 'Steg för steg: aktiekapital, stiftelseurkund, registrering, F-skatt, moms och rutinerna du behöver före första fakturan.',
     isSecondaryHero: true,
-    isWire: false,
-    publishedAt: '2026-12-03T15:50:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/industry-factory.jpg',
-    coverCaption: 'Automatiserad produktion hos svenska verkstadsbolag drar nytta av stärkt europeisk industriefterfrågan.',
-    author: {
-      name: 'Johan Lindholm',
-      role: 'Näringslivsreporter',
-      initials: 'JL',
-      bio: 'Johan Lindholm bevakar svensk tillverkningsindustri, exportmarknader och energi på Bolagsrummet.',
-    },
-    tags: ['Export', 'Industri', 'Kronkurs', 'Tillverkning'],
-    seoDescription:
-      'Svenska exportföretag och verkstadsindustrin ser växande orderböcker i Europa och Norden trots global osäkerhet.',
-    body: `Den svenska exportmotorn visar oväntad styrka när flera medelstora industriföretag nu redovisar ökande orderingång från nyckelmarknader som Tyskland, Norge och Danmark.
-
-Kombinationen av automatiserade fabriker, hög leveranssäkerhet och en fortsatt konkurrenskraftig svensk krona har gett svenska underleverantörer ett tydligt övertag i upphandlingar mot kontinentaleuropeiska konkurrenter.
-
-## Brist på komponentingenjörer bromsar expansion
-
-Samtidigt är utmaningen på hemmaplan tydlig: när produktionen ska skalas upp saknas utbildade CNC-operatörer och automationsingenjörer.
-
-> "Vår begränsning just nu är inte bristen på kunder, utan att hitta tillräckligt många erfarna tekniker som vill jobba utanför storstäderna."
-
-Flera branschorganisationer kräver nu snabbare yrkesutbildningar och förenklade regler för arbetskraftsinvandring av specialistkompetens.`,
+    keyTakeaways: ['Ett privat aktiebolag behöver minst 25 000 kronor i aktiekapital.', 'Bolaget behöver registreras innan det kan uppträda som juridisk person.', 'F-skatt, moms och arbetsgivarregistrering är separata frågor att bedöma utifrån verksamheten.', 'Styrelsen ansvarar för att årsredovisningen lämnas in i tid.'],
+    sources: [
+      { label: 'Verksamt: starta och registrera aktiebolag', url: 'https://verksamt.se/starta-foretag/valj-foretagsform/aktiebolag' },
+      { label: 'Bolagsverket: jämför företagsformer', url: 'https://bolagsverket.se/foretag/jamforforetagsformer.1151.html' },
+      { label: 'Bolagsverket: årsredovisning för aktiebolag', url: 'https://bolagsverket.se/foretag/aktiebolag/arsredovisningforaktiebolag.html' },
+    ],
   },
-
-  // 3. HERO SECONDARY 2 [Företagande]
   {
-    id: 'art-3',
-    slug: 'skatteverket-skarper-kontrollen-av-kvitton-och-utlagg',
-    title: 'Skatteverket skärper kontrollen av kvitton och utlägg – här är fällorna företagen missar',
-    ingress:
-      'Riktade granskningar visar att nära fyra av tio mindre bolag brister i underlagen för ingående moms. Kortslippar och otydlig representation står för flest underkända avdrag.',
-    category: 'foretagande',
-    articleType: 'guide',
-    isSecondaryHero: true,
-    isWire: false,
+    id: 'guide-company-form', slug: 'enskild-firma-eller-aktiebolag-sa-valjer-du',
+    title: 'Enskild firma eller aktiebolag? Så jämför du innan du väljer',
+    ingress: 'Företagsformen påverkar ansvar, administration och hur resultatet beskattas. Börja med risk och arbetssätt – jämför sedan skatteregler utifrån din egen situation.',
+    body: `Enskild näringsverksamhet och aktiebolag är två vanliga sätt att driva företag i Sverige. De skiljer sig i juridiskt ansvar, formella krav och hur företagets resultat hanteras. Det finns ingen omsättningsgräns som automatiskt gör den ena formen rätt för alla.
+
+## Ansvar och separation
+
+I enskild näringsverksamhet är du och verksamheten inte separata juridiska personer. Du ansvarar personligen för avtal och skulder som hör till näringsverksamheten. Ett aktiebolag är däremot en egen juridisk person, och aktieägarnas ansvar är normalt begränsat till satsat kapital.
+
+Begränsningen är inte ett frikort från ansvar. Styrelseledamöter kan få personligt ansvar i vissa situationer, till exempel om reglerna om kontrollbalansräkning inte följs. Personliga borgensåtaganden innebär också att du själv kan bli betalningsskyldig enligt borgensavtalet.
+
+## Administration och kapital
+
+Enskild näringsverksamhet har enklare formalia, men du behöver ändå sköta bokföring och deklaration. Ett aktiebolag kräver minst 25 000 kronor i aktiekapital, registrering hos Bolagsverket och en årsredovisning varje år. Bolaget ska också hålla företagets ekonomi åtskild från ägarens privata ekonomi.
+
+Den löpande administrationen beror även på antal anställda, kunder, lager, momsregler och om du anlitar redovisningshjälp. Jämför därför en konkret uppskattning av kostnader och tid – inte bara registreringsavgiften.
+
+## Skatten beror på helheten
+
+I enskild näringsverksamhet beskattas överskottet hos näringsidkaren och egenavgifter kan tillkomma. I aktiebolag beskattas bolagets vinst i bolaget, medan lön och eventuell utdelning beskattas hos ägaren enligt regler som beror på omständigheterna.
+
+Det går därför inte att säga att aktiebolag alltid lönar sig över en enda viss vinstnivå. Lön från annan anställning, socialförsäkring, pensionssparande, behov av att återinvestera och reglerna för fåmansföretag kan påverka utfallet. Gör en jämförelse med aktuella uppgifter från Skatteverket eller ta hjälp av en redovisningskonsult.
+
+## En enkel beslutsordning
+
+1. Bedöm den ekonomiska risken i avtal, investeringar och kundåtaganden.
+2. Fundera på om du ska driva verksamheten ensam eller med delägare.
+3. Räkna på kostnaden för administration, kapitalbehov och rådgivning.
+4. Jämför skatt, pension och socialförsäkring för just dina förutsättningar.
+5. Se över företagsformen på nytt när verksamheten ändras.
+
+Det är möjligt att byta företagsform, men ombildning kan få skattemässiga och juridiska följder. Ta reda på hur tillgångar, avtal och moms ska hanteras innan du flyttar verksamheten.`,
+    category: 'foretagande', articleType: 'guide', author: editor,
+    publishedAt: '2026-12-03T06:00:00+01:00', readingTimeMinutes: 5,
+    coverImage: photo.meeting, coverCaption: 'Illustrationsbild: Vitaly Gariev / Unsplash.',
+    tags: ['Enskild firma', 'Aktiebolag', 'Företagsform'], seoDescription: 'Jämför enskild näringsverksamhet och aktiebolag utifrån ansvar, kapital, administration och beskattning.',
     showBokixTip: true,
-    publishedAt: '2026-12-03T14:40:00+01:00',
-    readingTimeMinutes: 5,
-    coverImage: '/images/finance-desk.jpg',
-    coverCaption: 'Dokumentationskraven på digitala verifikationer kvarstår trots att papperskvitton får kastas.',
-    author: {
-      name: 'Astrid Bergqvist',
-      role: 'Ekonomiredaktör',
-      initials: 'AB',
-      bio: 'Astrid Bergqvist bevakar skatterätt, redovisning och regelverk för svenska ägarledda bolag på Bolagsrummet.',
-    },
-    tags: ['Skatteverket', 'Kvitton', 'Bokföring', 'Momsregler'],
-    seoDescription:
-      'Skatteverket skärper granskningen av företags kvitton, moms och utlägg. Se checklistan för godkända verifikationer.',
-    keyTakeaways: [
-      'Papperskvitton får kastas efter digitalisering — men bilden måste vara skarp, komplett och lagrad säkert i 7 år.',
-      'Kortterminalens kvittoslip duger aldrig som momsunderlag; fullständig momsspecifikation krävs.',
-      'Representation utan dokumenterat affärssyfte och deltagarlista underkänns regelmässigt.',
-    ],
-    body: `Trots förenklingar kring pappersarkivering har Skatteverkets senaste kontrollinsatser visat att många mindre aktiebolag och enskilda firmor slarvar med vad som faktiskt krävs på ett verifikat.
-
-I nära fyra av tio granskade momsdeklarationer har handläggare upptäckt ofullständiga underlag vid kortköp, restaurangbesök och resor.
-
-## Kortslippen som kostar tusenlappar
-
-Den vanligaste bristen gäller snabba inköp där enbart kortterminalens betalningsbekräftelse sparas i stället för själva specificerade kvittot med momsbelopp och organisationsnummer.
-
-> "Ett kontoutdrag visar bara att pengar flyttats, aldrig vad som köpts eller vilken momssats som gäller. Saknas specifikationen ryker momsavdraget direkt."
-
-:::fakta
-**Checklista: Godkänt kvitto enligt bokföringslagen**
-1. Datum för inköpet och utfärdandet.
-2. Säljarens fullständiga namn, adress och momsregistreringsnummer.
-3. Beskrivning av varan eller tjänsten.
-4. Pris exklusive moms samt specificerad moms i kronor per momssats.
-:::
-
-## Rutiner minskar felen
-
-Allt fler moderna ekonomiverktyg — från klassiska plattformar till svenska uppstickare som **Bokix** — bygger nu in automatiska kontroller som varnar direkt om momsrad eller datum saknas på ett inskickat kvitto.`,
-    faqs: [
-      {
-        question: 'Får jag slänga papperskvittot direkt efter skanning?',
-        answer:
-          'Ja, så snart verifikatet överförts till ett läsbart och säkert digitalt format enligt bokföringslagen får pappersoriginalet förstöras.',
-      },
-      {
-        question: 'Hur länge måste digitala kvitton sparas?',
-        answer:
-          'Räkenskapsinformation måste alltid sparas ordnat och säkert i minst 7 år efter utgången av det kalenderår då räkenskapsåret avslutades.',
-      },
+    keyTakeaways: ['En enskild näringsidkare ansvarar personligen för verksamhetens skulder.', 'Ett aktiebolag är en separat juridisk person men styrelseansvar och personlig borgen kan fortfarande spela roll.', 'Skatten går inte att jämföra med en enda generell brytpunkt.'],
+    sources: [
+      { label: 'Verksamt: välj företagsform', url: 'https://verksamt.se/starta-foretag/valj-foretagsform' },
+      { label: 'Bolagsverket: jämför företagsformer', url: 'https://bolagsverket.se/foretag/jamforforetagsformer.1151.html' },
+      { label: 'Verksamt: starta aktiebolag', url: 'https://verksamt.se/starta-foretag/valj-foretagsform/aktiebolag' },
     ],
   },
-
-  // 4. WIRE 1 [Nyheter - 16:45]
   {
-    id: 'art-4',
-    slug: 'arbetsmarknaden-2026-brist-pa-tekniker-och-ekonomer',
-    title: 'Ny rapport: Fortsatt huggsexa om erfarna ekonomer och systemutvecklare trots svalare arbetsmarknad',
-    ingress:
-      'Medan nyexaminerade möter hårdare konkurrens skriker svenska medelstora bolag efter seniora ekonomichefer och specialister.',
-    category: 'nyheter',
-    articleType: 'news',
-    isWire: true,
-    wireTime: '16:45',
-    publishedAt: '2026-12-03T16:45:00+01:00',
-    readingTimeMinutes: 3,
-    coverImage: '/images/stockholm-city.jpg',
-    author: {
-      name: 'Johan Lindholm',
-      role: 'Näringslivsreporter',
-      initials: 'JL',
-      bio: 'Johan Lindholm bevakar svensk tillverkningsindustri, exportmarknader och energi på Bolagsrummet.',
-    },
-    tags: ['Arbetsmarknad', 'Rekrytering', 'Kompetens'],
-    seoDescription:
-      'Bristen på erfarna ekonomer och utvecklare består i svenska företag trots högre arbetslöshet totalt.',
-    body: `En färsk rekryteringsbarometer visar en tydligt tudelad svensk arbetsmarknad inför 2027. Samtidigt som det finns gott om sökande till breda administrativa roller är bristen på erfarna controllers, lönespecialister och seniora systemingenjörer akut.
+    id: 'guide-digital-bookkeeping', slug: 'digital-bokforing-kvitton-och-arkivering-regler',
+    title: 'Digital bokföring: så sparar du kvitton och underlag enligt reglerna',
+    ingress: 'Papperskvitton kan i många fall förstöras efter säker digitalisering. Men bokföringsmaterialet ska fortfarande vara läsbart, ordnat och bevaras under rätt tid.',
+    body: `Ett kvitto är mer än ett bevis på att pengar har dragits från kontot. Tillsammans med fakturor, avtal och andra verifikationer visar det vad företagets affärshändelse gäller. Underlagen behöver därför gå att koppla till bokföringen även långt efter inköpet.
 
-Flera växande bolag väljer därför att i allt högre grad automatisera löpande ekonomirutiner för att frigöra sina mest erfarna medarbetare till analys och affärsstöd.`,
-  },
+## Vad ska sparas?
 
-  // 5. WIRE 2 [Näringsliv - 15:20]
-  {
-    id: 'art-5',
-    slug: 'e-handeln-vander-uppat-men-returer-pressar-marginalerna',
-    title: 'Svensk e-handel vänder uppåt igen – men dyra returer och frakter pressar lönsamheten',
-    ingress:
-      'Omsättningen ökar i svenska nätbutiker, men allt fler aktörer överger fria returer för att rädda bruttomarginalen.',
-    category: 'naringsliv',
-    articleType: 'news',
-    isWire: true,
-    wireTime: '15:20',
-    publishedAt: '2026-12-03T15:20:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/warehouse-logistics.jpg',
-    author: {
-      name: 'Linnea Forsberg',
-      role: 'Handelsreporter',
-      initials: 'LF',
-      bio: 'Linnea Forsberg följer svensk detaljhandel, e-handel, logistik och betallösningar på Bolagsrummet.',
-    },
-    tags: ['E-handel', 'Logistik', 'Returer', 'Marginaler'],
-    seoDescription:
-      'Svensk e-handel växer igen, men högre returkostnader tvingar nätbutiker att skärpa sin prissättning.',
-    body: `Färska handelssiffror bekräftar att svenska konsumenter ökar sina köp online inom hem, teknik och specialhandel. Men bakom omsättningslyftet sker en tydlig strategiändring hos grundare och logistikchefer.
+Spara räkenskapsinformation som behövs för att förstå och följa företagets bokföring. Det omfattar bland annat verifikationer, fakturor, bokföringsposter och underlag till bokslut. Skatteverket anger att bokföringen ska bevaras i sju år efter det kalenderår då räkenskapsåret avslutades.
 
-Allt fler svenska handlare inför en fast returavgift på 49–79 kronor. Erfarenheten visar att detta dramatiskt minskar andelen okynnesreturer och skyddar täckningsbidraget på varje orderrad.
+Från den 1 juli 2024 får papperskvitton och pappersfakturor förstöras efter att de har överförts till ett elektroniskt format, under förutsättning att överföringen är säker och informationen inte riskerar att förändras eller försvinna. En snabb mobilbild utan kontroll av läsbarhet är inte en tillräcklig rutin.
 
-> "En retur kostar ofta tre gånger så mycket som man först räknar med när lagerplock, emballage och värdeminskning räknas in."`,
-  },
+## En hållbar rutin för digitala underlag
 
-  // 6. WIRE 3 [Företagande - 13:40]
-  {
-    id: 'art-6',
-    slug: 'rekordmanga-uf-foretag-startas-i-norra-sverige',
-    title: 'Rekordmånga UF-företag i norr: "En ny generation digitala entreprenörer"',
-    ingress:
-      'Gymnasieelever i Västerbotten och Norrbotten driver fler bolag än någonsin — med e-handel och mjukvara i spetsen.',
-    category: 'foretagande',
-    articleType: 'news',
-    isWire: true,
-    wireTime: '13:40',
-    publishedAt: '2026-12-03T13:40:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/startup-team.jpg',
-    author: {
-      name: 'Linnea Forsberg',
-      role: 'Handelsreporter',
-      initials: 'LF',
-      bio: 'Linnea Forsberg följer svensk detaljhandel, e-handel, logistik och betallösningar på Bolagsrummet.',
-    },
-    tags: ['UF-företag', 'Entreprenörskap', 'Ungt företagande'],
-    seoDescription:
-      'Rekordmånga gymnasieelever startar UF-företag i norra Sverige med fokus på digitala tjänster och e-handel.',
-    body: `Höstens nyregistreringar inom Ung Företagsamhet slår historiska rekord i norra Sverige. Jämfört med tidigare år syns ett tydligt teknikskifte där unga entreprenörer snabbt kombinerar sociala medier med egna webbutiker och digitala betalflöden.
+1. Fotografera eller skanna hela dokumentet så att datum, belopp, säljare och moms framgår.
+2. Koppla underlaget till rätt affärshändelse och bokföringspost.
+3. Kontrollera att filen går att öppna och läsa innan pappersoriginalet förstörs.
+4. Begränsa åtkomst och säkerhetskopiera materialet.
+5. Spara informationen så att den går att hitta under hela arkiveringstiden.
 
-Enligt lokala UF-rådgivare är den största utmaningen för många unga team att få samma disciplin i bokföringen som i försäljningen – något som drivit på efterfrågan på lättanvända svenska redovisningsverktyg direkt i mobilen.`,
-  },
+Det är klokt att behålla en tydlig struktur även när ett bokföringsprogram hanterar lagringen. Använd konsekventa namn, separera företagets material från privata dokument och kontrollera vad som händer med export och säkerhetskopior om du byter leverantör.
 
-  // 7. WIRE 4 [Tech & Innovation - 11:15]
-  {
-    id: 'art-7',
-    slug: 'sa-anvander-svenska-konsultbolag-ai-for-offerter',
-    title: 'Svenska konsultbolag tar täten med AI i säljprocessen – sparar fem timmar i veckan',
-    ingress:
-      'Mindre byråer inom IT och rådgivning låter interna AI-flöden omvandla kundmöten till strukturerade offertutkast på minuter.',
-    category: 'tech-innovation',
-    articleType: 'news',
-    isWire: true,
-    wireTime: '11:15',
-    publishedAt: '2026-12-03T11:15:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/tech-office.jpg',
-    author: {
-      name: 'Erik Nyström',
-      role: 'Techreporter',
-      initials: 'EN',
-      bio: 'Erik Nyström bevakar svenska techbolag, AI-verktyg och SaaS-sektorn på Bolagsrummet.',
-    },
-    tags: ['AI', 'Konsultbolag', 'Digitalisering', 'Produktivitet'],
-    seoDescription:
-      'Svenska konsultbolag sparar debiterbar tid genom att använda företagsanpassade AI-flöden för möten och offerter.',
-    body: `För konsultbolag med upp till 20 anställda är ledtiden från kundmöte till skickad offert ofta avgörande för vem som vinner affären.
+## Vanliga missar
 
-Genom att koppla mötestranskribering till bolagets egna prislistor och villkorsmallar kan konsulter idag ta fram ett välskrivet utkast på mindre än en kvart. Nyckeln, betonar säkerhetsexperter, är att använda slutna företagslicenser där kunddata aldrig används för extern modellträning.`,
-  },
+Ett kontoutdrag visar normalt att en betalning har skett, men inte tillräckligt tydligt vad som köpts eller hur beloppet ska bedömas. Ett kvitto kan också sakna viktig information eller vara så blekt att det inte går att läsa. Be säljaren om en kopia när underlaget inte håller.
 
-  // 8. WIRE 5 [Debatt & Analys - 09:05]
-  {
-    id: 'art-8',
-    slug: 'b2b-forsaljning-darfor-slar-telefonsamtal-automatiska-utskick',
-    title: 'Krönika: Varför ett personligt telefonsamtal återigen slår automatiserade säljmejl',
-    ingress:
-      'När allas inkorgar svämmar över av AI-mejl har mänsklig närvaro och telefonen blivit den vassaste konkurrensfördelen i B2B.',
-    category: 'debatt-analys',
-    articleType: 'news',
-    isWire: true,
-    wireTime: '09:05',
-    publishedAt: '2026-12-03T09:05:00+01:00',
-    readingTimeMinutes: 3,
-    coverImage: '/images/boardroom-talk.jpg',
-    author: {
-      name: 'Henrik Lindström',
-      role: 'Chefredaktör',
-      initials: 'HL',
-      bio: 'Henrik Lindström är chefredaktör på Bolagsrummet och bevakar makroekonomi, räntepolitik och svenskt näringsliv.',
-    },
-    tags: ['B2B', 'Försäljning', 'Ledarskap', 'Krönika'],
-    seoDescription:
-      'Krönika om B2B-försäljning: Varför personlig kontakt och genomarbetade samtal slår massutskick.',
-    body: `Under flera år handlade nästan all försäljningsrådgivning om maximal automatisering. Tusentals prospekt skulle matas in i sekvenser som skrev personliga hälsningar med hjälp av språkmodeller.
+Ansvar för bokföringen ligger kvar hos företaget även om en redovisningskonsult eller ett digitalt system hjälper till. Gör därför en månadsvis kontroll av att transaktioner har underlag och att materialet går att återfinna.
 
-Resultatet? Beslutsfattare i svenska bolag möts av femtio likadana mejl varje morgon och raderar dem på reflex. De bolag som växer snabbast idag har därför återgått till gammaldags research på tio utvalda kunder om dagen – och ett ärligt, rakt telefonsamtal.`,
-  },
+### Praktiskt tips
 
-  // 9. DAGENS VIKTIGASTE LÄSNING #1 [Ekonomi & Politik]
-  {
-    id: 'art-9',
-    slug: 'regeringens-forslag-om-enklare-3-12-regler-detta-galler',
-    title: 'Nya 3:12-förslaget för fåmansbolag: Så förändras skatten på utdelning för ägarledda företag',
-    ingress:
-      'Förenklingsregeln och löneunderlaget ritas om i grunden. För många konsult- och ägarledda bolag innebär reformen ett högre grundbelopp för lågbeskattad utdelning.',
-    category: 'ekonomi-politik',
-    articleType: 'news',
-    publishedAt: '2026-12-02T16:15:00+01:00',
-    readingTimeMinutes: 5,
-    coverImage: '/images/newspaper-desk.jpg',
-    author: {
-      name: 'Astrid Bergqvist',
-      role: 'Ekonomiredaktör',
-      initials: 'AB',
-      bio: 'Astrid Bergqvist bevakar skatterätt, redovisning och regelverk för svenska ägarledda bolag på Bolagsrummet.',
-    },
-    tags: ['3:12-reglerna', 'Fåmansbolag', 'Skatt', 'Utdelning'],
-    seoDescription:
-      'Genomgång av förändringarna i 3:12-reglerna för aktiebolag och hur det påverkar utdelningsutrymmet på K10-blanketten.',
-    body: `De så kallade 3:12-reglerna styr hur mycket vinst en aktiv ägare av ett fåmansaktiebolag får ta ut till 20 procents kapitalskatt i stället för att betala hög inkomstskatt som lön.
-
-Med det uppdaterade regelverket slås förenklingsregeln och huvudregeln ihop till en mer enhetlig modell med höjt grundbelopp, samtidigt som det särskilda löneuttagskravet förenklas för bolag med anställda.
-
-## Vinnare och förlorare på förändringen
-
-Konsultbolag och enmansaktiebolag utan anställda får generellt ett högre schablonmässigt utdelningsutrymme per år, medan större delägarledda byråer med många delägare under fyra procent ägarandel behöver se över sina ägarstrukturer i god tid.`,
-  },
-
-  // 10. DAGENS VIKTIGASTE LÄSNING #2 [Tech & Innovation - Objective Bokix SaaS News]
-  {
-    id: 'art-10',
-    slug: 'svenska-saas-uppstickaren-bokix-utmanar-jattarna',
-    title: 'Uppstickaren Bokix utmanar bokföringsjättarna: "Småbolag betalar för menyer de aldrig öppnar"',
-    ingress:
-      'Marknaden för ekonomisystem i Sverige domineras av Fortnox och Spiris. Nu växer yngre aktörer som Bokix snabbt genom att satsa på hastighet, lägre totalkostnad och enkelhet för mindre aktiebolag.',
-    category: 'tech-innovation',
-    articleType: 'news',
-    publishedAt: '2026-12-02T14:20:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/office-meeting.jpg',
-    author: {
-      name: 'Erik Nyström',
-      role: 'Techreporter',
-      initials: 'EN',
-      bio: 'Erik Nyström bevakar svenska techbolag, AI-verktyg och SaaS-sektorn på Bolagsrummet.',
-    },
-    tags: ['SaaS', 'Bokix', 'Fortnox', 'Spiris', 'Fintech'],
-    seoDescription:
-      'Svenska SaaS-bolaget Bokix utmanar Fortnox och Spiris med ett avskalat ekonomisystem riktat mot småbolag och enskilda firmor.',
-    body: `Efter ett decennium av kraftig konsolidering på den svenska marknaden för ekonomiprogramvara syns nu en ny våg av utmanare. När prishöjningar och moduluppdelade abonnemang väcker irritation bland mindre företagare passar yngre techbolag på att positionera sig.
-
-Ett av bolagen som fått fart under 2026 är svenska **Bokix**, vars plattform riktar sig mot enmansbolag, konsulter, e-handlare och UF-företag som vill sköta fakturering, kvitton och moms i ett enda avskalat arbetsflöde.
-
-## Avskalat alternativ till komplexa affärssystem
-
-– Många traditionella program har byggts ut för medelstora koncerner och redovisningsbyråer under 20 år. För den som bara driver ett mindre AB eller enskild firma blir inlärningströskeln onödigt hög, säger SaaS-analytikern Karin Holm.
-
-Samtidigt är konkurrensen knivskarp: både Fortnox och Spiris har djupa byråekosystem och hundratals färdiga integrationer. För utmanare som Bokix avgörs tillväxten framåt av hur väl automatisk AI-bokföring och bankkopplingar levererar i vardagen.`,
-  },
-
-  // 11. DAGENS VIKTIGASTE LÄSNING #3 [Debatt & Analys - Objective Comparison Test]
-  {
-    id: 'art-11',
-    slug: 'stort-test-basta-bokforingsprogrammet-2026',
-    title: 'Stort test: Bästa bokföringsprogrammet 2026 – Bokix, Bokio, Spiris och Fortnox i närkamp',
-    ingress:
-      'Vilket system ger bäst överblick och lägst månadskostnad för svenska företag? Bolagsrummet har testat fyra av marknadens mest omtalade bokföringsplattformar.',
-    category: 'debatt-analys',
-    articleType: 'comparison',
+Välj en fast veckodag för att gå igenom nya inköp och saknade underlag. En kort återkommande avstämning minskar risken att du måste rekonstruera en affärshändelse långt senare.`,
+    category: 'foretagande', articleType: 'guide', author: editor,
+    publishedAt: '2026-12-02T06:00:00+01:00', readingTimeMinutes: 4,
+    coverImage: photo.paperwork, coverCaption: 'Illustrationsbild: Andrew Neel / Unsplash.',
+    tags: ['Bokföring', 'Kvitton', 'Arkivering'], seoDescription: 'Regler för digitala kvitton, bokföringsunderlag och arkiveringstid – med en praktisk checklista för småföretag.',
     showBokixTip: true,
-    publishedAt: '2026-12-01T15:00:00+01:00',
-    updatedAt: '2026-12-03T10:00:00+01:00',
-    readingTimeMinutes: 7,
-    coverImage: '/images/laptop-coffee.jpg',
-    author: {
-      name: 'Astrid Bergqvist',
-      role: 'Ekonomiredaktör',
-      initials: 'AB',
-      bio: 'Astrid Bergqvist bevakar skatterätt, redovisning och regelverk för svenska ägarledda bolag på Bolagsrummet.',
-    },
-    tags: ['Test', 'Bokföringsprogram', 'Bokix', 'Fortnox', 'Spiris', 'Bokio'],
-    seoDescription:
-      'Oberoende jämförelse 2026 av Bokix, Bokio, Spiris och Fortnox: pris, användarvänlighet, funktioner och betyg.',
-    keyTakeaways: [
-      'Fortnox och Spiris är bäst rustade för större bolag med flera anställda och byråsamarbeten, men kräver tilläggsmoduler.',
-      'Bokio ger en lättillgänglig helhet med företagskonto men blir dyrare i takt med att bolaget växer.',
-      'Bokix kammar hem toppbetyg i enkelhet och prisvärdhet för mindre aktiebolag, enskild firma och UF-företag.',
-    ],
-    comparisonRows: [
-      {
-        feature: 'Bäst för',
-        bokix: 'Småbolag, enskild firma & UF',
-        bokio: 'Konsulter & enmansbolag',
-        spiris: 'Växande AB & byråkunder',
-        fortnox: 'Mindre till medelstora AB',
-      },
-      {
-        feature: 'Användarvänlighet',
-        bokix: '★★★★★ (Snabbast igång)',
-        bokio: '★★★★☆ (Tydligt gränssnitt)',
-        spiris: '★★★☆☆ (Kräver viss vana)',
-        fortnox: '★★★☆☆ (Omfattande menyer)',
-      },
-      {
-        feature: 'Prismodell',
-        bokix: 'Tydligt paket utan dolda moduler',
-        bokio: 'Nivåbaserat abonnemang',
-        spiris: 'Grundpaket + tillägg',
-        fortnox: 'Löpande per modul & användare',
-      },
-      {
-        feature: 'Stöd för UF-företag',
-        bokix: 'Ja, anpassat flöde',
-        bokio: 'Begränsat',
-        spiris: 'Via separat avtal',
-        fortnox: 'Via skolsamarbete',
-      },
-      {
-        feature: 'Lager & Artikelkoll',
-        bokix: 'Inbyggd FIFO- & prisöversikt',
-        bokio: 'Enklare artikellista',
-        spiris: 'Via tilläggsmodul',
-        fortnox: 'Tilläggsmodul Lager',
-      },
-    ],
-    body: `Att byta eller välja bokföringsprogram påverkar arbetsveckan för tusentals svenska företagare. Vi har skapat identiska testföretag och kört vardagliga flöden – från skapade kundfakturor till hantering av 20 kvitton och momsrapport – hos **Bokix**, **Bokio**, **Spiris** och **Fortnox**.
-
-## Resultat i korthet
-
-**Fortnox** och **Spiris** behåller positionen som branschstandard när en extern redovisningskonsult ska sköta bokslut och komplex lön. Deras bredd är svårslagen, men prislappen springer snabbt iväg för mindre bolag när lager, skanning och e-faktura läggs på.
-
-**Bokio** fortsätter att locka soloentreprenörer som vill samla företagskort och bokföring på ett ställe, medan **Bokix** tar testets förstaplats för snabbhet, prisbild och tydlighet. Särskilt positivt är hur sömlöst fakturering, artikelprissättning och bokföring hänger ihop utan onödiga extramoduler.`,
-    faqs: [
-      {
-        question: 'Kan jag flytta bokföringen via SIE-fil mellan programmen?',
-        answer:
-          'Ja, samtliga seriösa svenska bokföringsprogram stödjer export och import via branschstandarden SIE4, vilket gör ett byte möjligt när som helst.',
-      },
+    keyTakeaways: ['Räkenskapsinformation ska bevaras i sju år efter det kalenderår räkenskapsåret avslutades.', 'Pappersoriginal kan förstöras efter säker digital överföring enligt reglerna som gäller sedan juli 2024.', 'Det är företaget som fortfarande ansvarar för att bokföringen är korrekt och underlagen går att läsa.'],
+    sources: [
+      { label: 'Skatteverket: bokföring – vad kräver lagen?', url: 'https://www.skatteverket.se/foretagochorganisationer/foretagare/bokforingochbokslut/bokforingvadkraverlagen.4.18e1b10334ebe8bc80005195.html' },
+      { label: 'Skatteverket: bokföring för dig som startar företag', url: 'https://www.skatteverket.se/foretag/drivaforetag/startaochregistrera/fordigsomvillstartaforetag.4.6e8a1495181dad540842251.html' },
     ],
   },
-
-  // 12. NATIVE PARTNER ARTICLE (Placed cleanly lower in the feed!) [Företagande]
   {
-    id: 'art-12',
-    slug: 'sa-kapar-du-administrationen-till-10-minuter-i-veckan',
-    title: 'Så kapar du administrationen till 10 minuter i veckan – nya arbetsflödet för småbolag och UF',
-    ingress:
-      'Genom att låta kvitton, kundfakturor och momsunderlag flöda automatiskt slipper du helgpass vid datorn. Så här sätter du rutinen från första dagen.',
-    category: 'foretagande',
-    articleType: 'native',
-    isSponsored: true,
+    id: 'guide-invoice-checklist', slug: 'faktura-checklista-uppgifter-som-maste-finnas',
+    title: 'Fakturans innehåll: checklista för dig som säljer till företag',
+    ingress: 'Datum och löpnummer räcker inte alltid. En fullständig faktura behöver bland annat identifiera säljare, köpare, vad som sålts och hur momsen har beräknats.',
+    body: `En tydlig faktura gör det lättare för kunden att betala och för båda företagen att bokföra affären. När momsreglerna kräver en fullständig faktura måste den innehålla vissa uppgifter. Det finns undantag och särskilda hänvisningar, så kontrollera reglerna när affären avviker från vanlig inrikes försäljning.
+
+## Checklista för fullständig faktura
+
+Skatteverkets vägledning anger bland annat att fakturan ska innehålla:
+
+- datum då fakturan utfärdades och ett unikt löpnummer
+- säljarens namn, adress och momsregistreringsnummer
+- köparens namn och adress
+- vad som har sålts, mängd eller omfattning samt pris
+- beskattningsunderlag för varje momssats, tillämpad skattesats och momsbelopp
+- datum för leverans eller betalning i förskott när det skiljer sig från fakturadatumet
+
+Vid omvänd betalningsskyldighet kan ytterligare uppgifter behövas, bland annat köparens momsregistreringsnummer och en hänvisning till omvänd betalningsskyldighet. Det kan också finnas särskilda krav för exempelvis export, EU-handel och vissa branscher.
+
+## Skilj på betalningsvillkor och lagkrav
+
+Betalningsfrist, förfallodatum och kontaktuppgifter är viktiga för en fungerande affär, men de ska inte blandas ihop med momsreglernas obligatoriska innehåll. Ange villkoren tydligt så att kunden vet när betalning ska ske och hur en fråga om fakturan hanteras.
+
+Innan du skickar fakturan: stäm av att kundens juridiska namn och adress är rätt, att fakturanumret är unikt och att momssatsen passar försäljningen. Om fakturan krediteras eller korrigeras ska det finnas en spårbar koppling mellan originalet och rättelsen.
+
+## När kunden är i ett annat land
+
+Försäljning till företag i andra EU-länder omfattas ofta av omvänd betalningsskyldighet, men inte i alla situationer. Kontrollera köparens VAT-nummer i EU:s VIES-tjänst och spara dokumentation av kontrollen. Försäljning till privatpersoner har andra regler.
+
+### En bra arbetsrutin
+
+Använd en fakturamall som har fält för samtliga relevanta uppgifter och lås löpnummer så att du inte råkar skapa dubbletter. Låt någon annan kontrollera en första faktura när du börjar sälja i ett nytt land eller med en ny momshantering.`,
+    category: 'foretagande', articleType: 'guide', author: editor,
+    publishedAt: '2026-12-01T06:00:00+01:00', readingTimeMinutes: 4,
+    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    tags: ['Fakturering', 'Moms', 'Småföretag'], seoDescription: 'Fakturamallens viktigaste uppgifter enligt Skatteverkets regler. Checklista för fakturor till företagskunder och EU-kunder.',
     showBokixTip: true,
-    publishedAt: '2026-12-01T11:00:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/founder-portrait.jpg',
-    author: {
-      name: 'Bokix Partnerstudio',
-      role: 'Sponsrat innehåll',
-      initials: 'BP',
-      bio: 'Kommersiellt innehåll framtaget i samarbete med Bokix (bokix.se).',
-    },
-    tags: ['Bokix', 'Automation', 'Småföretag', 'Bokföring'],
-    seoDescription:
-      'Partnerartikel i samarbete med Bokix: Så sparar du timmar varje månad på kvittohantering och fakturering.',
-    body: `För många företagare blir ekonomiadministrationen en tung börda först när kunderna börjar bli fler. Kvitton samlas på skrivbordet och avstämningen skjuts upp till sista veckan före momsdeklarationen.
-
-I samarbete med **Bokix** har vi sammanställt tre enkla rutiner som kapar veckans ekonomiadministration till tio minuter.
-
-## 1. Fota kvittot i samma stund som köpet sker
-
-Med direkt mobil uppladdning tolkas belopp, datum och moms automatiskt och läggs in på rätt BAS-konto direkt. Du slipper leta efter bleknade termokvitton månader senare.
-
-## 2. Koppla ihop offert, faktura och bokföring
-
-När samma system hanterar kundregister, artikelpriser och färdiga verifikat försvinner allt manuellt dubbelarbete. Betalningar prickas av direkt och resultaträkningen uppdateras i realtid.`,
-  },
-
-  // 13. [Näringsliv] - Svenska hamnar & grön sjöfart
-  {
-    id: 'art-13',
-    slug: 'svenska-hamnar-investerar-miljarder-i-gron-sjofart',
-    title: 'Svenska storhamnar investerar miljarder i elektrifiering och fossilfri godstrafik',
-    ingress:
-      'Göteborg och Trelleborg växlar upp utbyggnaden av landström och gröna korridorer för att möta industrins nya klimatkrav på transporter.',
-    category: 'naringsliv',
-    articleType: 'news',
-    publishedAt: '2026-11-30T14:00:00+01:00',
-    readingTimeMinutes: 4,
-    coverImage: '/images/nordic-harbor.jpg',
-    author: {
-      name: 'Johan Lindholm',
-      role: 'Näringslivsreporter',
-      initials: 'JL',
-      bio: 'Johan Lindholm bevakar svensk tillverkningsindustri, exportmarknader och energi på Bolagsrummet.',
-    },
-    tags: ['Logistik', 'Sjöfart', 'Hållbarhet', 'Infrastruktur'],
-    seoDescription:
-      'Svenska hamnar gör rekordstora investeringar i elanslutningar och grön sjöfart för att stärka exportens konkurrenskraft.',
-    body: `Stora exportbolag inom stål, skog och fordonsindustri ställer allt hårdare krav på att hela transportkedjan ska vara utsläppssnål. Nu svarar Sveriges största godshamnar med omfattande utbyggnad av elkraft vid kajerna och digitaliserad terminalhantering.`,
-  },
-
-  // 14. [Företagande - Guide] - AB vs Enskild Firma
-  {
-    id: 'art-14',
-    slug: 'aktiebolag-eller-enskild-firma-2026-komplett-genomgang',
-    title: 'Aktiebolag eller enskild firma 2026? Komplett genomgång av skatt, utdelning och risk',
-    ingress:
-      'Var går den verkliga brytpunkten för när aktiebolag lönar sig? Vi går igenom siffrorna, ansvarsfrågan och kraven på årsredovisning.',
-    category: 'foretagande',
-    articleType: 'guide',
-    showBokixTip: true,
-    publishedAt: '2026-11-29T10:00:00+01:00',
-    readingTimeMinutes: 6,
-    coverImage: '/images/executive-work.jpg',
-    author: {
-      name: 'Astrid Bergqvist',
-      role: 'Ekonomiredaktör',
-      initials: 'AB',
-      bio: 'Astrid Bergqvist bevakar skatterätt, redovisning och regelverk för svenska ägarledda bolag på Bolagsrummet.',
-    },
-    tags: ['Aktiebolag', 'Enskild firma', 'Skatt', 'Bolagsform'],
-    seoDescription:
-      'Jämför aktiebolag och enskild firma: aktiekapital, ansvarsfrihet, utdelning och bokföringskrav 2026.',
-    keyTakeaways: [
-      'Enskild firma passar för testverksamhet i mindre skala utan större affärsrisk.',
-      'Aktiebolag kräver 25 000 kr i aktiekapital men separerar din privatekonomi från bolaget.',
-      'Vid vinster över ca 500 000 kr per år – eller om du redan har en heltidslön – blir aktiebolag oftast skattemässigt överlägset.',
+    keyTakeaways: ['En fullständig faktura ska ha ett unikt löpnummer, parternas uppgifter och säljarens momsnummer.', 'Beskrivning, pris och moms behöver framgå per momssats.', 'EU-försäljning kan kräva särskilda uppgifter och kontroll av kundens VAT-nummer.'],
+    sources: [
+      { label: 'Skatteverket: momslagens regler om fakturering', url: 'https://www.skatteverket.se/foretagochorganisationer/moms/saljavarorochtjanster/fakturering.4.58d555751259e4d66168000403.html' },
+      { label: 'Skatteverket: försäljning till andra EU-länder', url: 'https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/forsaljningtillandraeulander' },
     ],
-    body: `Att välja företagsform är det första stora beslutet för varje ny entreprenör. Skillnaderna handlar både om hur mycket skatt du betalar på vinsten och vilken privatekonomisk risk du tar om något går snett.
-
-## Juridiskt skydd i aktiebolag
-
-I en enskild firma ansvarar du personligen för alla firmans avtal och skulder. I ett aktiebolag är bolaget en egen juridisk person och risken begränsas normalt till det satsade aktiekapitalet.`,
   },
-
-  // 15. [Näringsliv / Tech Guide] - Shopify & Stripe
   {
-    id: 'art-15',
-    slug: 'bokfora-forsaljning-i-shopify-och-stripe-moms-utland',
-    title: 'Så bokför du försäljning via Shopify och Stripe rätt – undvik fällorna med avgifter och EU-moms',
-    ingress:
-      'Många e-handlare bokför enbart nettobeloppet som trillar in på banken. Det gör både årsomsättningen och momsdeklarationen fel.',
-    category: 'tech-innovation',
-    articleType: 'guide',
-    showBokixTip: true,
-    publishedAt: '2026-11-27T12:00:00+01:00',
-    readingTimeMinutes: 5,
-    coverImage: '/images/commerce-store.jpg',
-    author: {
-      name: 'Linnea Forsberg',
-      role: 'Handelsreporter',
-      initials: 'LF',
-      bio: 'Linnea Forsberg följer svensk detaljhandel, e-handel, logistik och betallösningar på Bolagsrummet.',
-    },
-    tags: ['Shopify', 'Stripe', 'E-handel', 'OSS-moms'],
-    seoDescription:
-      'Guide för e-handlare: Så redovisar du Stripe-avgifter, bruttoförsäljning och OSS-moms i bokföringen.',
-    body: `Betalväxlar som Stripe och Shopify Payments drar sina transaktionsavgifter direkt innan pengarna betalas ut till ditt svenska företagskonto.
+    id: 'guide-eu-vat', slug: 'salja-till-eu-foretag-och-privatpersoner-moms',
+    title: 'Sälja till kunder i EU: så skiljer sig momsreglerna mellan företag och privatpersoner',
+    ingress: 'En EU-kund är inte automatiskt en momsfri affär. Kundtyp, tjänst eller vara, transport och registreringsnummer avgör vilken redovisning som kan bli aktuell.',
+    body: `När ett svenskt företag säljer till en kund i ett annat EU-land behöver det först veta om kunden är ett företag eller en privatperson. Reglerna skiljer sig också mellan varor och tjänster. Därför är det riskabelt att använda samma momsupplägg för alla utlandsorder.
 
-För att bokföringen ska bli rätt måste hela bruttobeloppet från kunden redovisas som försäljning (konto \`3001\`) och moms (\`2611\`), medan avgiften bokförs separat som en bankkostnad på konto \`6570\`.`,
+## Försäljning till ett företag
+
+Vid försäljning av varor eller vissa tjänster till ett momsregistrerat företag i ett annat EU-land tar säljaren ofta inte ut svensk moms. Köparen redovisar då momsen i sitt land. Säljaren behöver kontrollera kundens VAT-nummer i VIES vid försäljningstillfället och lämna uppgifter i periodisk sammanställning när det krävs.
+
+Ordet ”ofta” är viktigt: undantag finns. Exempelvis kan fastighetsanknutna tjänster, vissa persontransporter och försäljning där varan inte transporteras mellan länder få annan behandling. Kontrollera alltid den aktuella typen av affär.
+
+## Försäljning till en privatperson
+
+Vid distansförsäljning av varor till privatpersoner i andra EU-länder kan försäljningen behöva beskattas i kundens land. EU:s gemensamma tröskelvärde och reglerna om One Stop Shop påverkar hur momsen kan redovisas. Skatteverkets information beskriver när företaget kan använda OSS för att redovisa moms i ett land i stället för att hantera flera separata registreringar.
+
+Digitala tjänster till privatpersoner och varor som skickas från lager i ett annat land kan omfattas av ytterligare regler. Lagerland och leveransväg spelar roll, inte bara var företaget är registrerat.
+
+## Dokumentera beslutet
+
+Spara underlag som visar vem kunden är, vilket VAT-nummer som kontrollerades, vad som såldes, varifrån varan skickades och vilken momshantering som användes. Om affärsmodellen ändras – till exempel om du börjar lagra varor utomlands – gör en ny bedömning innan försäljningen fortsätter.
+
+### Innan du öppnar en ny marknad
+
+1. Dela upp kunderna mellan företag och privatpersoner.
+2. Kontrollera om du säljer varor, tjänster eller digitala tjänster.
+3. Kartlägg lager och transport mellan länder.
+4. Kontrollera VAT-nummer och vilka rapporter som ska lämnas.
+5. Läs Skatteverkets aktuella vägledning eller ta rådgivning för upplägget.
+
+Den här översikten ersätter inte en bedömning av den enskilda transaktionen. Momsreglerna beror på detaljer som avtal, kundstatus och hur leveransen går till.`,
+    category: 'ekonomi-politik', articleType: 'guide', author: editor,
+    publishedAt: '2026-11-30T06:00:00+01:00', readingTimeMinutes: 5,
+    coverImage: photo.shop, coverCaption: 'Illustrationsbild: Zhen Yao / Unsplash.',
+    tags: ['EU-moms', 'E-handel', 'Export'], seoDescription: 'Guide till moms vid försäljning inom EU: företag, privatpersoner, VAT-nummer, periodisk sammanställning och OSS.',
+    keyTakeaways: ['B2B-försäljning och försäljning till privatpersoner följer olika regler.', 'Kontrollera kundens VAT-nummer i VIES när det krävs.', 'Varornas lager- och transportland kan ändra hur momsen ska hanteras.'],
+    sources: [
+      { label: 'Skatteverket: försäljning till andra EU-länder', url: 'https://www.skatteverket.se/foretag/moms/saljavarorochtjanster/forsaljningtillandraeulander' },
+      { label: 'Skatteverket: redovisa distansförsäljning i OSS', url: 'https://www.skatteverket.se/foretag/moms/deklareramoms/ossredovisningavmomsenligtdesarskildaordningarna.4.5b35a6251761e691420b58e.html' },
+    ],
+  },
+  {
+    id: 'guide-cash-flow', slug: 'kassaflode-prognos-sa-foljer-du-foretagets-likviditet',
+    title: 'Kassaflöde i småföretag: bygg en enkel prognos och upptäck glapp i tid',
+    ingress: 'Ett företag kan visa vinst och ändå få ont om pengar när fakturor betalas sent eller stora utgifter kommer samtidigt. En rullande likviditetsprognos gör tidsglappet synligt.',
+    body: `Kassaflödet visar när pengar faktiskt kommer in och går ut. Det skiljer sig från resultatet, som också påverkas av intäkter och kostnader som bokförs vid en annan tidpunkt än betalningen. En enkel prognos hjälper företaget att se om det finns tillräckligt med likvida medel för kommande veckor.
+
+## Börja med en rullande period
+
+Gör en veckovis prognos för de närmaste 8–13 veckorna. Skriv in ingående banksaldo, förväntade kundinbetalningar, leverantörsbetalningar, löner, skatter, moms, hyra, lån och större inköp. Dela upp säkra betalningar och uppskattningar så att du ser hur osäker prognosen är.
+
+Utgå från fakturornas verkliga förfallodatum och företagets betalningshistorik. Om kunder regelbundet betalar senare än villkoren bör prognosen visa det. Räkna inte in en order som likvida medel förrän betalningen rimligen väntas komma.
+
+## Lägg in skatt och moms som egna rader
+
+Skatt och moms kan skapa stora utbetalningar som inte bör blandas ihop med den dagliga driften. Lägg in datum från företagets beslut och deklarationskalender. Om beloppet är osäkert, gör ett försiktigt intervall och följ upp när underlaget blir tydligare.
+
+## Testa vad som händer om planen spricker
+
+Gör minst två versioner: en basprognos och ett scenario där en större kund betalar sent eller försäljningen blir lägre. Jämför när saldot närmar sig den nivå som företaget behöver för löner och kritiska leverantörer. Prognosen kan inte förutse allt, men den kan ge tid att prata med bank, kunder eller leverantörer innan situationen blir akut.
+
+## Åtgärder när det uppstår ett glapp
+
+- Skicka fakturor snabbt och kontrollera att de når rätt mottagare.
+- Följ upp förfallna fakturor sakligt och enligt avtal.
+- Diskutera betalningsplan tidigt om du själv riskerar att betala sent.
+- Skjut upp inköp som inte är nödvändiga och räkna på alternativ finansiering.
+- Dokumentera beslut så att prognosen visar vad som ändrats.
+
+En prognos bör uppdateras varje vecka och jämföras med utfallet. När skillnaden återkommer på samma ställe finns ofta en rutin att förbättra: lagerköp, fakturering, betalningsvillkor eller bemanning.
+
+### Kom ihåg
+
+Likviditetsplanering är ett styrverktyg, inte en garanti för att finansiering finns. Om företaget inte kan betala sina skulder när de förfaller bör du agera direkt och söka kvalificerad ekonomisk eller juridisk rådgivning.`,
+    category: 'ekonomi-politik', articleType: 'guide', author: editor,
+    publishedAt: '2026-11-28T06:00:00+01:00', readingTimeMinutes: 4,
+    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    tags: ['Kassaflöde', 'Likviditet', 'Ekonomi'], seoDescription: 'Så gör du en rullande likviditetsprognos för småföretaget och planerar fakturor, skatt, moms och utgifter.',
+    keyTakeaways: ['Resultat och kassaflöde är inte samma sak.', 'En veckovis prognos över 8–13 veckor synliggör betalningsglapp.', 'Jämför prognosen med utfallet och uppdatera antagandena varje vecka.'],
+    sources: [
+      { label: 'Verksamt: starta och driva företag', url: 'https://verksamt.se/' },
+      { label: 'Skatteverket: datum för företagets deklarationer', url: 'https://www.skatteverket.se/foretag/skattekontobetalaochfatillbaka/skattedeklaration/skattekalender.4.18e1b10334ebe8bc80005197.html' },
+    ],
+  },
+  {
+    id: 'partner-bokix-bookkeeping', slug: 'bokix-partnerartikel-bokforingsrutin-for-smaforetag',
+    title: 'En enklare bokföringsrutin börjar med ordning på underlagen',
+    ingress: 'Kvitton, fakturor och betalningar blir lättare att stämma av när de hanteras nära affärshändelsen. I samarbete med Bokix går vi igenom ett enkelt arbetsflöde för mindre företag.',
+    body: `Bokföringen blir sällan enklare av att vänta. När kvitton hamnar i olika inkorgar och kundfakturor saknar tydlig uppföljning tar avstämningen längre tid. En fast rutin gör det lättare att se vad som är gjort och vad som fortfarande saknas.
+
+## Börja där affären sker
+
+Spara kvitto eller faktura när inköpet görs. Kontrollera att underlaget är läsbart och att det framgår vad köpet avser. Om du betalar med ett företagskort, se till att varje transaktion går att koppla till rätt dokument.
+
+## Håll faktureringen samlad
+
+Använd en bestämd rutin för att skapa och skicka kundfakturor. Kontrollera kunduppgifter, fakturadatum, löpnummer och betalningsvillkor innan utskick. Följ upp obetalda fakturor regelbundet så att en missad betalning inte upptäcks först när nästa månads bokföring görs.
+
+## Stäm av i korta pass
+
+Avsätt en återkommande tid varje vecka för att gå igenom nya underlag och matcha dem mot bankhändelser. Avsluta månaden med att kontrollera att fakturor, kvitton och momsunderlag är på plats. Om något saknas, be om en kopia medan affären fortfarande är färsk i minnet.
+
+Bokix är en kommersiell aktör inom bokföring och fakturering för företag. Den här partnerartikeln är betald marknadsföring och har tagits fram i samarbete med Bokix. Bolagsrummets redaktionella material hålls åtskilt från partnerinnehåll.
+
+### Testa rutinen i liten skala
+
+Välj en veckodag, gå igenom ett konto och skriv ner vilka dokument som saknas. När rutinen fungerar kan du anpassa den efter antalet fakturor, betalningsmetoder och personer som gör inköp.`,
+    category: 'foretagande', articleType: 'native', author: { name: 'Bokix Partnerstudio', role: 'Annonsör', initials: 'BX', bio: 'Kommersiellt innehåll framtaget tillsammans med Bokix och granskat för tydlig annonsmärkning.' },
+    publishedAt: '2026-11-27T06:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    tags: ['Annons', 'Bokix', 'Bokföring'], seoDescription: 'Annons i samarbete med Bokix: en praktisk rutin för kvitton, fakturor och löpande avstämning i småföretag.',
+    isSponsored: true, showBokixTip: false,
+    sources: [
+      { label: 'Bokix', url: 'https://bokix.se/' },
+      { label: 'Skatteverket: bokföring – vad kräver lagen?', url: 'https://www.skatteverket.se/foretagochorganisationer/foretagare/bokforingochbokslut/bokforingvadkraverlagen.4.18e1b10334ebe8bc80005195.html' },
+    ],
   },
 ];

@@ -233,6 +233,28 @@ export default function ArticleRenderer({ article }: { article: Article }) {
         {article.showBokixTip && !hasInjectedCallout && <BokixInlineCallout />}
       </div>
 
+      {article.sources && article.sources.length > 0 && (
+        <section className="mt-10 border-t border-slate-200 pt-6" aria-label="Källor">
+          <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-slate-800">
+            Källor och vidare läsning
+          </h2>
+          <ul className="space-y-2 text-sm leading-relaxed">
+            {article.sources.map((source) => (
+              <li key={source.url}>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[#173D58] underline underline-offset-2 hover:text-[#2563EB]"
+                >
+                  {source.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {article.faqs && article.faqs.length > 0 && (
         <section className="mt-10 pt-8 border-t border-[#DCD8D0]">
           <h2 className="font-headline text-2xl font-bold text-[#111111] mb-4">

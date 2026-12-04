@@ -7,6 +7,11 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface ArticleSource {
+  label: string;
+  url: string;
+}
+
 export interface ComparisonRow {
   feature: string;
   bokix: string;
@@ -37,6 +42,7 @@ export interface Article {
   coverCaption?: string;
   tags: string[];
   seoDescription: string;
+  sources?: ArticleSource[];
   isLead?: boolean;
   isSecondaryHero?: boolean;
   isWire?: boolean;
