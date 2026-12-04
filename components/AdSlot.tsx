@@ -11,7 +11,7 @@ export default function AdSlot({ position }: { position: AdPosition }) {
       <div className={`relative overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC] ${isLeader ? 'flex min-h-32 flex-col items-start justify-between gap-5 p-6 sm:flex-row sm:items-center sm:px-9' : 'p-6'}`}>
         <span className="absolute right-0 top-0 rounded-bl-md bg-slate-100 px-2.5 py-1 text-[9px] font-semibold tracking-[.15em] text-slate-500">{ad.label}</span>
         <div className="max-w-2xl">
-          <div className="mb-2 text-xs font-bold uppercase tracking-[.14em] text-[#173D58]">Bokix</div>
+          <img src="/brand/bokix-ordmarke.svg" alt="Bokix" className="mb-3 h-7 w-auto" />
           <h2 className="font-headline text-xl font-semibold text-slate-900 sm:text-2xl">{ad.headline}</h2>
           <p className="mt-1 text-sm leading-6 text-slate-600">{ad.copy}</p>
         </div>
