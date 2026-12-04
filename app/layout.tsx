@@ -33,6 +33,12 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.displayName}`,
   },
   description: siteConfig.description,
+  verification: {
+    google: 'wzXJU6kRT8zDVRbPyhCh3-gGqiMLyAmj_Cr9Wr5glMw',
+  },
+  icons: {
+    icon: [{ url: '/favicon.ico?v=2', type: 'image/x-icon' }],
+  },
   openGraph: {
     type: 'website',
     locale: siteConfig.locale,

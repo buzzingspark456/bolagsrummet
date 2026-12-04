@@ -1,4 +1,5 @@
 import type { Article } from './types';
+import { ADDITIONAL_ARTICLES } from './additionalArticles';
 
 const editor = {
   name: 'Bolagsrummets redaktion',
@@ -412,4 +413,5 @@ Välj en veckodag, gå igenom ett konto och skriv ner vilka dokument som saknas.
       { label: 'Skatteverket: bokföring – vad kräver lagen?', url: 'https://www.skatteverket.se/foretagochorganisationer/foretagare/bokforingochbokslut/bokforingvadkraverlagen.4.18e1b10334ebe8bc80005195.html' },
     ],
   },
+  ...ADDITIONAL_ARTICLES,
 ];
