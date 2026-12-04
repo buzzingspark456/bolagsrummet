@@ -22,7 +22,7 @@ export const siteConfig = {
   tagline: 'Ekonomi, företagande och nyheter i sitt sammanhang',
   description:
       'Nyheter om hur företag startas, drivs och växer, tillsammans med ekonomi, teknik och omvärld som påverkar företagen.',
-  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://bolagsrummet-eight.vercel.app',
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'https://bolagsrummet.vercel.app',
   locale: 'sv_SE',
   editorInChief: 'Bolagsrummets redaktion',
   publisherName: 'Bokix AB',

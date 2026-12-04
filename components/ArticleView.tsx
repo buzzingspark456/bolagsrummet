@@ -99,10 +99,7 @@ export default function ArticleView({
       {isNative && (
         <div className="mb-6 bg-blue-50 border border-blue-200 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
           <span className="font-bold uppercase tracking-wider">
-            ANNONS • I samarbete med {siteConfig.partnerBrand.name}
-          </span>
-          <span>
-            Detta är en kommersiell artikel framtagen tillsammans med vår samarbetspartner.
+            ANNONS
           </span>
         </div>
       )}
@@ -166,9 +163,15 @@ export default function ArticleView({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 py-4 border-y border-[#DCD8D0] mb-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs">
-                {article.author.initials}
-              </div>
+              {isNative ? (
+                <div className="flex h-10 w-24 items-center justify-center rounded-full border border-slate-200 bg-white px-2">
+                  <img src="/brand/bokix-ordmarke.svg" alt="Bokix" className="h-5 w-auto" />
+                </div>
+              ) : (
+                <div className="w-10 h-10 rounded-full bg-[#111111] text-white flex items-center justify-center font-bold text-xs">
+                  {article.author.initials}
+                </div>
+              )}
               <div className="text-xs">
                 <div className="font-bold text-[#111111] text-sm">
                   {article.author.name}
