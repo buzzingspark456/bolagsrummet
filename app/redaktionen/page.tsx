@@ -1,7 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/lib/siteConfig';
-import { ShieldCheck, Mail, BookOpen } from 'lucide-react';
+import { ShieldCheck, BookOpen } from 'lucide-react';
+import EditorialTipForm from '@/components/EditorialTipForm';
 
 export const metadata: Metadata = {
   title: 'Om redaktionen och våra källor',
@@ -53,23 +54,13 @@ export default function RedaktionenPage() {
         </div>
       </section>
 
-      <section className="space-y-3 border border-[#DCD8D0] bg-[#F7F6F2] p-6 sm:p-8">
+      <section id="tipsa" className="scroll-mt-24 space-y-3 border border-[#DCE5EC] bg-[#F5F8FC] p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111]">
           <BookOpen className="h-4 w-4" />
-          Tipsa redaktionen och rättelser
+          Tipsa redaktionen
         </div>
-        <p className="text-sm leading-relaxed text-[#262626]">
-          Har du ett tips, en fråga om en källa eller vill du uppmärksamma ett fel? Mejla
-          redaktionen på{' '}
-          <a href={`mailto:${siteConfig.contactEmail}`} className="font-semibold text-[#173D58] underline">
-            {siteConfig.contactEmail}
-          </a>
-          . Bifoga gärna en länk eller ett dokument som hjälper oss att kontrollera uppgiften.
-        </p>
-        <a href="mailto:annonser@bokix.se" className="inline-flex items-center gap-2 text-sm font-semibold text-[#173D58] underline">
-          <Mail className="h-4 w-4" />
-          Kontakta annonsavdelningen
-        </a>
+        <p className="text-sm leading-relaxed text-[#526170]">Har du ett nyhetstips, en rättelse eller en fråga om en källa? Skicka ett meddelande här. Du behöver inte lämna namn eller e-postadress.</p>
+        <div className="pt-3"><EditorialTipForm /></div>
       </section>
     </main>
   );

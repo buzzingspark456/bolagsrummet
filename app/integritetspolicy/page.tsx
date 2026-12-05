@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Integritetspolicy',
@@ -19,7 +18,7 @@ export default function IntegritetspolicyPage() {
 
       <section className="rounded-xl border border-[#DCE5EC] bg-[#F5F8FC] p-5 sm:p-6">
         <h2 className="font-headline text-xl font-semibold text-[#102B3F]">Vem ansvarar för uppgifterna?</h2>
-        <p className="mt-2 text-sm leading-6 text-[#425466]">Personuppgiftsansvarig: <strong>Bolagsrummet</strong>. Kontakta oss på <a className="font-semibold text-[#225F9E] underline" href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> om personuppgifter eller dina rättigheter.</p>
+        <p className="mt-2 text-sm leading-6 text-[#425466]">Personuppgiftsansvarig: <strong>Bolagsrummet</strong>. Om du vill utöva dina rättigheter kring personuppgifter kan du skicka ett meddelande via <Link href="/redaktionen#tipsa" className="font-semibold text-[#225F9E] underline">redaktionens formulär</Link>.</p>
       </section>
 
       <section className="space-y-3">
@@ -55,7 +54,7 @@ export default function IntegritetspolicyPage() {
 
       <section className="space-y-3">
         <h2 className="font-headline text-2xl font-semibold text-[#102B3F]">Dina rättigheter</h2>
-        <p className="text-sm leading-6 text-[#425466]">Du kan begära tillgång till, rättelse av eller radering av dina uppgifter, invända mot behandling eller be om begränsning och dataportabilitet när reglerna ger rätt till det. Du kan när som helst återkalla ett samtycke. Återkallelsen påverkar inte behandling som redan skett. Kontakta {siteConfig.contactEmail}. Du kan också lämna klagomål till <a className="font-semibold text-[#225F9E] underline" href="https://www.imy.se" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>.</p>
+        <p className="text-sm leading-6 text-[#425466]">Du kan begära tillgång till, rättelse av eller radering av dina uppgifter, invända mot behandling eller be om begränsning och dataportabilitet när reglerna ger rätt till det. Du kan när som helst återkalla ett samtycke. Återkallelsen påverkar inte behandling som redan skett. Skicka din begäran via <Link href="/redaktionen#tipsa" className="font-semibold text-[#225F9E] underline">redaktionens formulär</Link>. Du kan också lämna klagomål till <a className="font-semibold text-[#225F9E] underline" href="https://www.imy.se" target="_blank" rel="noopener noreferrer">Integritetsskyddsmyndigheten (IMY)</a>.</p>
       </section>
 
       <section className="rounded-xl border border-[#DCE5EC] bg-white p-5 sm:p-6">

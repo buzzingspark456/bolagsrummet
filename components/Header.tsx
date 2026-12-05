@@ -4,7 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, Menu, Search, X } from 'lucide-react';
 import { formatTodaySwedishHeader } from '@/lib/articles';
-import { siteConfig } from '@/lib/siteConfig';
 import SearchModal from './SearchModal';
 
 const categories = [
@@ -66,7 +65,7 @@ export default function Header() {
               <Link className="hidden transition-colors hover:text-[#1769D2] sm:inline" href="/kategori/foretagande">Skatt & moms</Link>
               <Link className="hidden transition-colors hover:text-[#1769D2] md:inline" href="/kategori/naringsliv">Svenskt näringsliv</Link>
             </div>
-            <a className="hidden whitespace-nowrap rounded-full border border-[#DCE5ED] bg-white px-3 py-1 font-semibold text-[#354657] transition-colors hover:border-[#B8D0E8] hover:text-[#1769D2] sm:inline" href={`mailto:${siteConfig.contactEmail}`}>Tipsa redaktionen</a>
+            <Link className="hidden whitespace-nowrap rounded-full border border-[#DCE5ED] bg-white px-3 py-1 font-semibold text-[#354657] transition-colors hover:border-[#B8D0E8] hover:text-[#1769D2] sm:inline" href="/redaktionen#tipsa">Tipsa redaktionen</Link>
           </div>
         </div>
 

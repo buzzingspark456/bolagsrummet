@@ -26,8 +26,6 @@ export const siteConfig = {
   locale: 'sv_SE',
   editorInChief: 'Bolagsrummets redaktion',
   publisherName: 'Bolagsrummet',
-  contactEmail: 'redaktionen@bokix.se',
-  adsEmail: 'annonser@bokix.se',
   partnerBrand: {
     name: 'Bokix',
     url: 'https://bokix.se',

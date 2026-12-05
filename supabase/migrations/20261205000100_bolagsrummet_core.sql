@@ -175,3 +175,28 @@ create policy "Editors delete article covers"
   on storage.objects for delete
   to authenticated
   using (bucket_id = 'article-covers' and (select public.is_bolagsrummet_editor()));
+
+create table if not exists public.editorial_messages (
+  id uuid primary key default gen_random_uuid(),
+  kind text not null check (kind in ('tips', 'correction', 'source')),
+  message text not null check (char_length(message) between 10 and 3000),
+  source_url text not null default '' check (char_length(source_url) <= 1000),
+  created_at timestamptz not null default now()
+);
+
+alter table public.editorial_messages enable row level security;
+revoke all on public.editorial_messages from anon, authenticated;
+grant insert on public.editorial_messages to anon, authenticated;
+grant select on public.editorial_messages to authenticated;
+
+drop policy if exists "Anyone can send an editorial message" on public.editorial_messages;
+create policy "Anyone can send an editorial message"
+  on public.editorial_messages for insert
+  to anon, authenticated
+  with check (char_length(message) between 10 and 3000);
+
+drop policy if exists "Editors read editorial messages" on public.editorial_messages;
+create policy "Editors read editorial messages"
+  on public.editorial_messages for select
+  to authenticated
+  using ((select public.is_bolagsrummet_editor()));

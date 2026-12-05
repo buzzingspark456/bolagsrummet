@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Cookiepolicy',
@@ -57,7 +56,7 @@ export default function CookiepolicyPage() {
         <Link href="/integritetspolicy" className="underline underline-offset-2">Integritetspolicy</Link>
         <Link href="/annonspolicy" className="underline underline-offset-2">Annons- och partnerpolicy</Link>
         <Link href="/redaktionella-riktlinjer" className="underline underline-offset-2">Redaktionella riktlinjer</Link>
-        <a href={`mailto:${siteConfig.contactEmail}`} className="underline underline-offset-2">Kontakta oss</a>
+        <Link href="/redaktionen#tipsa" className="underline underline-offset-2">Kontakta redaktionen</Link>
       </nav>
     </main>
   );

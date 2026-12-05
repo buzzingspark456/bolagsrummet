@@ -6,7 +6,6 @@ import {
   Clock,
   Share2,
   Check,
-  Mail,
   ChevronRight,
   ExternalLink,
   AlertCircle,
@@ -275,13 +274,6 @@ export default function ArticleView({
                   </>
                 )}
               </button>
-              <a
-                href={`mailto:?subject=${encodeURIComponent(article.title)}`}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-[#DCD8D0] hover:bg-[#F7F5F0] font-medium text-[#111111]"
-              >
-                <Mail className="w-3.5 h-3.5" />
-                Mejla
-              </a>
             </div>
           </div>
 

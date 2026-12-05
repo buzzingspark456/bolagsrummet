@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { siteConfig } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Redaktionella riktlinjer',
@@ -27,7 +26,7 @@ export default function RedaktionellaRiktlinjerPage() {
       </section>
       <section className="space-y-3">
         <h2 className="font-headline text-2xl font-semibold text-[#102B3F]">Rättelser och uppdateringar</h2>
-        <p className="text-sm leading-6 text-[#425466]">Om en artikel innehåller ett sakfel rättar vi det så snart vi kan. När en ändring påverkar artikelns innebörd anger vi att texten har uppdaterats. Skicka gärna en länk eller tydlig hänvisning till {siteConfig.contactEmail}.</p>
+        <p className="text-sm leading-6 text-[#425466]">Om en artikel innehåller ett sakfel rättar vi det så snart vi kan. När en ändring påverkar artikelns innebörd anger vi att texten har uppdaterats. Skicka gärna en länk eller tydlig hänvisning via formuläret på redaktionssidan.</p>
       </section>
       <section className="space-y-3">
         <h2 className="font-headline text-2xl font-semibold text-[#102B3F]">Bilder och innehåll från samarbeten</h2>
@@ -35,7 +34,7 @@ export default function RedaktionellaRiktlinjerPage() {
       </section>
       <section className="rounded-xl border border-[#DCE5EC] bg-[#F5F8FC] p-5 sm:p-6">
         <h2 className="font-headline text-xl font-semibold text-[#102B3F]">Kontakta redaktionen</h2>
-        <p className="mt-2 text-sm leading-6 text-[#425466]">Tips, rättelser och frågor om våra källor: <a href={`mailto:${siteConfig.contactEmail}`} className="font-semibold text-[#225F9E] underline">{siteConfig.contactEmail}</a>.</p>
+        <p className="mt-2 text-sm leading-6 text-[#425466]">Tips, rättelser och frågor om våra källor: <Link href="/redaktionen#tipsa" className="font-semibold text-[#225F9E] underline">använd formuläret på redaktionssidan</Link>.</p>
       </section>
       <nav aria-label="Fler policyer" className="flex flex-wrap gap-x-5 gap-y-2 border-t border-[#DCE5EC] pt-5 text-sm font-semibold text-[#225F9E]">
         <Link href="/integritetspolicy" className="underline underline-offset-2">Integritetspolicy</Link>

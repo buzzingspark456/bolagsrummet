@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/lib/siteConfig';
-import { Megaphone, CheckCircle2, Mail, ArrowRight } from 'lucide-react';
+import { Megaphone, CheckCircle2, ArrowRight } from 'lucide-react';
 import AdInquiryForm from '@/components/AdInquiryForm';
 
 export const metadata: Metadata = {

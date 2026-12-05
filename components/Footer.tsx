@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight, Mail } from 'lucide-react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { siteConfig } from '@/lib/siteConfig';
 
 const topicLinks = [
@@ -31,7 +31,7 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-4">
           <Link href="/" aria-label="Bolagsrummet – startsida" className="inline-block font-headline text-xl font-bold tracking-tight text-[#2563EB]">BOLAGSRUMMET</Link>
           <p className="mt-3 max-w-sm text-sm leading-6 text-slate-600">Sakliga nyheter och perspektiv om företagen, ekonomin och tekniken som formar Sverige.</p>
-          <a href={`mailto:${siteConfig.contactEmail}`} className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#315F7F] transition hover:text-[#2563EB]"><Mail className="h-4 w-4" />{siteConfig.contactEmail}</a>
+          <Link href="/redaktionen#tipsa" className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#315F7F] transition hover:text-[#2563EB]">Tipsa redaktionen <ArrowRight className="h-4 w-4" /></Link>
         </div>
 
         <nav aria-label="Ämnen" className="col-span-2 md:col-span-4">
