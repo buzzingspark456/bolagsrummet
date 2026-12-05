@@ -4,7 +4,6 @@ import React, { useState } from 'react';
 import { ChevronDown, Info, List } from 'lucide-react';
 import type { Article } from '@/lib/types';
 import { extractHeadings, slugifySwedish } from '@/lib/articles';
-import { BokixInlineCallout } from './BokixCallout';
 import ComparisonTable from './ComparisonTable';
 
 function renderInlineFormatting(text: string): React.ReactNode[] {
@@ -71,8 +70,6 @@ export default function ArticleRenderer({ article }: { article: Article }) {
   if (currentBuffer.length > 0) {
     blocks.push({ type: 'text', content: currentBuffer.join('\n') });
   }
-
-  let hasInjectedCallout = false;
 
   return (
     <div className="space-y-6">
@@ -156,20 +153,14 @@ export default function ArticleRenderer({ article }: { article: Article }) {
                 if (trimmed.startsWith('## ')) {
                   const title = trimmed.replace(/^##\s+/, '');
                   const id = slugifySwedish(title);
-                  const shouldShowTip =
-                    article.showBokixTip && !hasInjectedCallout && pIdx >= 2;
-                  if (shouldShowTip) hasInjectedCallout = true;
-
                   return (
-                    <React.Fragment key={pIdx}>
-                      {shouldShowTip && <BokixInlineCallout />}
-                      <h2
-                        id={id}
-                        className="scroll-mt-24 pt-6 pb-1 font-headline text-2xl font-semibold leading-tight text-slate-900 sm:text-[28px]"
-                      >
-                        {title}
-                      </h2>
-                    </React.Fragment>
+                    <h2
+                      key={pIdx}
+                      id={id}
+                      className="scroll-mt-24 pt-6 pb-1 font-headline text-2xl font-semibold leading-tight text-slate-900 sm:text-[28px]"
+                    >
+                      {title}
+                    </h2>
                   );
                 }
 
@@ -230,7 +221,6 @@ export default function ArticleRenderer({ article }: { article: Article }) {
           );
         })}
 
-        {article.showBokixTip && !hasInjectedCallout && <BokixInlineCallout />}
       </div>
 
       {article.sources && article.sources.length > 0 && (

@@ -1,11 +1,11 @@
 import { ArrowUpRight, Check } from 'lucide-react';
-import { adConfig, type AdPosition } from '@/lib/ads';
+import { adConfig, bokixCreatives, type AdPosition, type AdTheme } from '@/lib/ads';
 
 const logo = '/brand/bokix-ordmarke.svg';
 
 function Label() {
   return (
-    <span className="inline-flex items-center rounded-full border border-[#D8E1EA] bg-white/80 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.15em] text-[#526477]">
+    <span className="inline-flex items-center rounded-full border border-[#B7D6C1] bg-[#DFF2E6] px-2.5 py-1 text-[9px] font-bold uppercase tracking-[.15em] text-[#195D38]">
       Annons
     </span>
   );
@@ -23,18 +23,17 @@ function Cta({ href, compact = false }: { href: string; compact?: boolean }) {
       rel="sponsored noopener noreferrer"
       className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#1769D2] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1057B4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1769D2] ${compact ? 'w-full' : ''}`}
     >
-      Prova Bokix gratis <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+      Kom igång gratis <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
     </a>
   );
 }
 
-function FeatureList() {
-  const features = ['Fakturor', 'Kvitton', 'Bokföring'];
+function FeatureList({ features }: { features: string[] }) {
   return (
-    <ul className="flex w-full flex-nowrap items-center justify-between gap-2 text-[11px] font-medium text-[#425466] sm:justify-start sm:gap-x-5 sm:text-xs">
+    <ul className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11px] font-medium text-[#425466] sm:text-xs">
       {features.map((feature) => (
-        <li key={feature} className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap sm:gap-2">
-          <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#1769D2]" />
+        <li key={feature} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+          <Check aria-hidden="true" className="h-3.5 w-3.5 shrink-0 text-[#08783E]" />
           {feature}
         </li>
       ))}
@@ -42,67 +41,107 @@ function FeatureList() {
   );
 }
 
-export default function AdSlot({ position }: { position: AdPosition }) {
-  const ad = adConfig[position];
+function ProductPreview({ theme }: { theme: AdTheme }) {
+  return (
+    <div aria-hidden="true" className="rounded-2xl bg-[#DFF2E6] p-3.5 sm:p-4">
+      <div className="rounded-xl bg-white p-4 shadow-[0_8px_24px_rgba(12,75,46,.10)]">
+        {theme === 'startup' && (
+          <>
+            <p className="text-[9px] font-bold uppercase tracking-[.14em] text-[#72827A]">Nytt aktiebolag</p>
+            <p className="mt-2 text-xs text-[#72827A]">Organisationsnummer</p>
+            <p className="font-headline text-xl font-bold tracking-tight text-[#17221D] sm:text-2xl">559 123–4567</p>
+            <div className="mt-3 space-y-2 border-t border-[#E8EEE9] pt-3">
+              <PreviewRow label="Företagsuppgifter" status="Hämtade" />
+              <PreviewRow label="Kontoplan" status="Klar" />
+            </div>
+          </>
+        )}
+        {theme === 'invoice' && (
+          <>
+            <div className="flex items-center justify-between">
+              <p className="font-headline text-lg font-bold text-[#17221D]">Faktura</p>
+              <span className="rounded-full bg-[#E8F7EE] px-2.5 py-1 text-[10px] font-semibold text-[#08783E]">1043</span>
+            </div>
+            <p className="mt-2 text-xs font-semibold text-[#17221D]">Ditt Företag AB</p>
+            <p className="mt-2 text-[10px] uppercase tracking-wide text-[#72827A]">Faktureras till</p>
+            <p className="text-xs font-medium text-[#17221D]">Ekbacken Bygg AB</p>
+            <div className="mt-3 space-y-1.5 border-t border-[#E8EEE9] pt-2 text-[11px] text-[#50615A]">
+              <div className="flex justify-between"><span>Arbete</span><span>10 000 kr</span></div>
+              <div className="flex justify-between"><span>Moms</span><span>2 500 kr</span></div>
+              <div className="flex justify-between border-t border-[#E8EEE9] pt-2 font-bold text-[#17221D]"><span>Att betala</span><span>12 500 kr</span></div>
+            </div>
+          </>
+        )}
+        {theme === 'payroll' && (
+          <>
+            <p className="text-[9px] font-bold uppercase tracking-[.14em] text-[#72827A]">Din första anställda</p>
+            <p className="font-headline text-xl font-bold text-[#17221D] sm:text-2xl">Lönebesked</p>
+            <p className="mt-1 text-xs text-[#72827A]">November · Månadslön</p>
+            <div className="mt-3 space-y-2 border-t border-[#E8EEE9] pt-3">
+              <PreviewRow label="Skatt enligt tabell" status="Klar" />
+              <PreviewRow label="Arbetsgivaravgift" status="Klar" />
+              <PreviewRow label="Lönebesked" status="Skickat" />
+            </div>
+          </>
+        )}
+        {theme === 'bookkeeping' && (
+          <>
+            <div className="flex items-center justify-between">
+              <p className="font-headline text-lg font-bold text-[#17221D]">Kvitto</p>
+              <span className="rounded-full bg-[#E8F7EE] px-2.5 py-1 text-[10px] font-semibold text-[#08783E]">Sparat</span>
+            </div>
+            <p className="mt-2 text-xs font-semibold text-[#17221D]">Kontorsmaterial</p>
+            <div className="mt-3 space-y-2 border-t border-[#E8EEE9] pt-3 text-xs text-[#50615A]">
+              <div className="flex justify-between"><span>Belopp</span><span>459,00 kr</span></div>
+              <div className="flex justify-between"><span>Moms</span><span>91,80 kr</span></div>
+            </div>
+            <div className="mt-3 rounded-lg bg-[#F0FAF5] px-3 py-2 text-[10px] font-semibold text-[#08783E]">Bokföringsförslag att granska</div>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function TrialBadge() {
+  return (
+    <div className="mt-3 inline-flex items-center gap-2 rounded-full border border-[#B7D6C1] bg-[#DFF2E6] py-1.5 pl-1.5 pr-3 shadow-sm">
+      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#08783E] text-[10px] font-bold text-white">30</span>
+      <span className="text-xs font-semibold text-[#195D38]">dagars kostnadsfri provperiod</span>
+    </div>
+  );
+}
+
+function PreviewRow({ label, status }: { label: string; status: string }) {
+  return (
+    <div className="flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
+      <span className="inline-flex items-center gap-2 text-[#27352E]"><span className="flex h-4 w-4 items-center justify-center rounded-full bg-[#07852F] text-white"><Check aria-hidden="true" className="h-3 w-3" /></span>{label}</span>
+      <span className="shrink-0 font-semibold text-[#27352E]">{status}</span>
+    </div>
+  );
+}
+
+export default function AdSlot({ position, theme }: { position: AdPosition; theme?: AdTheme }) {
+  const ad = theme ? bokixCreatives[theme] : adConfig[position];
   if (!ad.enabled) return null;
 
-  if (position === 'sidebar-sticky') {
-    return (
-      <aside aria-label="Annons från Bokix" className="overflow-hidden rounded-xl border border-[#DCE5EC] bg-white shadow-sm">
-        <div className="h-1 w-full bg-[#1769D2]" />
-        <div className="p-5">
-          <div className="mb-5 flex items-center justify-between gap-3"><Brand compact /><Label /></div>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.14em] text-[#1769D2]">Företagsekonomi, samlad</p>
-          <h2 className="font-headline text-xl font-semibold leading-snug text-[#102B3F]">{ad.headline}</h2>
-          <p className="mt-2 text-sm leading-6 text-[#5B6874]">{ad.copy}</p>
-          <div className="my-4 border-y border-[#E8EDF2] py-3"><FeatureList /></div>
-          <Cta href={ad.href} compact />
-          <p className="mt-3 text-center text-[10px] leading-4 text-slate-400">Prova gratis i 30 dagar · Bokix villkor gäller</p>
-        </div>
-      </aside>
-    );
-  }
-
-  if (position === 'in-article') {
-    return (
-      <aside aria-label="Annons från Bokix" className="my-9 rounded-xl border border-[#DCE5EC] bg-[#F4F8FC] p-5 sm:p-6">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><Brand /><Label /></div>
-        <p className="mb-1 text-[10px] font-bold uppercase tracking-[.14em] text-[#1769D2]">För en smidigare vardag som företagare</p>
-        <h2 className="font-headline text-xl font-semibold leading-snug text-[#102B3F]">{ad.headline}</h2>
-        <p className="mt-2 max-w-2xl text-sm leading-6 text-[#52616E]">{ad.copy}</p>
-        <div className="mt-4 flex flex-col gap-4 border-t border-[#DCE5EC] pt-4 sm:flex-row sm:items-center sm:justify-between"><FeatureList /><Cta href={ad.href} /></div>
-      </aside>
-    );
-  }
-
-  if (position === 'mid-rectangle') {
-    return (
-      <aside aria-label="Annons från Bokix" className="mx-auto grid max-w-5xl overflow-hidden rounded-xl border border-[#D9E4EF] bg-[#F1F6FC] shadow-sm md:grid-cols-[1fr_auto]">
-        <div className="p-5 sm:p-7">
-          <div className="mb-4 flex items-center gap-3"><Brand /><Label /></div>
-          <h2 className="font-headline text-xl font-semibold tracking-tight text-[#102B3F] sm:text-2xl">{ad.headline}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#52616E]">{ad.copy}</p>
-          <div className="mt-4"><FeatureList /></div>
-        </div>
-        <div className="flex items-center justify-start border-t border-[#D9E4EF] bg-white/70 p-5 md:border-l md:border-t-0 md:px-7"><Cta href={ad.href} /></div>
-      </aside>
-    );
-  }
+  const compact = position === 'sidebar-sticky';
 
   return (
-    <aside aria-label="Annons från Bokix" className="mx-auto w-full max-w-6xl overflow-hidden rounded-xl border border-[#DCE5EC] bg-white shadow-sm">
-      <div className="grid gap-6 bg-gradient-to-br from-[#F5F9FD] via-white to-[#EDF4FB] p-5 sm:p-7 md:grid-cols-[minmax(0,1fr)_auto] md:items-center md:gap-10">
-        <div>
-          <div className="mb-5 flex flex-wrap items-center gap-3"><Brand /><Label /></div>
-          <p className="mb-2 text-[10px] font-bold uppercase tracking-[.15em] text-[#1769D2]">Bokföring för företagare</p>
-          <h2 className="font-headline text-2xl font-semibold tracking-tight text-[#102B3F] sm:text-3xl">{ad.headline}</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#52616E]">{ad.copy}</p>
-          <div className="mt-4"><FeatureList /></div>
+    <aside aria-label="Annons från Bokix" className="mx-auto w-full max-w-6xl overflow-hidden rounded-xl border border-[#B7D6C1] bg-[#DFF2E6] shadow-sm">
+      <div className={`grid gap-5 overflow-hidden bg-[#DFF2E6] p-4 sm:gap-6 sm:p-6 ${compact ? 'grid-cols-1' : 'md:grid-cols-[minmax(0,1fr)_minmax(240px,.82fr)] md:items-center'}`}>
+        <div className="relative z-10 min-w-0">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><Brand /><Label /></div>
+          <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[.14em] text-[#08783E]">{ad.eyebrow}</p>
+          <h2 className="font-headline text-xl font-semibold tracking-tight text-[#102B3F] sm:text-2xl">{ad.headline}</h2>
+          <p className="mt-2 text-sm leading-6 text-[#52616E]">{ad.copy}</p>
+          <div className="mt-4"><FeatureList features={ad.features} /></div>
+          <div className="mt-5 border-t border-[#D9E9DF] pt-4">
+            <Cta href={ad.href} compact={compact} />
+            <TrialBadge />
+          </div>
         </div>
-        <div className="flex flex-col items-start gap-3 border-t border-[#DCE5EC] pt-5 md:items-end md:border-l md:border-t-0 md:pl-8 md:pt-0">
-          <Cta href={ad.href} />
-          <span className="text-[10px] text-slate-400">30 dagar kostnadsfri provperiod</span>
-        </div>
+        <div className="relative z-10"><ProductPreview theme={ad.theme} /></div>
       </div>
     </aside>
   );

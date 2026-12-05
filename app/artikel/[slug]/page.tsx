@@ -29,6 +29,7 @@ export async function generateMetadata({
     title: article.title,
     description: article.seoDescription || article.ingress,
     alternates: { canonical: `/artikel/${article.slug}` },
+    keywords: article.tags,
     openGraph: {
       type: 'article',
       title: article.title,
@@ -36,12 +37,16 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt || article.publishedAt,
       authors: [article.author.name],
-      images: [article.coverImage],
+      images: [{
+        url: article.coverImage,
+        alt: article.coverCaption || article.title,
+      }],
     },
     twitter: {
       card: 'summary_large_image',
       title: article.title,
       description: article.seoDescription || article.ingress,
+      images: [article.coverImage],
     },
   };
 }

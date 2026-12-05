@@ -41,6 +41,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articleRoutes: MetadataRoute.Sitemap = articles.map((art) => ({
     url: `${siteConfig.url}/artikel/${art.slug}`,
     lastModified: new Date(art.updatedAt || art.publishedAt),
+    images: art.coverImage ? [new URL(art.coverImage, siteConfig.url).toString()] : undefined,
   }));
 
   return [...staticRoutes, ...categoryRoutes, ...articleRoutes];

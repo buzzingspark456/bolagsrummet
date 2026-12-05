@@ -12,9 +12,9 @@ import {
 } from 'lucide-react';
 import type { Article } from '@/lib/types';
 import { getCategoryMeta } from '@/lib/siteConfig';
+import { getBokixAdTheme } from '@/lib/ads';
 import { ARTICLES_UPDATED_EVENT, formatSwedishDate, isYouthEnterpriseFocused } from '@/lib/articles';
 import ArticleRenderer from './ArticleRenderer';
-import { BokixSidebarPromo } from './BokixCallout';
 import ArticleCard from './ArticleCard';
 import AdSlot from './AdSlot';
 import { getAllClientArticles } from '@/lib/supabase/articles-client';
@@ -67,6 +67,7 @@ export default function ArticleView({
     );
   }
 
+  const adTheme = getBokixAdTheme(article);
   const category = getCategoryMeta(article.category);
   const isNative = article.articleType === 'native' || article.isSponsored;
 
@@ -241,8 +242,6 @@ export default function ArticleView({
               </ul>
             </section>
           )}
-          <div className="my-10"><AdSlot position="in-article" /></div>
-
           <div className="mt-10 pt-6 border-t border-[#DCD8D0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
               {article.tags.map((tag) => (
@@ -297,7 +296,7 @@ export default function ArticleView({
 
         {/* Sticky Right Sidebar (4 cols) */}
         <aside className="lg:col-span-4 space-y-6">
-          <AdSlot position="sidebar-sticky" />
+          {adTheme && <AdSlot position="sidebar-sticky" theme={adTheme} />}
           <div className="lg:sticky lg:top-36 space-y-6">
             <div className="bg-white border border-[#DCD8D0] p-5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#111111] pb-3 border-b-2 border-[#111111]">
@@ -328,8 +327,6 @@ export default function ArticleView({
                 ))}
               </ol>
             </div>
-
-            <BokixSidebarPromo />
 
             <div className="bg-[#EFECE5] border border-[#DCD8D0] p-5 space-y-2.5 text-xs">
               <div className="font-bold uppercase tracking-wider text-[#111111]">

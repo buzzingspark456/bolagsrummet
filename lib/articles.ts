@@ -103,11 +103,17 @@ export function searchArticles(query: string, list?: Article[]): Article[] {
   const q = query.trim().toLowerCase();
   if (!q) return source;
   return source.filter((a) => {
+    // Partner content should be discoverable by advertiser name even when an
+    // older/published database row is missing the advertiser from its tags.
+    const partnerSearchText = a.isSponsored || a.articleType === 'native'
+      ? `${a.author.name} ${a.seoDescription || ''} ${(a.sources || []).map((source) => source.label).join(' ')}`
+      : '';
     const inTitle = a.title.toLowerCase().includes(q);
     const inIngress = a.ingress.toLowerCase().includes(q);
     const inBody = a.body.toLowerCase().includes(q);
     const inTags = a.tags.some((t) => t.toLowerCase().includes(q));
-    return inTitle || inIngress || inBody || inTags;
+    const inPartner = partnerSearchText.toLowerCase().includes(q);
+    return inTitle || inIngress || inBody || inTags || inPartner;
   });
 }
 
