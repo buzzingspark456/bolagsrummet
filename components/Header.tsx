@@ -139,8 +139,8 @@ export default function Header() {
                 <Search className="h-5 w-5" />
               </button>
               <Link href="/logga-in" className="whitespace-nowrap rounded-md px-2 py-2.5 text-[11px] font-semibold text-[#102B3F] transition-colors hover:bg-[#F1F4F7] sm:px-3 sm:text-xs">Logga in</Link>
-              <Link href="/anmalan" className="whitespace-nowrap rounded-md bg-[#2563EB] px-3 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#1D4ED8] sm:px-4 sm:text-xs">
-                <span className="sm:hidden">Prenumerera</span><span className="hidden sm:inline">Prenumerera</span>
+              <Link href="/logga-in?mode=signup" className="whitespace-nowrap rounded-md bg-[#2563EB] px-3 py-2.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#1D4ED8] sm:px-4 sm:text-xs">
+                Skapa konto
               </Link>
             </div>
           </div>
@@ -182,7 +182,7 @@ export default function Header() {
             </nav>
             <div className="grid grid-cols-2 gap-2 border-t border-[#DDE6ED] bg-white p-4">
               <Link href="/logga-in" onClick={closeMenu} className="rounded-md border border-slate-200 px-3 py-2.5 text-center text-xs font-semibold text-slate-700">Logga in</Link>
-              <Link href="/anmalan" onClick={closeMenu} className="rounded-md bg-[#2563EB] px-3 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#1D4ED8]">Prenumerera</Link>
+              <Link href="/logga-in?mode=signup" onClick={closeMenu} className="rounded-md bg-[#2563EB] px-3 py-2.5 text-center text-xs font-semibold text-white hover:bg-[#1D4ED8]">Skapa konto</Link>
             </div>
           </div>
         </div>

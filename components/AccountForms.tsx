@@ -72,6 +72,7 @@ export function LoginForm() {
     const frame = window.requestAnimationFrame(() => {
       const params = new URLSearchParams(window.location.search);
       if (params.get('recovery') === '1') setMode('reset');
+      if (params.get('mode') === 'signup') setMode('signup');
       if (params.get('access') === 'denied') {
         setErrorMessage('Kontot är inloggat men saknar redaktionsbehörighet. Be en administratör lägga till det.');
       }
