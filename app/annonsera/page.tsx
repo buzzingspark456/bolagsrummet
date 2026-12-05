@@ -2,6 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/lib/siteConfig';
 import { Megaphone, CheckCircle2, Mail, ArrowRight } from 'lucide-react';
+import AdInquiryForm from '@/components/AdInquiryForm';
 
 export const metadata: Metadata = {
   title: 'Annonsera & Partnerinnehåll',
@@ -23,8 +24,8 @@ export default function AnnonseraPage() {
         <p className="text-base text-[#262626] leading-relaxed">
           Nå svenska företagare, ledare och beslutsfattare. Vi hjälper dig hitta en tydlig och relevant annonslösning.
         </p>
-        <a href={`mailto:${siteConfig.adsEmail}?subject=Annons%20p%C3%A5%20${encodeURIComponent(siteConfig.displayName)}`} className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]">
-          <Mail className="h-4 w-4" /> Få ett förslag <ArrowRight className="h-4 w-4" />
+        <a href="#annonsforfragan" className="mt-6 inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]">
+          Få ett förslag <ArrowRight className="h-4 w-4" />
         </a>
       </header>
 
@@ -61,7 +62,7 @@ export default function AnnonseraPage() {
       <section className="mb-10 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8">
         <h2 className="font-headline text-2xl font-semibold text-[#0F172A]">Annonsformat</h2>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Vi erbjuder synlighet på startsidan, i relevanta artiklar och genom tydligt märkta partnerartiklar. Berätta vad du vill uppnå så tar vi fram ett upplägg.</p>
-        <a href={`mailto:${siteConfig.adsEmail}?subject=Annons%20p%C3%A5%20${encodeURIComponent(siteConfig.displayName)}`} className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#173D58] hover:text-[#315F7F]">Kontakta annonsansvarig <ArrowRight className="h-4 w-4" /></a>
+        <a href="#annonsforfragan" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-[#173D58] hover:text-[#315F7F]">Kontakta annonsansvarig <ArrowRight className="h-4 w-4" /></a>
       </section>
 
       <section className="flex flex-col justify-between gap-5 rounded-lg bg-[#F0F4F4] p-6 sm:flex-row sm:items-center sm:p-8">
@@ -74,12 +75,21 @@ export default function AnnonseraPage() {
           </p>
         </div>
         <a
-          href={`mailto:${siteConfig.adsEmail}?subject=Annons%20p%C3%A5%20${encodeURIComponent(siteConfig.displayName)}`}
+          href="#annonsforfragan"
           className="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-[#2563EB] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
         >
-          <Mail className="w-4 h-4" />
-          {siteConfig.adsEmail}
+          <ArrowRight className="w-4 h-4" />
+          Skicka en förfrågan
         </a>
+      </section>
+
+      <section id="annonsforfragan" className="scroll-mt-8 rounded-lg border border-[#E2E7E9] bg-white p-6 sm:p-8">
+        <div className="mb-6 max-w-2xl">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#173D58]">Annonsförfrågan</p>
+          <h2 className="mt-2 font-headline text-2xl font-semibold text-[#102B3F] sm:text-3xl">Berätta vad ni vill nå</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-600">Beskriv företaget och målet med er kampanj. Annonsredaktionen återkommer med ett upplägg och prisförslag.</p>
+        </div>
+        <AdInquiryForm />
       </section>
     </main>
   );

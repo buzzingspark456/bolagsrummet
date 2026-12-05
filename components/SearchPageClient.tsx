@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from 'react';
 import { Search } from 'lucide-react';
 import type { Article } from '@/lib/types';
-import { loadArticlesClient, searchArticles } from '@/lib/articles';
+import { searchArticles } from '@/lib/articles';
 import ArticleCard from './ArticleCard';
+import { getAllClientArticles } from '@/lib/supabase/articles-client';
 
 export default function SearchPageClient({
   initialQuery,
@@ -17,7 +18,9 @@ export default function SearchPageClient({
   const [articles, setArticles] = useState<Article[]>(initialArticles);
 
   useEffect(() => {
-    setArticles(loadArticlesClient());
+    let active = true;
+    void getAllClientArticles().then((refreshed) => { if (active) setArticles(refreshed); });
+    return () => { active = false; };
   }, []);
 
   const results = searchArticles(query, articles);

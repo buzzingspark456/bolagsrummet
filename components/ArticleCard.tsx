@@ -21,18 +21,18 @@ export default function ArticleCard({
     return (
       <Link
         href={`/artikel/${article.slug}`}
-        className="group flex gap-3 py-4 transition-colors"
+        className="group -mx-2.5 flex gap-3 rounded-md px-2.5 py-4 transition-colors hover:bg-white/80"
       >
-        <div className="w-12 shrink-0 pt-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#102B3F]">
+        <div className="w-12 shrink-0 pt-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#49647D]">
           {article.wireTime || formatSwedishDate(article.publishedAt).slice(0, 5)}
         </div>
         <div className="min-w-0 flex-1">
           <div className="mb-1.5 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-[.12em]">
-            {isNative ? <span className="text-[#1D4ED8]">Annons · Partner</span> : <span className="text-slate-500">{category?.shortName}</span>}
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#173D58]" />
-            <span className="font-medium tracking-normal text-slate-400">{article.readingTimeMinutes} min</span>
+            {isNative ? <span className="text-[#1769D2]">Annons · Partner</span> : <span className="text-[#627384]">{category?.shortName}</span>}
+            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-[#9AAEC1]" />
+            <span className="font-medium tracking-normal text-[#8190A0]">{article.readingTimeMinutes} min</span>
           </div>
-          <h3 className="font-headline text-[16px] font-semibold leading-snug text-[#102B3F]">
+          <h3 className="font-headline text-[16px] font-semibold leading-snug text-[#202A32] transition-colors group-hover:text-[#174E83]">
             {article.title}
           </h3>
         </div>

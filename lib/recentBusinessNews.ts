@@ -7,13 +7,6 @@ const editor = {
   bio: 'Bolagsrummets redaktion bevakar företagande och näringsliv.',
 };
 
-const abdullah = {
-  name: 'Abdullah Alwaki',
-  role: 'Skribent',
-  initials: 'AA',
-  bio: '',
-};
-
 const illustration = (photographer: string, context?: string) =>
   `Illustrationsbild: ${photographer} / Unsplash.${context ? ` ${context}` : ''}`;
 
@@ -62,7 +55,7 @@ Patrik Liu Tran, grundare av AI-bolaget Validio, blev Årets unga pionjär. Vali
 SEB uppger att 213 entreprenörer gick vidare till en fördjupad bedömning i årets urval. Deras företag omsätter tillsammans 19,4 miljarder kronor och sysselsätter omkring 4 500 personer, enligt banken som är prisets huvudsponsor.
 
 Priset delas ut av IFS och uppmärksammar företagare med utländsk bakgrund. Uppgifterna om vinnarna och bolagen har kontrollerats mot Kungahusets redovisning av ceremonin och SEB:s presentation av pristagarna.`,
-    category: 'foretagande', articleType: 'news', author: abdullah,
+    category: 'foretagande', articleType: 'news', author: editor,
     publishedAt: '2026-12-02T09:00:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/office-collaboration.jpg', coverCaption: illustration('Vitaly Gariev', 'Illustrationsbild från arbetsmiljö; bilden visar inte pristagarna.'),
     tags: ['Årets Nybyggare', 'Entreprenörer', 'TrackPaw Scientific', 'Validio', 'Pong'],
@@ -117,7 +110,7 @@ Enligt bolaget blev fonden övertecknad och stängdes på knappt tre månader. U
 Upplägget liknar en företagsbyggare: i stället för att enbart investera i redan etablerade startupbolag ska fonden skapa bolag kring konkreta problem i avgränsade branscher.
 
 Det återstår att se vilka företag som startas, vilka kunder de hittar och hur mycket av fondkapitalet som går till varje satsning. Monterro säger att AI-infrastrukturen ska hålla data inom Europa.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-11-26T10:18:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/office-team-laptop.jpg', coverCaption: illustration('Cherrydeck', 'Illustrationsbild från kontorsmiljö; bilden visar inte Monterro eller fondens bolag.'),
     tags: ['Monterro', 'AI', 'Startups', 'Riskkapital'],
@@ -195,7 +188,7 @@ Bokaplatsen Group, också med säte i Österåker, uppger att bolaget ska arbeta
 Kreditrapporten redovisar att dessa aktiebolag registrerades den 1 december och anger AB Syna som datakälla. Registeruppgifterna visar bolagens angivna verksamhetsinriktning, men inte att de redan har kunder, anställda eller intäkter.
 
 Kreditrapportens decemberstatistik var preliminär när artikeln skrevs och uppdateras löpande. Vi följer upp nya bolag när det finns verifierbara besked om produkter, kunder eller faktisk verksamhet.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-05T11:00:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/office-collaboration.jpg', coverCaption: illustration('Vitaly Gariev', 'Illustrationsbild från arbetsmiljö; bilden visar inte de nämnda bolagen.'),
     tags: ['Nystartade företag', 'Hållsta Entreprenad', 'Ardev', 'Bokaplatsen Group'],
@@ -565,7 +558,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Södra får pris för återvinning av textil i OnceMore-processen',
     ingress: 'Kooperativets process blandar återvunna textilier med träråvara till dissolvingmassa. Nästa steg beror bland annat på regelverk och efterfrågan.',
     body: `Södra har utsetts till Årets Cirkulära Företag 2026 vid Återvinningsgalan. Utmärkelsen gäller OnceMore, en process där textilavfall återvinns tillsammans med träråvara och blir dissolvingmassa som kan användas av textilindustrin.\n\n## Från pilot till industriell produktion\n\nSödra uppger att OnceMore lanserades 2019 och nu produceras industriellt vid massabruket i Mörrum. Bolaget anger en tillgänglig årlig kapacitet på 6 000 ton och en ambition att på sikt nå 60 000 ton. Det senare är ett mål, inte dagens produktion.\n\nBolaget lyfter samtidigt att EU:s kommande regler för när återvunnet material upphör att klassas som avfall kan påverka processens förutsättningar. Den slutliga regleringen är ännu inte beslutad.\n\nFör att återvunna textilflöden ska växa krävs både tekniska lösningar, tillgång till sorterat material och avtal med köpare. Priset uppmärksammar utvecklingen hittills men avgör inte om eller hur snabbt kapaciteten kan byggas ut.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-04T10:00:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/factory-line.jpg', coverCaption: illustration('Remy Gieling', 'Bilden visar inte Södras bruk eller OnceMore-processen.'),
     tags: ['Södra', 'Textilåtervinning', 'OnceMore', 'Cirkulär ekonomi'],
@@ -621,7 +614,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Skanska bygger kliniskt laboratorium i Kalifornien för 680 miljoner',
     ingress: 'Kontraktet med Sutter Health ska tas upp i USA:s orderingång för fjärde kvartalet. Arbetet planeras starta i början av 2027.',
     body: `Skanska har tecknat avtal med den amerikanska vårdaktören Sutter Health om att bygga om en byggnad till kliniskt laboratorium i Pleasanton, Kalifornien. Kontraktet är värt 72 miljoner dollar, motsvarande cirka 680 miljoner kronor enligt bolaget.\n\nProjektet omfattar en ombyggnation av en cirka 7 100 kvadratmeter stor byggnad med nya innerväggar, laboratorieinredning och anpassningar av bland annat el, ventilation, vatten och brandskydd. Arbetet planeras börja under första kvartalet 2027 och vara klart under andra kvartalet 2028.\n\n## USA fortsatt viktig marknad\n\nVärdet ska enligt Skanska ingå i orderingången för USA under fjärde kvartalet 2026. Orderingång är värdet av nya kontrakt och ska inte förväxlas med redovisad omsättning eller vinst.\n\nProjektet gäller en enskild kund och plats. Bolaget har inte redovisat separat marginal eller resultatbidrag för uppdraget.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-04T07:30:00+01:00', readingTimeMinutes: 2,
     coverImage: '/images/laboratory-engineer.jpg', coverCaption: illustration('ThisisEngineering', 'Illustrationsbild från laboratorium; den visar inte projektet i Pleasanton.'),
     tags: ['Skanska', 'USA', 'Bygg', 'Laboratorium'],
@@ -654,7 +647,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Evoloop i Segeltorp registrerar verksamhet inom molntjänster',
     ingress: 'Bolaget beskriver sin verksamhet som utveckling och försäljning av molnbaserade mjukvarutjänster. Det finns ännu inga offentliga bokslut som visar omfattningen.',
     body: `Evoloop AB i Segeltorp registrerades i juni 2026 och uppdaterade sitt bolagsnamn i november, enligt offentliga företagsuppgifter som återges av Kreditrapporten och andra registertjänster. Bolagets registrerade verksamhetsbeskrivning gäller utveckling, förvaltning och försäljning av molnbaserade mjukvarutjänster.\n\n## Vad registreringen säger – och inte säger\n\nUppgifterna pekar ut ett verksamhetsområde, men visar inte att en kommersiell tjänst har lanserats. Det finns ännu inget publicerat bokslut som ger underlag för att bedöma omsättning eller lönsamhet.\n\nFöretagsregister anger juridiska och administrativa uppgifter. För nystartade bolag är det därför viktigt att skilja mellan planerad verksamhet och en produkt eller tjänst som faktiskt säljs till kunder.`,
-    category: 'tech-innovation', articleType: 'news', author: abdullah,
+    category: 'tech-innovation', articleType: 'news', author: editor,
     publishedAt: '2026-12-05T08:30:00+01:00', readingTimeMinutes: 2,
     coverImage: '/images/laboratory-engineer.jpg', coverCaption: illustration('ThisisEngineering', 'Bilden är en teknikillustration och visar inte Evoloop.'),
     tags: ['Evoloop', 'Molntjänster', 'Nystartat bolag', 'Segeltorp'],
@@ -685,7 +678,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Oneflow rapporterar preliminär ARR på 210 miljoner kronor',
     ingress: 'Avtalsplattformens återkommande årsintäkter låg på den nivån vid utgången av november, enligt bolagets månadsuppdatering.',
     body: `Det svenska mjukvarubolaget Oneflow uppger att dess årligen återkommande intäkter, ARR, preliminärt uppgick till 210 miljoner kronor vid utgången av november 2026. Siffran är bolagets egen månadsuppdatering och är inte en fullständig delårsrapport.\n\n## Valuta påverkar jämförelsen\n\nOneflow skriver att valutakursförändringar bidrog positivt med 1 miljon kronor sedan oktober och 7,2 miljoner kronor sedan årets början. ARR är ett mått på återkommande intäkter om den aktuella kundbasen och avtalen består; det ska inte likställas med redovisad omsättning eller vinst.\n\nBolaget utvecklar programvara för digital avtalshantering. Den publicerade uppdateringen innehåller ingen fullständig resultaträkning eller prognos för helåret.`,
-    category: 'tech-innovation', articleType: 'news', author: abdullah,
+    category: 'tech-innovation', articleType: 'news', author: editor,
     publishedAt: '2026-12-04T08:00:00+01:00', readingTimeMinutes: 2,
     coverImage: '/images/business-contract.jpg', coverCaption: illustration('Vitaly Gariev', 'Bilden visar inte Oneflows medarbetare eller produkt.'),
     tags: ['Oneflow', 'SaaS', 'ARR', 'Mjukvara'],
@@ -713,7 +706,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Autoklinik köper Fosie Billackering i Malmö',
     ingress: 'Förvärvet ska stärka skadeverkstadens kapacitet inom lackering. Tillträdet är planerat till den 1 januari 2027.',
     body: `Autoklinik Bilskador har avtalat om att förvärva Fosie Billackering i Malmö. Verksamheten ska enligt köparen komplettera Autokliniks befintliga anläggning i Fosie med ytterligare lackeringskapacitet.\n\n## Medarbetarna följer med\n\nFosie Billackering grundades 1989 och samtliga medarbetare ska enligt pressmeddelandet följa med i verksamheten. Tillträdet är planerat till den 1 januari 2027. Köpeskillingen har inte offentliggjorts.\n\nEfter tillträdet ska verksamheten integreras i Autoklinik Fosie och använda Autokliniks varumärke. Uppgifterna om affärens väntade effekt kommer från bolaget; någon separat uppskattning av omsättning eller lönsamhet lämnades inte.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-04T08:00:00+01:00', readingTimeMinutes: 2,
     coverImage: '/images/factory-line.jpg', coverCaption: illustration('Remy Gieling', 'Bilden visar inte verkstaden eller företagen i affären.'),
     tags: ['Autoklinik', 'Fosie Billackering', 'Malmö', 'Förvärv'],
@@ -727,7 +720,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Jula Holding köper danska byggkedjan Silvan',
     ingress: 'Förvärvet är Jula Holdings största hittills. Koncernen räknar med att omsätta drygt 16 miljarder kronor när Silvan ingår.',
     body: `Jula Holding har förvärvat samtliga aktier i den danska byggvarukedjan Silvan från investeringsbolaget Aurelius. Affären offentliggjordes den 1 december och beskrivs av Jula som koncernens största förvärv hittills.\n\n## En större nordisk handelsgrupp\n\nJula Holding uppger att Silvan omsätter omkring 2,5 miljarder kronor och har cirka 1 100 medarbetare. Med Silvan inräknat väntas koncernens omsättning överstiga 16 miljarder kronor. Beloppen är bolagets egna uppgifter i samband med affären.\n\nSilvan driver byggvaruhandel i Danmark. Jula säger att delar av koncernens sortiment och egna varumärken på sikt kan erbjudas i Silvans butiker. Pressmeddelandet anger inte någon tidsplan för den planerade samordningen.\n\n## Vad affären innebär\n\nFörvärvet ger den Skaraborgsbaserade ägargruppen en större position på den danska marknaden. Affären är samtidigt ett exempel på hur svenska privatägda koncerner växer genom köp av etablerade kedjor i stället för enbart genom egna nyetableringar.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-01T12:00:00+01:00', readingTimeMinutes: 2,
     coverImage: '/images/shop-tablet.jpg', coverCaption: illustration('Vitaly Gariev', 'Bilden visar inte Silvan eller Jula.'),
     tags: ['Jula Holding', 'Silvan', 'Förvärv', 'Handel'],
@@ -769,7 +762,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Assemblin förvärvar Aderbys Rör i Kungsbacka',
     ingress: 'VVS-bolaget har omkring 49 medarbetare och en årsomsättning på cirka 150 miljoner kronor, enligt Assemblin.',
     body: `Assemblin VS har förvärvat Aderbys Rör AB, ett VVS-företag med huvudkontor i Kungsbacka och verksamhet i Göteborg och norra Halland. Assemblin uppger att bolaget omsätter omkring 150 miljoner kronor per år och har 49 anställda.\n\nAderbys arbetar med installationer, service och uppdrag för bland annat byggbolag, industri och offentlig verksamhet. Assemblin anger att förvärvet ska stärka företagets position i västra Sverige.\n\n## Affären i installationsbranschen\n\nFörvärv är ett sätt för större installationsgrupper att växa lokalt och bredda sin servicekapacitet. Pressmeddelandet offentliggör inte köpeskillingen eller när affären formellt tillträds.\n\nUppgifterna om omsättning och antal medarbetare kommer från Assemblin. De beskriver Aderbys storlek, men säger inte i sig hur lönsam verksamheten är eller vilken ekonomisk effekt affären får för köparen.`,
-    category: 'naringsliv', articleType: 'news', author: abdullah,
+    category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-03T07:30:00+01:00', readingTimeMinutes: 2,
     coverImage: '/images/industrial-machinery.jpg', coverCaption: illustration('xing bowen', 'Bilden visar inte Aderbys Rörs verksamhet.'),
     tags: ['Assemblin', 'VVS', 'Förvärv', 'Västsverige'],
@@ -937,7 +930,7 @@ Affären följer på Lindhardt og Ringhofs köp av Studentlitteratur under somma
     title: 'Sex nya startups tas in i SSE Business Labs höstprogram',
     ingress: 'Årets kull utvecklar bland annat verktyg inom försäkring, fabrikssystem, bokföring och digital identitet, enligt Breakit.',
     body: `SSE Business Lab vid Handelshögskolan i Stockholm har tagit in sex bolag i sitt höstprogram. Breakit rapporterar att gruppen bland annat innehåller företag som utvecklar AI-stöd för försäkring, kopplingar mellan fabriksmaskiner och affärssystem samt digitalt skydd för identiteter.\n\nEtt av bolagen arbetar med ett eget redovisningssystem och testar det i en mindre bokföringsverksamhet. Ett annat utvecklar ett verktyg för att hjälpa människor att dokumentera livsberättelser. Inkubatorn tog enligt artikeln in över 360 bolag sedan starten 2001.\n\n## Från branschproblem till produkt\n\nFlera av idéerna kommer från grundarnas tidigare erfarenheter i de branscher där de vill sälja. Det kan ge en tydlig bild av kundernas problem, men säger ännu inget om bolagens framtida försäljning eller lönsamhet.\n\nArtikeln bygger på Breakits rapportering om höstens kull. Ett av de sex bolagen var inte namngivet i den publicerade artikeln.`,
-    category: 'foretagande', articleType: 'news', author: abdullah,
+    category: 'foretagande', articleType: 'news', author: editor,
     publishedAt: '2026-10-27T15:49:00+02:00', readingTimeMinutes: 2,
     coverImage: '/images/office-team-laptop.jpg', coverCaption: illustration('Cherrydeck', 'Bilden visar inte bolagen i SSE Business Labs program.'),
     tags: ['Startups', 'SSE Business Lab', 'AI', 'Entreprenörskap'],

@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getArticleBySlug, getSeedArticles } from '@/lib/articles';
+import { getPublishedArticlesServer } from '@/lib/supabase/articles';
+import { mergeArticles } from '@/lib/supabase/article-mapping';
 import { siteConfig } from '@/lib/siteConfig';
 import ArticleView from '@/components/ArticleView';
 import JsonLd from '@/components/JsonLd';
@@ -12,7 +14,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticleBySlug(slug);
+  const articles = mergeArticles(getSeedArticles(), await getPublishedArticlesServer());
+  const article = getArticleBySlug(slug, articles);
 
   if (!article) {
     return {
@@ -49,7 +52,7 @@ export default async function ArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const all = getSeedArticles();
+  const all = mergeArticles(getSeedArticles(), await getPublishedArticlesServer());
   const article = getArticleBySlug(slug, all);
 
   if (!article) notFound();

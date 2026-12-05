@@ -7,6 +7,8 @@ import type { Article, ArticleType } from '@/lib/types';
 import { siteConfig, type CategorySlug } from '@/lib/siteConfig';
 import { loadArticlesClient, saveArticlesClient, slugifySwedish } from '@/lib/articles';
 import ArticleRenderer from './ArticleRenderer';
+import { EDITORIAL_STAFF } from '@/lib/authors';
+import { createClient as createSupabaseClient } from '@/lib/supabase/client';
 
 const imageChoices = [
   { src: '/images/desk-business.jpg', label: 'Arbetsplats', caption: 'Illustrationsbild: Andrew Neel / Unsplash.' },
@@ -34,7 +36,7 @@ const imageChoices = [
 const initialDraft = (): Article => ({
   id: `draft-${Date.now()}`, slug: '', title: '', ingress: '',
   body: '', category: 'nyheter', articleType: 'news',
-  author: { name: '', role: 'Redaktör', initials: '', bio: '' },
+  author: EDITORIAL_STAFF[0],
   publishedAt: new Date().toISOString(), readingTimeMinutes: 1,
   coverImage: '', coverCaption: '', tags: [], seoDescription: '',
   isLead: false, isWire: false, isSponsored: false, showBokixTip: false, keyTakeaways: [],
@@ -94,13 +96,28 @@ export default function WritingStudio() {
     setStatus('Nytt utkast');
     titleRef.current?.focus();
   };
-  const handleUpload = (file?: File) => {
-    if (!file || !file.type.startsWith('image/')) return;
-    const reader = new FileReader();
-    reader.onload = () => patch('coverImage', String(reader.result));
-    reader.readAsDataURL(file);
+  const handleUpload = async (file?: File) => {
+    if (!file || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) return;
+    setStatus('Laddar upp bilden…');
+    try {
+      const supabase = createSupabaseClient();
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      if (userError || !user) throw new Error('Logga in med ett redaktionskonto för att ladda upp bilder.');
+      const extension = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
+      const path = `${user.id}/${crypto.randomUUID()}.${extension}`;
+      const { error } = await supabase.storage.from('article-covers').upload(path, file, {
+        cacheControl: '31536000',
+        contentType: file.type,
+        upsert: false,
+      });
+      if (error) throw error;
+      patch('coverImage', supabase.storage.from('article-covers').getPublicUrl(path).data.publicUrl);
+      setStatus('Bilden är uppladdad');
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Bilden kunde inte laddas upp');
+    }
   };
-  const publish = () => {
+  const publish = async () => {
     if (!draft.title.trim() || !draft.ingress.trim() || !draft.body.trim()) { setStatus('Lägg till rubrik, ingress och brödtext först'); return; }
     const ready: Article = {
       ...draft, slug: draft.slug || slugifySwedish(draft.title), publishedAt: new Date().toISOString(),
@@ -109,9 +126,21 @@ export default function WritingStudio() {
       isSponsored: draft.articleType === 'native',
       author: { ...draft.author, initials: draft.author.name.split(/\s+/).map((part) => part[0] || '').join('').toUpperCase().slice(0, 2) },
     };
-    const articles = loadArticlesClient();
-    saveArticlesClient([ready, ...articles.filter((item) => item.id !== ready.id)]);
-    setDraft(ready); setStatus('Publicerad i den här webbläsaren'); setChecklistOpen(false);
+    setStatus('Publicerar…');
+    try {
+      const response = await fetch('/api/articles', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(ready),
+      });
+      const result = await response.json() as { error?: string };
+      if (!response.ok) throw new Error(result.error || 'Artikeln kunde inte publiceras.');
+      const articles = loadArticlesClient();
+      saveArticlesClient([ready, ...articles.filter((item) => item.id !== ready.id)]);
+      setDraft(ready); setStatus('Publicerad på Bolagsrummet'); setChecklistOpen(false);
+    } catch (error) {
+      setStatus(error instanceof Error ? error.message : 'Artikeln kunde inte publiceras.');
+    }
   };
 
   const previewArticle: Article = { ...draft, title: draft.title || 'Din rubrik visas här', ingress: draft.ingress || 'Din ingress visas här när du börjar skriva.', body: draft.body || 'Din artikeltext visas här.', coverImage: draft.coverImage || '/images/desk-business.jpg', author: { ...draft.author, name: draft.author.name || 'Skribent', role: draft.author.role || 'Redaktör', initials: draft.author.initials || 'EK' }, readingTimeMinutes: estimateMinutes(draft.body) };
@@ -121,7 +150,7 @@ export default function WritingStudio() {
       <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-7">
           <div className="flex min-w-0 items-center gap-3"><Link href="/" aria-label="Till startsidan" className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100"><ArrowLeft className="h-4 w-4" /></Link><div className="min-w-0"><div className="truncate text-sm font-semibold text-slate-900">{draft.title || 'Nytt utkast'}</div><div className="text-[11px] text-slate-500">{status} · {estimateMinutes(draft.body)} min · {wordCount} ord</div></div><span className="hidden rounded-full bg-[#F1F6F9] px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#173D58] md:inline">BOLAGSRUMMET · REDAKTION</span></div>
-          <div className="flex shrink-0 items-center gap-1.5"><button onClick={() => { setSavedArticles(loadArticlesClient()); setArticlePickerOpen(true); }} className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex"><FileText className="h-4 w-4" />Artiklar</button><button onClick={startNew} className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex"><Plus className="h-4 w-4" />Nytt utkast</button><div className="hidden rounded-lg bg-slate-100 p-1 sm:flex"><button onClick={() => setPreview(false)} className={`rounded-md px-3 py-1.5 text-xs font-medium ${!preview ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>Skriv</button><button onClick={() => setPreview(true)} className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${preview ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}><Eye className="h-3.5 w-3.5" /> Förhandsgranska</button></div><button onClick={() => setChecklistOpen(true)} className="inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] sm:px-4 sm:text-sm"><Send className="h-3.5 w-3.5" />Publicera</button></div>
+          <div className="flex shrink-0 items-center gap-1.5"><Link href="/admin/annonsforfragan" className="hidden rounded-md px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex">Annonsförfrågningar</Link><button onClick={() => { setSavedArticles(loadArticlesClient()); setArticlePickerOpen(true); }} className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex"><FileText className="h-4 w-4" />Artiklar</button><button onClick={startNew} className="hidden items-center gap-1.5 rounded-md px-3 py-2 text-xs font-medium text-slate-600 hover:bg-slate-100 sm:inline-flex"><Plus className="h-4 w-4" />Nytt utkast</button><div className="hidden rounded-lg bg-slate-100 p-1 sm:flex"><button onClick={() => setPreview(false)} className={`rounded-md px-3 py-1.5 text-xs font-medium ${!preview ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>Skriv</button><button onClick={() => setPreview(true)} className={`flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium ${preview ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}><Eye className="h-3.5 w-3.5" /> Förhandsgranska</button></div><button onClick={() => setChecklistOpen(true)} className="inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-3.5 py-2.5 text-xs font-semibold text-white hover:bg-[#1D4ED8] sm:px-4 sm:text-sm"><Send className="h-3.5 w-3.5" />Publicera</button></div>
         </div>
       </header>
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px]">
@@ -144,8 +173,7 @@ export default function WritingStudio() {
           <div><p className="mb-2 text-xs font-medium text-slate-500">Artikeltyp</p><div className="grid grid-cols-3 gap-1 rounded-lg bg-slate-100 p-1">{([['news','Nyhet'],['guide','Guide'],['native','Partner']] as const).map(([type,label]) => <button key={type} onClick={() => setType(type)} className={`rounded-md px-1 py-2 text-[11px] font-medium ${draft.articleType === type ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500'}`}>{label}</button>)}</div></div>
           <Field label="Kategori"><select value={draft.category} onChange={(event) => patch('category', event.target.value as CategorySlug)} className="studio-input">{[['nyheter','Nyheter'],['foretagande','Starta & Driva'],['ekonomi-politik','Ekonomi & Skatt'],['debatt-analys','Tester & Guider']].map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></Field>
           {draft.articleType === 'native' && <div className="rounded-lg border border-[#E7F0F6] bg-[#F1F6F9]/60 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-[#173D58]">Partnerartikel</p><p className="mt-1 text-sm font-medium text-slate-800">ANNONS · I samarbete med {siteConfig.partnerBrand.name}</p></div>}
-          <Field label="Skribent"><input value={draft.author.name} onChange={(event) => patch('author', { ...draft.author, name: event.target.value })} placeholder="Namn" className="studio-input" /></Field>
-          <Field label="Titel"><input value={draft.author.role} onChange={(event) => patch('author', { ...draft.author, role: event.target.value })} placeholder="Redaktör" className="studio-input" /></Field>
+          <Field label="Skribent"><select value={draft.author.name} onChange={(event) => { const author = EDITORIAL_STAFF.find((person) => person.name === event.target.value); if (author) patch('author', author); }} className="studio-input">{EDITORIAL_STAFF.map((person) => <option key={person.name} value={person.name}>{person.name}</option>)}</select></Field>
           <label className="flex items-center justify-between gap-3 text-xs text-slate-700"><span>Visa Bokix-tipslåda</span><input type="checkbox" checked={Boolean(draft.showBokixTip)} onChange={(event) => patch('showBokixTip', event.target.checked)} className="h-4 w-4 accent-[#173D58]" /></label>
           {draft.articleType === 'guide' && <Field label="Kortfattat · en punkt per rad"><textarea rows={3} value={(draft.keyTakeaways || []).join('\n')} onChange={(event) => patch('keyTakeaways', event.target.value.split('\n').filter(Boolean))} placeholder="Viktigaste punkten\nNästa punkt" className="studio-input resize-y" /></Field>}
           <Field label="URL / Slug"><div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5"><p className="mb-1 text-[10px] text-slate-400">bolagsrummet.se/{draft.category}/</p><input value={draft.slug || slugifySwedish(draft.title)} onChange={(event) => patch('slug', slugifySwedish(event.target.value))} placeholder="artikelnamn" className="w-full bg-transparent text-xs text-slate-700 outline-none" /></div></Field>

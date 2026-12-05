@@ -20,8 +20,7 @@ export default function RedaktionenPage() {
           Om redaktionen på {siteConfig.displayName}
         </h1>
         <p className="text-base leading-relaxed text-[#262626]">
-          {siteConfig.displayName} publiceras av {siteConfig.publisherName} och bevakar
-          företagande, näringsliv och ekonomi. Vi sammanställer nyheter och praktiska guider
+          {siteConfig.displayName} bevakar företagande, näringsliv och ekonomi. Vi sammanställer nyheter och praktiska guider
           med tydliga källor så att läsaren kan kontrollera uppgifterna själv.
         </p>
       </header>
@@ -46,7 +45,7 @@ export default function RedaktionenPage() {
             Tydlig annonsmärkning
           </h2>
           <p className="text-sm leading-relaxed text-[#262626]">
-            Bolagsrummet publiceras av Bokix AB. Betalda samarbeten märks tydligt med
+            Betalda samarbeten märks tydligt med
             <strong> ANNONS • I samarbete med Bokix</strong> och skiljs från redaktionella
             artiklar. Partnerinnehåll ska vara användbart och får inte presenteras som en
             oberoende produktjämförelse eller som redaktionell nyhetsrapportering.
@@ -54,7 +53,7 @@ export default function RedaktionenPage() {
         </div>
       </section>
 
-      <section id="integritet" className="space-y-3 border border-[#DCD8D0] bg-[#F7F6F2] p-6 sm:p-8">
+      <section className="space-y-3 border border-[#DCD8D0] bg-[#F7F6F2] p-6 sm:p-8">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#111111]">
           <BookOpen className="h-4 w-4" />
           Tipsa redaktionen och rättelser

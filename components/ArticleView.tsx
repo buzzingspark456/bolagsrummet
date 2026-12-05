@@ -12,12 +12,13 @@ import {
   AlertCircle,
 } from 'lucide-react';
 import type { Article } from '@/lib/types';
-import { getCategoryMeta, siteConfig } from '@/lib/siteConfig';
-import { ARTICLES_UPDATED_EVENT, formatSwedishDate, isYouthEnterpriseFocused, loadArticlesClient } from '@/lib/articles';
+import { getCategoryMeta } from '@/lib/siteConfig';
+import { ARTICLES_UPDATED_EVENT, formatSwedishDate, isYouthEnterpriseFocused } from '@/lib/articles';
 import ArticleRenderer from './ArticleRenderer';
 import { BokixSidebarPromo } from './BokixCallout';
 import ArticleCard from './ArticleCard';
 import AdSlot from './AdSlot';
+import { getAllClientArticles } from '@/lib/supabase/articles-client';
 
 interface ArticleViewProps {
   slug: string;
@@ -34,10 +35,14 @@ export default function ArticleView({
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    const sync = () => setAllArticles(loadArticlesClient());
-    sync();
+    let active = true;
+    const sync = async () => {
+      const refreshed = await getAllClientArticles();
+      if (active) setAllArticles(refreshed);
+    };
+    void sync();
     window.addEventListener(ARTICLES_UPDATED_EVENT, sync);
-    return () => window.removeEventListener(ARTICLES_UPDATED_EVENT, sync);
+    return () => { active = false; window.removeEventListener(ARTICLES_UPDATED_EVENT, sync); };
   }, []);
 
   const article =
@@ -238,22 +243,6 @@ export default function ArticleView({
             </section>
           )}
           <div className="my-10"><AdSlot position="in-article" /></div>
-
-          {isNative && (
-            <div className="mt-8 p-4 bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed">
-              <img src="/brand/bokix-ordmarke.svg" alt="Bokix" className="mb-3 h-6 w-auto" />
-              <p><strong>Om partnerinnehåll:</strong> Denna artikel är producerad i samarbete med Bokix. Bolagsrummet skiljer tydligt mellan redaktionella artiklar och kommersiella samarbeten.</p>
-              <a
-                href={siteConfig.partnerBrand.utmUrl}
-                target="_blank"
-                rel="noopener noreferrer sponsored"
-                className="mt-4 inline-flex items-center gap-2 bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1D4ED8]"
-              >
-                Läs mer
-                <ExternalLink className="h-4 w-4" />
-              </a>
-            </div>
-          )}
 
           <div className="mt-10 pt-6 border-t border-[#DCD8D0] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">

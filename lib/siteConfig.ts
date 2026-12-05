@@ -18,14 +18,14 @@ export interface CategoryMeta {
 export const siteConfig = {
   name: 'BOLAGSRUMMET',
   displayName: 'Bolagsrummet',
-  domainName: 'Bolagsrummet.se',
+  domainName: 'bolagsrummet.vercel.app',
   tagline: 'Ekonomi, företagande och nyheter i sitt sammanhang',
   description:
       'Nyheter om hur företag startas, drivs och växer, tillsammans med ekonomi, teknik och omvärld som påverkar företagen.',
   url: process.env.NEXT_PUBLIC_SITE_URL || 'https://bolagsrummet.vercel.app',
   locale: 'sv_SE',
   editorInChief: 'Bolagsrummets redaktion',
-  publisherName: 'Bokix AB',
+  publisherName: 'Bolagsrummet',
   contactEmail: 'redaktionen@bokix.se',
   adsEmail: 'annonser@bokix.se',
   partnerBrand: {

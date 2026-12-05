@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import Script from 'next/script';
 import { Inter, Newsreader, Source_Serif_4 } from 'next/font/google';
 import './globals.css';
 import { siteConfig } from '@/lib/siteConfig';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import CookieConsent from '@/components/CookieConsent';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -38,7 +38,10 @@ export const metadata: Metadata = {
     google: 'wzXJU6kRT8zDVRbPyhCh3-gGqiMLyAmj_Cr9Wr5glMw',
   },
   icons: {
-    icon: [{ url: '/favicon.ico?v=2', type: 'image/x-icon' }],
+    icon: [
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico?v=3', type: 'image/x-icon' },
+    ],
   },
   openGraph: {
     type: 'website',
@@ -64,18 +67,11 @@ export default function RootLayout({
       lang="sv"
       className={`${inter.variable} ${newsreader.variable} ${sourceSerif.variable} h-full`}
     >
-      <Script id="google-tag-init" strategy="beforeInteractive">
-        {`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date());`}
-      </Script>
-      <Script
-        id="google-tag"
-        src="https://www.googletagmanager.com/gtm.js?id=GTM-TDNRXGTC"
-        strategy="beforeInteractive"
-      />
       <body className="min-h-full flex flex-col bg-white text-[#202A32]">
         <Header />
         <div className="flex-1">{children}</div>
         <Footer />
+        <CookieConsent />
       </body>
     </html>
   );

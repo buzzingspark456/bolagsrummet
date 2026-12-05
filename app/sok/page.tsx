@@ -1,6 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { getSeedArticles } from '@/lib/articles';
+import { getPublishedArticlesServer } from '@/lib/supabase/articles';
+import { mergeArticles } from '@/lib/supabase/article-mapping';
 import SearchPageClient from '@/components/SearchPageClient';
 
 export const metadata: Metadata = {
@@ -17,7 +19,7 @@ export default async function SearchPage({
 }) {
   const sp = await searchParams;
   const query = sp.q || '';
-  const initialArticles = getSeedArticles();
+  const initialArticles = mergeArticles(getSeedArticles(), await getPublishedArticlesServer());
 
   return (
     <SearchPageClient initialQuery={query} initialArticles={initialArticles} />

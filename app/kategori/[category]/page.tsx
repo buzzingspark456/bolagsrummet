@@ -2,6 +2,8 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { getCategoryMeta } from '@/lib/siteConfig';
 import { getArticlesByCategory, isYouthEnterpriseFocused } from '@/lib/articles';
+import { getPublishedArticlesServer } from '@/lib/supabase/articles';
+import { mergeArticles } from '@/lib/supabase/article-mapping';
 import CategoryView from '@/components/CategoryView';
 import { notFound } from 'next/navigation';
 
@@ -31,7 +33,12 @@ export default async function CategoryPage({
 }) {
   const { category } = await params;
   if (!getCategoryMeta(category)) notFound();
-  const initialArticles = getArticlesByCategory(category).filter((article) => !isYouthEnterpriseFocused(article));
+  const [seedArticles, databaseArticles] = await Promise.all([
+    Promise.resolve(getArticlesByCategory(category)),
+    getPublishedArticlesServer(),
+  ]);
+  const initialArticles = mergeArticles(seedArticles, databaseArticles)
+    .filter((article) => article.category === category && !isYouthEnterpriseFocused(article));
 
   return (
     <CategoryView

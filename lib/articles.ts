@@ -1,5 +1,6 @@
 import { SEED_ARTICLES } from './seedArticles';
 import type { Article } from './types';
+import { getArticleByline } from './authors';
 
 export const STORAGE_KEY = 'bolagsrummet_articles_v2';
 export const ARTICLES_UPDATED_EVENT = 'bolagsrummet:articles-updated';
@@ -21,7 +22,10 @@ export function slugifySwedish(text: string): string {
 }
 
 export function getSeedArticles(): Article[] {
-  return [...SEED_ARTICLES].sort(
+  return SEED_ARTICLES.map((article) => article.isSponsored || article.author.name === 'Bokix Partnerstudio'
+    ? article
+    : { ...article, author: getArticleByline(article.id) })
+    .sort(
     (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
   );
 }

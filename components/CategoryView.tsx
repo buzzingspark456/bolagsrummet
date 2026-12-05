@@ -4,8 +4,9 @@ import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { Article, ArticleType } from '@/lib/types';
 import { getCategoryMeta } from '@/lib/siteConfig';
-import { ARTICLES_UPDATED_EVENT, getArticlesByCategory, isYouthEnterpriseFocused, loadArticlesClient } from '@/lib/articles';
+import { ARTICLES_UPDATED_EVENT, getArticlesByCategory, isYouthEnterpriseFocused } from '@/lib/articles';
 import ArticleCard from './ArticleCard';
+import { getAllClientArticles } from '@/lib/supabase/articles-client';
 
 export default function CategoryView({
   categorySlug,
@@ -19,13 +20,15 @@ export default function CategoryView({
   const [visibleCount, setVisibleCount] = useState(9);
 
   useEffect(() => {
-    const sync = () => {
-      const all = loadArticlesClient();
+    let active = true;
+    const sync = async () => {
+      const all = await getAllClientArticles();
+      if (!active) return;
       setArticles(getArticlesByCategory(categorySlug, all).filter((article) => !isYouthEnterpriseFocused(article)));
     };
-    sync();
+    void sync();
     window.addEventListener(ARTICLES_UPDATED_EVENT, sync);
-    return () => window.removeEventListener(ARTICLES_UPDATED_EVENT, sync);
+    return () => { active = false; window.removeEventListener(ARTICLES_UPDATED_EVENT, sync); };
   }, [categorySlug]);
 
   const category = getCategoryMeta(categorySlug);

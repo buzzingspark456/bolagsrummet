@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { siteConfig } from '@/lib/siteConfig';
 import { getSeedArticles } from '@/lib/articles';
+import { getPublishedArticlesServer } from '@/lib/supabase/articles';
+import { mergeArticles } from '@/lib/supabase/article-mapping';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const articles = getSeedArticles();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const articles = mergeArticles(getSeedArticles(), await getPublishedArticlesServer());
   const latestArticleDate = articles.reduce<Date | undefined>((latest, article) => {
     const date = new Date(article.updatedAt || article.publishedAt);
     return !latest || date > latest ? date : latest;
@@ -17,6 +19,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/redaktionen` },
     { url: `${siteConfig.url}/annonsera` },
     { url: `${siteConfig.url}/anmalan` },
+    { url: `${siteConfig.url}/integritetspolicy` },
+    { url: `${siteConfig.url}/cookiepolicy` },
+    { url: `${siteConfig.url}/annonspolicy` },
+    { url: `${siteConfig.url}/redaktionella-riktlinjer` },
   ];
 
   const categoryRoutes: MetadataRoute.Sitemap = siteConfig.categories.map((cat) => {

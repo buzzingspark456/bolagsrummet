@@ -25,6 +25,7 @@ export default function SignupPage() {
               {['Veckans viktigaste nyheter', 'Guider och analyser', 'Kostnadsfritt och enkelt att avsluta'].map((item) => <li key={item} className="flex items-start gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[#173D58]" />{item}</li>)}
             </ul>
             <NewsletterSignupForm />
+            <p className="mt-5 border-t border-[#E6EBF0] pt-4 text-xs leading-5 text-slate-500">Nyhetsbrevet behöver inget lösenord. Redaktionella konton skapas separat via <Link href="/logga-in" className="font-semibold text-[#225F9E] underline underline-offset-2">inloggningssidan</Link>. Välj “Skapa konto” där för att ange ett lösenord; redaktionsbehörighet måste godkännas av administratör.</p>
           </div>
         </section>
       </div>

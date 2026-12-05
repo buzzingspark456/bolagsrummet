@@ -3,9 +3,10 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Search, X, ArrowRight, Clock } from 'lucide-react';
-import { loadArticlesClient, searchArticles, formatSwedishDate } from '@/lib/articles';
+import { searchArticles, formatSwedishDate } from '@/lib/articles';
 import { getCategoryMeta } from '@/lib/siteConfig';
 import type { Article } from '@/lib/types';
+import { getAllClientArticles } from '@/lib/supabase/articles-client';
 
 interface SearchModalProps {
   open: boolean;
@@ -18,7 +19,7 @@ export default function SearchModal({ open, onClose }: SearchModalProps) {
 
   useEffect(() => {
     if (open) {
-      setArticles(loadArticlesClient());
+      void getAllClientArticles().then(setArticles);
     }
   }, [open]);
 

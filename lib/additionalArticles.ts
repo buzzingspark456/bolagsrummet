@@ -290,7 +290,7 @@ Bolagsform och storlek påverkar vad årsredovisningen ska innehålla. Följ Bol
     title: 'Verklig huvudman: vad behöver ett aktiebolag reda ut?',
     ingress: 'Aktiebolag ska utreda vem som ytterst äger eller kontrollerar företaget och anmäla uppgifterna till Bolagsverket. Även förändringar behöver följas upp.',
     category: 'foretagande', tags: ['Bolagsverket', 'Ägande', 'Aktiebolag'],
-    author: { name: 'Abdullah Alwaki', role: 'Skribent', initials: 'AA', bio: '' },
+    author: editor,
     body: `Ett aktiebolag ska ta reda på om det finns en eller flera verkliga huvudmän och anmäla uppgifterna till Bolagsverket. En verklig huvudman är den person som ytterst äger eller kontrollerar bolaget, direkt eller genom andra arrangemang.
 
 ## Ägande är inte den enda formen av kontroll
