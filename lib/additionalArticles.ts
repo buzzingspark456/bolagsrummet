@@ -10,6 +10,7 @@ type GuideInput = {
   tags: string[];
   sources: ArticleSource[];
   keyTakeaways: string[];
+  author?: Article['author'];
   readingTimeMinutes?: number;
 };
 
@@ -20,20 +21,34 @@ const editor = {
   bio: 'Bolagsrummet bevakar företagande och ekonomi. Våra guider bygger på myndighetskällor och uppdateras när regler ändras.',
 };
 
-const images: Record<Article['category'], { src: string; caption: string }> = {
-  nyheter: { src: '/images/office-team.jpg', caption: 'Illustrationsbild: Rodeo Project Management Software / Unsplash.' },
-  naringsliv: { src: '/images/business-meeting.jpg', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash.' },
-  foretagande: { src: '/images/desk-business.jpg', caption: 'Illustrationsbild: Andrew Neel / Unsplash.' },
-  'ekonomi-politik': { src: '/images/finance-charts.jpg', caption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.' },
-  'tech-innovation': { src: '/images/office-team.jpg', caption: 'Illustrationsbild: Rodeo Project Management Software / Unsplash.' },
-  'debatt-analys': { src: '/images/small-shop.jpg', caption: 'Illustrationsbild: Zhen Yao / Unsplash.' },
+const images: Record<string, { src: string; caption: string }> = {
+  'guide-first-employee': { src: '/images/office-collaboration.jpg', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash. Bilden visar inte ett specifikt företag.' },
+  'guide-preliminary-tax': { src: '/images/finance-calculator.jpg', caption: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte svenska skatteblanketter.' },
+  'guide-vat-threshold': { src: '/images/money-documents.jpg', caption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.' },
+  'guide-vat-calendar': { src: '/images/paperwork-stack.jpg', caption: 'Illustrationsbild: Camilo Rueda López / Unsplash.' },
+  'guide-f-tax': { src: '/images/desk-business.jpg', caption: 'Illustrationsbild: Andrew Neel / Unsplash.' },
+  'guide-invoice-fields': { src: '/images/loading-dock.jpg', caption: 'Illustrationsbild: Jerry Wei / Unsplash.' },
+  'guide-annual-report': { src: '/images/industrial-machinery.jpg', caption: 'Illustrationsbild: xing bowen / Unsplash. Bilden visar inte ett namngivet bolag.' },
+  'guide-beneficial-owner': { src: '/images/office-team-laptop.jpg', caption: 'Illustrationsbild: Cherrydeck / Unsplash. Bilden visar inte ett specifikt bolags styrelse.' },
+  'guide-ecommerce-consumer': { src: '/images/shop-tablet.jpg', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash.' },
+  'guide-consulting-pricing': { src: '/images/business-meeting.jpg', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash.' },
+  'guide-public-procurement': { src: '/images/factory-line.jpg', caption: 'Illustrationsbild: Remy Gieling / Unsplash.' },
+  'guide-gdpr-small-business': { src: '/images/office-team.jpg', caption: 'Illustrationsbild: Rodeo Project Management Software / Unsplash.' },
+  'guide-cyber-basics': { src: '/images/laboratory-engineer.jpg', caption: 'Illustrationsbild: ThisisEngineering / Unsplash.' },
+  'guide-business-expenses': { src: '/images/finance-charts.jpg', caption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.' },
+  'guide-unpaid-invoice': { src: '/images/delivery-logistics.jpg', caption: 'Illustrationsbild: Georgi Kalaydzhiev / Unsplash.' },
+  'guide-eu-services': { src: '/images/warehouse-stock.jpg', caption: 'Illustrationsbild: Russ Murray / Unsplash.' },
+  'guide-ecommerce-operations': { src: '/images/small-shop.jpg', caption: 'Illustrationsbild: Zhen Yao / Unsplash.' },
+  'guide-year-end-reconciliation': { src: '/images/finance-calculator.jpg', caption: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte svenska skatteblanketter.' },
+  'guide-business-change': { src: '/images/stockholm-old-town.jpg', caption: 'Illustrationsbild: Keisha Østergaard / Unsplash. Bilden visar inte en specifik verksamhetsadress.' },
+  'guide-payment-terms': { src: '/images/office-team-laptop.jpg', caption: 'Illustrationsbild: Cherrydeck / Unsplash.' },
 };
 
 function guide(input: GuideInput): Article {
-  const image = images[input.category];
+  const image = images[input.id] ?? images['guide-first-employee'];
   return {
     ...input,
-    author: editor,
+    author: input.author ?? editor,
     articleType: 'guide',
     publishedAt: '2026-12-04T05:30:00+01:00',
     readingTimeMinutes: input.readingTimeMinutes ?? 4,
@@ -275,6 +290,7 @@ Bolagsform och storlek påverkar vad årsredovisningen ska innehålla. Följ Bol
     title: 'Verklig huvudman: vad behöver ett aktiebolag reda ut?',
     ingress: 'Aktiebolag ska utreda vem som ytterst äger eller kontrollerar företaget och anmäla uppgifterna till Bolagsverket. Även förändringar behöver följas upp.',
     category: 'foretagande', tags: ['Bolagsverket', 'Ägande', 'Aktiebolag'],
+    author: { name: 'Abdullah Alwaki', role: 'Skribent', initials: 'AA', bio: '' },
     body: `Ett aktiebolag ska ta reda på om det finns en eller flera verkliga huvudmän och anmäla uppgifterna till Bolagsverket. En verklig huvudman är den person som ytterst äger eller kontrollerar bolaget, direkt eller genom andra arrangemang.
 
 ## Ägande är inte den enda formen av kontroll

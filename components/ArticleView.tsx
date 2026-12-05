@@ -212,6 +212,31 @@ export default function ArticleView({
           </figure>
 
           <ArticleRenderer article={article} />
+          {article.sources && article.sources.length > 0 && (
+            <section aria-labelledby="article-sources-title" className="mt-8 border-y border-[#DCD8D0] py-5">
+              <h2 id="article-sources-title" className="font-headline text-lg font-bold text-[#111111]">
+                Källor och underlag
+              </h2>
+              <p className="mt-1 text-xs leading-5 text-[#57534E]">
+                Uppgifter om planer, order och ekonomiska effekter kan vara bolagens egna uppgifter eller bedömningar.
+              </p>
+              <ul className="mt-3 space-y-2">
+                {article.sources.map((source) => (
+                  <li key={`${source.url}-${source.label}`}>
+                    <a
+                      href={source.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-start gap-1.5 text-sm font-medium text-[#173D58] underline decoration-[#B8CBD9] underline-offset-2 hover:text-[#315F7F]"
+                    >
+                      <span>{source.label}</span>
+                      <ExternalLink aria-hidden="true" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
           <div className="my-10"><AdSlot position="in-article" /></div>
 
           {isNative && (

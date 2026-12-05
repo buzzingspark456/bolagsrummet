@@ -1,5 +1,6 @@
 import type { Article } from './types';
 import { ADDITIONAL_ARTICLES } from './additionalArticles';
+import { RECENT_BUSINESS_NEWS } from './recentBusinessNews';
 
 const editor = {
   name: 'Bolagsrummets redaktion',
@@ -15,6 +16,24 @@ const photo = {
   meeting: '/images/business-meeting.jpg',
   office: '/images/office-team.jpg',
   shop: '/images/small-shop.jpg',
+};
+
+const captions = {
+  paperwork: 'Illustrationsbild: Camilo Rueda López / Unsplash.',
+  calculator: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte svenska skatteblanketter.',
+  money: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+  shop: 'Illustrationsbild: Vitaly Gariev / Unsplash.',
+  factory: 'Illustrationsbild: Remy Gieling / Unsplash.',
+  wind: 'Illustrationsbild: Jesse Barker / Unsplash.',
+  machinery: 'Illustrationsbild: xing bowen / Unsplash.',
+  collaboration: 'Illustrationsbild: Vitaly Gariev / Unsplash.',
+  teamLaptop: 'Illustrationsbild: Cherrydeck / Unsplash.',
+  engineer: 'Illustrationsbild: ThisisEngineering / Unsplash.',
+  lab: 'Illustrationsbild: Nathan Rimoux / Unsplash.',
+  loading: 'Illustrationsbild: Jerry Wei / Unsplash.',
+  warehouse: 'Illustrationsbild: Russ Murray / Unsplash.',
+  delivery: 'Illustrationsbild: Georgi Kalaydzhiev / Unsplash.',
+  stockholm: 'Illustrationsbild: Keisha Østergaard / Unsplash.',
 };
 
 export const SEED_ARTICLES: Article[] = [
@@ -77,7 +96,7 @@ Vid försäljning till ett företag i ett annat EU-land behöver säljaren bland
 SCB:s jämförelse gäller nominella belopp mellan två kvartal. Den visar utvecklingen i tjänstehandeln som helhet, men är inte ett volymmått och säger inget direkt om marginalerna i en viss bransch.`,
     category: 'ekonomi-politik', articleType: 'news', author: editor,
     publishedAt: '2026-12-02T08:00:00+01:00', readingTimeMinutes: 3,
-    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    coverImage: '/images/warehouse-stock.jpg', coverCaption: captions.warehouse,
     tags: ['SCB', 'Tjänsteexport', 'Utrikeshandel'], seoDescription: 'SCB:s statistik visar att tjänsteexporten uppgick till 357,5 miljarder kronor under Q3 2026. Vi går igenom siffrorna och deras begränsningar.',
     isWire: true,
     sources: [
@@ -109,7 +128,7 @@ Skanskas pressmeddelande anger inte projektets beräknade marginal eller hur ord
 Ordervärde, omfattning och tidsplan återges från Skanskas pressmeddelande den 4 december 2026. Kronbeloppet är bolagets angivna ungefärliga omräkning av 72 miljoner dollar.`,
     category: 'naringsliv', articleType: 'news', author: editor,
     publishedAt: '2026-12-04T07:30:00+01:00', readingTimeMinutes: 3,
-    coverImage: photo.office, coverCaption: 'Illustrationsbild: Rodeo Project Management Software / Unsplash. Bilden visar inte projektet i Kalifornien.',
+    coverImage: '/images/lab-research.jpg', coverCaption: `${captions.lab} Bilden visar inte projektet i Kalifornien.`,
     tags: ['Skanska', 'Bygg', 'USA'], seoDescription: 'Skanska har fått ett bygguppdrag i Kalifornien värt cirka 680 miljoner kronor. Här är omfattningen, tidsplanen och vad som ännu inte framgår.',
     isLead: true, isWire: true,
     sources: [
@@ -201,7 +220,7 @@ Det går därför inte att säga att aktiebolag alltid lönar sig över en enda 
 Det är möjligt att byta företagsform, men ombildning kan få skattemässiga och juridiska följder. Ta reda på hur tillgångar, avtal och moms ska hanteras innan du flyttar verksamheten.`,
     category: 'foretagande', articleType: 'guide', author: editor,
     publishedAt: '2026-12-03T06:00:00+01:00', readingTimeMinutes: 5,
-    coverImage: photo.meeting, coverCaption: 'Illustrationsbild: Vitaly Gariev / Unsplash.',
+    coverImage: '/images/office-collaboration.jpg', coverCaption: captions.collaboration,
     tags: ['Enskild firma', 'Aktiebolag', 'Företagsform'], seoDescription: 'Jämför enskild näringsverksamhet och aktiebolag utifrån ansvar, kapital, administration och beskattning.',
     showBokixTip: true,
     keyTakeaways: ['En enskild näringsidkare ansvarar personligen för verksamhetens skulder.', 'Ett aktiebolag är en separat juridisk person men styrelseansvar och personlig borgen kan fortfarande spela roll.', 'Skatten går inte att jämföra med en enda generell brytpunkt.'],
@@ -244,7 +263,7 @@ Ansvar för bokföringen ligger kvar hos företaget även om en redovisningskons
 Välj en fast veckodag för att gå igenom nya inköp och saknade underlag. En kort återkommande avstämning minskar risken att du måste rekonstruera en affärshändelse långt senare.`,
     category: 'foretagande', articleType: 'guide', author: editor,
     publishedAt: '2026-12-02T06:00:00+01:00', readingTimeMinutes: 4,
-    coverImage: photo.paperwork, coverCaption: 'Illustrationsbild: Andrew Neel / Unsplash.',
+    coverImage: '/images/paperwork-stack.jpg', coverCaption: captions.paperwork,
     tags: ['Bokföring', 'Kvitton', 'Arkivering'], seoDescription: 'Regler för digitala kvitton, bokföringsunderlag och arkiveringstid – med en praktisk checklista för småföretag.',
     showBokixTip: true,
     keyTakeaways: ['Räkenskapsinformation ska bevaras i sju år efter det kalenderår räkenskapsåret avslutades.', 'Pappersoriginal kan förstöras efter säker digital överföring enligt reglerna som gäller sedan juli 2024.', 'Det är företaget som fortfarande ansvarar för att bokföringen är korrekt och underlagen går att läsa.'],
@@ -287,7 +306,7 @@ Försäljning till företag i andra EU-länder omfattas ofta av omvänd betalnin
 Använd en fakturamall som har fält för samtliga relevanta uppgifter och lås löpnummer så att du inte råkar skapa dubbletter. Låt någon annan kontrollera en första faktura när du börjar sälja i ett nytt land eller med en ny momshantering.`,
     category: 'foretagande', articleType: 'guide', author: editor,
     publishedAt: '2026-12-01T06:00:00+01:00', readingTimeMinutes: 4,
-    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    coverImage: '/images/finance-calculator.jpg', coverCaption: captions.calculator,
     tags: ['Fakturering', 'Moms', 'Småföretag'], seoDescription: 'Fakturamallens viktigaste uppgifter enligt Skatteverkets regler. Checklista för fakturor till företagskunder och EU-kunder.',
     showBokixTip: true,
     keyTakeaways: ['En fullständig faktura ska ha ett unikt löpnummer, parternas uppgifter och säljarens momsnummer.', 'Beskrivning, pris och moms behöver framgå per momssats.', 'EU-försäljning kan kräva särskilda uppgifter och kontroll av kundens VAT-nummer.'],
@@ -329,7 +348,7 @@ Spara underlag som visar vem kunden är, vilket VAT-nummer som kontrollerades, v
 Den här översikten ersätter inte en bedömning av den enskilda transaktionen. Momsreglerna beror på detaljer som avtal, kundstatus och hur leveransen går till.`,
     category: 'ekonomi-politik', articleType: 'guide', author: editor,
     publishedAt: '2026-11-30T06:00:00+01:00', readingTimeMinutes: 5,
-    coverImage: photo.shop, coverCaption: 'Illustrationsbild: Zhen Yao / Unsplash.',
+    coverImage: '/images/delivery-logistics.jpg', coverCaption: captions.delivery,
     tags: ['EU-moms', 'E-handel', 'Export'], seoDescription: 'Guide till moms vid försäljning inom EU: företag, privatpersoner, VAT-nummer, periodisk sammanställning och OSS.',
     keyTakeaways: ['B2B-försäljning och försäljning till privatpersoner följer olika regler.', 'Kontrollera kundens VAT-nummer i VIES när det krävs.', 'Varornas lager- och transportland kan ändra hur momsen ska hanteras.'],
     sources: [
@@ -372,7 +391,7 @@ En prognos bör uppdateras varje vecka och jämföras med utfallet. När skillna
 Likviditetsplanering är ett styrverktyg, inte en garanti för att finansiering finns. Om företaget inte kan betala sina skulder när de förfaller bör du agera direkt och söka kvalificerad ekonomisk eller juridisk rådgivning.`,
     category: 'ekonomi-politik', articleType: 'guide', author: editor,
     publishedAt: '2026-11-28T06:00:00+01:00', readingTimeMinutes: 4,
-    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    coverImage: '/images/money-documents.jpg', coverCaption: captions.money,
     tags: ['Kassaflöde', 'Likviditet', 'Ekonomi'], seoDescription: 'Så gör du en rullande likviditetsprognos för småföretaget och planerar fakturor, skatt, moms och utgifter.',
     keyTakeaways: ['Resultat och kassaflöde är inte samma sak.', 'En veckovis prognos över 8–13 veckor synliggör betalningsglapp.', 'Jämför prognosen med utfallet och uppdatera antagandena varje vecka.'],
     sources: [
@@ -405,7 +424,7 @@ Bokix är en kommersiell aktör inom bokföring och fakturering för företag. D
 Välj en veckodag, gå igenom ett konto och skriv ner vilka dokument som saknas. När rutinen fungerar kan du anpassa den efter antalet fakturor, betalningsmetoder och personer som gör inköp.`,
     category: 'foretagande', articleType: 'native', author: { name: 'Bokix Partnerstudio', role: 'Annonsör', initials: 'BX', bio: 'Kommersiellt innehåll framtaget tillsammans med Bokix och granskat för tydlig annonsmärkning.' },
     publishedAt: '2026-11-27T06:00:00+01:00', readingTimeMinutes: 3,
-    coverImage: photo.finance, coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.',
+    coverImage: '/images/money-documents.jpg', coverCaption: captions.money,
     tags: ['Annons', 'Bokix', 'Bokföring'], seoDescription: 'Annons i samarbete med Bokix: en praktisk rutin för kvitton, fakturor och löpande avstämning i småföretag.',
     isSponsored: true, showBokixTip: false,
     sources: [
@@ -414,4 +433,5 @@ Välj en veckodag, gå igenom ett konto och skriv ner vilka dokument som saknas.
     ],
   },
   ...ADDITIONAL_ARTICLES,
+  ...RECENT_BUSINESS_NEWS,
 ];

@@ -3,6 +3,7 @@ import type { Article } from './types';
 
 export const STORAGE_KEY = 'bolagsrummet_articles_v2';
 export const ARTICLES_UPDATED_EVENT = 'bolagsrummet:articles-updated';
+const SEED_SYNC_KEY = 'bolagsrummet_seed_sync_v4';
 
 /**
  * Konverterar svensk titel till SEO-vänlig slug (å, ä -> a, ö -> o)
@@ -38,7 +39,25 @@ export function loadArticlesClient(): Article[] {
     if (!raw) return getSeedArticles();
     const parsed = JSON.parse(raw) as Article[];
     if (!Array.isArray(parsed) || parsed.length === 0) return getSeedArticles();
-    return [...parsed].sort(
+    const needsSeedSync = window.localStorage.getItem(SEED_SYNC_KEY) !== '1';
+    const seedArticles = getSeedArticles();
+    const seedIds = new Set(seedArticles.map((article) => article.id));
+    const merged = needsSeedSync
+      ? [
+          ...seedArticles.map((seed) => {
+            const saved = parsed.find((article) => article.id === seed.id);
+            return saved
+              ? { ...saved, coverImage: seed.coverImage, coverCaption: seed.coverCaption }
+              : seed;
+          }),
+          ...parsed.filter((saved) => saved.id.startsWith('draft-') && !seedIds.has(saved.id)),
+        ]
+      : parsed;
+    if (needsSeedSync) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+      window.localStorage.setItem(SEED_SYNC_KEY, '1');
+    }
+    return [...merged].sort(
       (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
     );
   } catch {

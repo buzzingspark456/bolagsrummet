@@ -9,12 +9,26 @@ import { loadArticlesClient, saveArticlesClient, slugifySwedish } from '@/lib/ar
 import ArticleRenderer from './ArticleRenderer';
 
 const imageChoices = [
-  { src: '/images/desk-business.jpg', label: 'Företagande' },
-  { src: '/images/finance-charts.jpg', label: 'Ekonomi' },
-  { src: '/images/desk-business.jpg', label: 'Kvitton & fakturor' },
-  { src: '/images/business-meeting.jpg', label: 'Arbetsliv' },
-  { src: '/images/office-team.jpg', label: 'Kontor' },
-  { src: '/images/small-shop.jpg', label: 'Handel' },
+  { src: '/images/desk-business.jpg', label: 'Arbetsplats', caption: 'Illustrationsbild: Andrew Neel / Unsplash.' },
+  { src: '/images/finance-charts.jpg', label: 'Ekonomi', caption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.' },
+  { src: '/images/business-meeting.jpg', label: 'Möte', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash.' },
+  { src: '/images/office-team.jpg', label: 'Kontor', caption: 'Illustrationsbild: Rodeo Project Management Software / Unsplash.' },
+  { src: '/images/small-shop.jpg', label: 'Handel', caption: 'Illustrationsbild: Zhen Yao / Unsplash.' },
+  { src: '/images/paperwork-stack.jpg', label: 'Dokument', caption: 'Illustrationsbild: Camilo Rueda López / Unsplash.' },
+  { src: '/images/finance-calculator.jpg', label: 'Kalkyl och ekonomi', caption: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte svenska skatteblanketter.' },
+  { src: '/images/money-documents.jpg', label: 'Pengar och underlag', caption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash.' },
+  { src: '/images/shop-tablet.jpg', label: 'Butik och e-handel', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash.' },
+  { src: '/images/factory-line.jpg', label: 'Produktion', caption: 'Illustrationsbild: Remy Gieling / Unsplash.' },
+  { src: '/images/wind-turbine-blue.jpg', label: 'Energi', caption: 'Illustrationsbild: Jesse Barker / Unsplash.' },
+  { src: '/images/industrial-machinery.jpg', label: 'Industri', caption: 'Illustrationsbild: xing bowen / Unsplash.' },
+  { src: '/images/office-collaboration.jpg', label: 'Samarbete', caption: 'Illustrationsbild: Vitaly Gariev / Unsplash.' },
+  { src: '/images/office-team-laptop.jpg', label: 'Arbetsgrupp', caption: 'Illustrationsbild: Cherrydeck / Unsplash.' },
+  { src: '/images/laboratory-engineer.jpg', label: 'Teknik och forskning', caption: 'Illustrationsbild: ThisisEngineering / Unsplash.' },
+  { src: '/images/lab-research.jpg', label: 'Laboratorium', caption: 'Illustrationsbild: Nathan Rimoux / Unsplash.' },
+  { src: '/images/loading-dock.jpg', label: 'Lagerarbete', caption: 'Illustrationsbild: Jerry Wei / Unsplash.' },
+  { src: '/images/warehouse-stock.jpg', label: 'Lager och logistik', caption: 'Illustrationsbild: Russ Murray / Unsplash.' },
+  { src: '/images/delivery-logistics.jpg', label: 'Leverans', caption: 'Illustrationsbild: Georgi Kalaydzhiev / Unsplash.' },
+  { src: '/images/stockholm-old-town.jpg', label: 'Stadsmiljö', caption: 'Illustrationsbild: Keisha Østergaard / Unsplash.' },
 ];
 
 const initialDraft = (): Article => ({
@@ -22,7 +36,7 @@ const initialDraft = (): Article => ({
   body: '', category: 'nyheter', articleType: 'news',
   author: { name: '', role: 'Redaktör', initials: '', bio: '' },
   publishedAt: new Date().toISOString(), readingTimeMinutes: 1,
-  coverImage: '', coverCaption: 'Foto: Bolagsrummet', tags: [], seoDescription: '',
+  coverImage: '', coverCaption: '', tags: [], seoDescription: '',
   isLead: false, isWire: false, isSponsored: false, showBokixTip: false, keyTakeaways: [],
 });
 
@@ -139,7 +153,7 @@ export default function WritingStudio() {
           <div className="rounded-lg border border-slate-200 p-3"><p className="mb-2 text-[10px] font-bold uppercase tracking-wider text-slate-400">Google-förhandsvisning</p><p className="text-sm font-medium text-[#102B3F]">{draft.title || 'Artikelns rubrik'}</p><p className="mt-1 text-[11px] text-[#173D58]">bolagsrummet.se/{draft.category}/{draft.slug || slugifySwedish(draft.title) || 'artikelnamn'}</p><p className="mt-1 line-clamp-2 text-xs text-slate-500">{draft.seoDescription || draft.ingress || 'Beskrivningen visas i sökresultat.'}</p></div>
         </div>}</aside>}
       </div>
-      {imagesOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={() => setImagesOpen(false)}><section role="dialog" aria-modal="true" aria-label="Välj redaktionell bild" onClick={(event) => event.stopPropagation()} className="max-h-[85vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-headline text-2xl font-semibold">Välj en bild</h2><p className="mt-1 text-sm text-slate-500">Redaktionella bilder som redan finns i bildbiblioteket.</p></div><button onClick={() => setImagesOpen(false)} aria-label="Stäng" className="rounded-full p-2 hover:bg-slate-100"><X className="h-5 w-5" /></button></div><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{imageChoices.map((image) => <button key={image.src} onClick={() => patch('coverImage', image.src)} className="group overflow-hidden rounded-lg border border-slate-200 text-left hover:border-[#C9755E]"><img src={image.src} alt={image.label} className="aspect-[16/10] w-full object-cover transition group-hover:scale-[1.02]" /><span className="block px-3 py-2 text-xs font-medium text-slate-700">{image.label}</span></button>)}</div></section></div>}
+      {imagesOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={() => setImagesOpen(false)}><section role="dialog" aria-modal="true" aria-label="Välj redaktionell bild" onClick={(event) => event.stopPropagation()} className="max-h-[85vh] w-full max-w-3xl overflow-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-headline text-2xl font-semibold">Välj en bild</h2><p className="mt-1 text-sm text-slate-500">Unsplash-bilder med fotografkredit. De är illustrativa och visar inte automatiskt artikelns företag eller händelse.</p></div><button onClick={() => setImagesOpen(false)} aria-label="Stäng" className="rounded-full p-2 hover:bg-slate-100"><X className="h-5 w-5" /></button></div><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{imageChoices.map((image) => <button key={image.src} onClick={() => { patch('coverImage', image.src); patch('coverCaption', image.caption); setImagesOpen(false); }} className="group overflow-hidden rounded-lg border border-slate-200 text-left hover:border-[#C9755E]"><img src={image.src} alt={image.label} className="aspect-[16/10] w-full object-cover transition group-hover:scale-[1.02]" /><span className="block px-3 py-2 text-xs font-medium text-slate-700">{image.label}</span></button>)}</div></section></div>}
       {articlePickerOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4" onClick={() => setArticlePickerOpen(false)}><section role="dialog" aria-modal="true" aria-label="Öppna artikel" onClick={(event) => event.stopPropagation()} className="max-h-[80vh] w-full max-w-xl overflow-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-7"><div className="mb-5 flex items-center justify-between"><div><h2 className="font-headline text-2xl font-semibold">Dina artiklar</h2><p className="mt-1 text-sm text-slate-500">Öppna en artikel för att fortsätta redigera.</p></div><button onClick={() => setArticlePickerOpen(false)} aria-label="Stäng" className="rounded-full p-2 hover:bg-slate-100"><X className="h-5 w-5" /></button></div><div className="divide-y divide-slate-100">{savedArticles.map((article) => <button key={article.id} onClick={() => { setDraft(article); setPreview(false); setArticlePickerOpen(false); }} className="block w-full py-3 text-left hover:bg-slate-50"><span className="block text-sm font-medium text-slate-900">{article.title}</span><span className="mt-1 block text-xs text-slate-500">{getCategoryName(article.category)} · {article.author.name}</span></button>)}</div>{savedArticles.length === 0 && <p className="rounded-lg bg-slate-50 p-4 text-sm text-slate-600">Inga artiklar har sparats i den här webbläsaren ännu.</p>}</section></div>}
       {checklistOpen && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"><section role="dialog" aria-modal="true" aria-label="Publicera artikel" className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"><h2 className="font-headline text-2xl font-semibold">Redo att publicera?</h2><p className="mt-2 text-sm leading-6 text-slate-600">Artikeln sparas i det lokala redaktionsbiblioteket och blir synlig i denna webbläsare.</p><div className="mt-5 space-y-2 rounded-lg bg-slate-50 p-4 text-sm"><CheckRow label="Rubrik" done={Boolean(draft.title.trim())} /><CheckRow label="Ingress" done={Boolean(draft.ingress.trim())} /><CheckRow label="Brödtext" done={Boolean(draft.body.trim())} /><CheckRow label="Kategori" done={Boolean(draft.category)} /></div><div className="mt-5 flex justify-end gap-2"><button onClick={() => setChecklistOpen(false)} className="rounded-md px-4 py-2.5 text-sm text-slate-600 hover:bg-slate-100">Fortsätt skriva</button><button onClick={publish} className="inline-flex items-center gap-2 rounded-md bg-[#2563EB] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#1D4ED8]"><Send className="h-4 w-4" />Publicera</button></div></section></div>}
     </main>
