@@ -4,6 +4,7 @@ import { getSeedArticles } from '@/lib/articles';
 import { getPublishedArticlesServer } from '@/lib/supabase/articles';
 import { mergeArticles } from '@/lib/supabase/article-mapping';
 import HomePortal from '@/components/HomePortal';
+import { siteConfig } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
@@ -15,5 +16,20 @@ export default async function HomePage() {
     getPublishedArticlesServer(),
   ]);
   const articles = mergeArticles(seedArticles, databaseArticles);
-  return <HomePortal initialArticles={articles} />;
+  const websiteSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteConfig.displayName,
+    url: siteConfig.url,
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+      <HomePortal initialArticles={articles} />
+    </>
+  );
 }

@@ -29,6 +29,9 @@ const sourceSerif = Source_Serif_4({
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  applicationName: siteConfig.displayName,
+  creator: siteConfig.displayName,
+  publisher: siteConfig.displayName,
   title: {
     default: `${siteConfig.displayName} — ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.displayName}`,

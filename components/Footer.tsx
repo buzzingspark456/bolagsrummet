@@ -66,7 +66,7 @@ export default function Footer() {
 
       <div className="border-t border-slate-200 bg-[#F8FAFC]">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-5 py-4 text-[11px] text-slate-500 sm:px-6 md:flex-row md:items-center md:justify-between">
-          <p>© {new Date().getFullYear()} {siteConfig.publisherName} · {siteConfig.domainName}</p>
+          <p>© {new Date().getFullYear()} {siteConfig.publisherName}</p>
           <p>Redaktionellt innehåll och annonser hålls tydligt åtskilda.</p>
         </div>
       </div>

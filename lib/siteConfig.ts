@@ -18,7 +18,6 @@ export interface CategoryMeta {
 export const siteConfig = {
   name: 'BOLAGSRUMMET',
   displayName: 'Bolagsrummet',
-  domainName: 'bolagsrummet.vercel.app',
   tagline: 'Ekonomi, företagande och nyheter i sitt sammanhang',
   description:
       'Nyheter om hur företag startas, drivs och växer, tillsammans med ekonomi, teknik och omvärld som påverkar företagen.',
