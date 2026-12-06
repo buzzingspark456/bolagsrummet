@@ -12,6 +12,38 @@ const illustration = (photographer: string, context?: string) =>
 
 export const RECENT_BUSINESS_NEWS: Article[] = [
   {
+    id: 'news-record-starch-potato-harvest-2026',
+    slug: 'rekordskord-av-starkelsepotatis-2026',
+    title: 'Rekordskörd av stärkelsepotatis – 28 procent över fjolåret',
+    ingress: 'Den preliminära skörden blev 580 500 ton. Den större odlade arealen förklarar uppgången, medan avkastningen per hektar var ungefär oförändrad.',
+    body: `Sveriges skörd av stärkelsepotatis uppgick preliminärt till 580 500 ton under 2026. Det är den högsta nivån som har registrerats och 125 900 ton mer än den slutliga skörden 2025, enligt Jordbruksverkets statistik som tagits fram i samarbete med SCB.
+
+## Större areal bakom ökningen
+
+Den odlade arealen ökade till 13 980 hektar, 33 procent mer än året före. Hektarskörden var 41 530 kilo och låg enligt myndighetens jämförelse nära både 2025 års nivå och femårsgenomsnittet. Rekordet hänger alltså framför allt ihop med att mer mark odlades, inte med ett kraftigt högre utbyte per hektar.
+
+Totalskörden låg 50 procent över genomsnittet för de fem föregående åren. Stärkelsepotatis odlas främst i Skåne, Blekinge och Kalmar län, enligt Jordbruksverket.
+
+## Matpotatisen gick åt andra hållet
+
+Statistiken visar samtidigt en preliminär matpotatisskörd på 493 300 ton, en minskning med 10 procent från 2025. Nivån ligger nära genomsnittet för de senaste fem åren. Utvecklingen skiljer sig därmed mellan potatis för stärkelse och matpotatis.
+
+## Preliminära siffror
+
+Skördeuppgifterna är preliminära och kan komma att justeras. Statistiken beskriver den samlade produktionen, men säger inte hur enskilda odlare påverkas ekonomiskt eller vilka priser och leveransvillkor som gäller i deras avtal. Sådana slutsatser kräver uppgifter utöver totalskörden.`,
+    category: 'naringsliv', articleType: 'news', author: editor,
+    publishedAt: '2026-12-06T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/factory-line.jpg',
+    coverCaption: 'Illustrationsbild: Remy Gieling / Unsplash. Bilden visar inte potatisodling eller stärkelseproduktion.',
+    tags: ['Jordbruk', 'Potatis', 'Livsmedel', 'Jordbruksverket'],
+    seoDescription: 'Sveriges preliminära skörd av stärkelsepotatis nådde rekordhöga 580 500 ton 2026. Den odlade arealen ökade med 33 procent.',
+    isWire: true,
+    sources: [
+      { label: 'Jordbruksverket: Skörd av potatis 2026, preliminär statistik', url: 'https://jordbruksverket.se/om-jordbruksverket/jordbruksverkets-officiella-statistik/jordbruksverkets-statistikrapporter/statistik/2026-12-04-skord-av-potatis-2026.-preliminar-statistik' },
+      { label: 'SCB: Skörden av stärkelsepotatis ökade till rekordnivå 2026', url: 'https://www.scb.se/hitta-statistik/statistik-efter-amne/jord-och-skogsbruk-fiske/jordbrukets-produktion/skord-av-potatis/pong/statistiknyhet/skord-av-potatis-2026.-preliminara-uppgifter' },
+    ],
+  },
+  {
     id: 'news-volvo-cars-sales-november-2026',
     slug: 'volvo-cars-forsaljning-minskade-17-procent-under-hosten',
     title: 'Volvo Cars försäljning minskade 17 procent under hösten',
