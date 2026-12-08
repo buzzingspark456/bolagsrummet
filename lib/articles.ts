@@ -4,7 +4,7 @@ import { getArticleByline } from './authors';
 
 export const STORAGE_KEY = 'bolagsrummet_articles_v2';
 export const ARTICLES_UPDATED_EVENT = 'bolagsrummet:articles-updated';
-const SEED_SYNC_KEY = 'bolagsrummet_seed_sync_v4';
+const SEED_SYNC_KEY = 'bolagsrummet_seed_sync_v5';
 
 /**
  * Konverterar svensk titel till SEO-vänlig slug (å, ä -> a, ö -> o)
@@ -22,7 +22,10 @@ export function slugifySwedish(text: string): string {
 }
 
 export function getSeedArticles(): Article[] {
-  return SEED_ARTICLES.map((article) => article.isSponsored || article.author.name === 'Bokix Partnerstudio'
+  const now = Date.now();
+  return SEED_ARTICLES
+    .filter((article) => new Date(article.publishedAt).getTime() <= now)
+    .map((article) => article.isSponsored || article.author.name === 'Bokix Partnerstudio'
     ? article
     : { ...article, author: getArticleByline(article.id) })
     .sort(
@@ -46,18 +49,18 @@ export function loadArticlesClient(): Article[] {
     const needsSeedSync = window.localStorage.getItem(SEED_SYNC_KEY) !== '1';
     const seedArticles = getSeedArticles();
     const seedIds = new Set(seedArticles.map((article) => article.id));
-    const merged = needsSeedSync
-      ? [
-          ...seedArticles.map((seed) => {
-            const saved = parsed.find((article) => article.id === seed.id);
-            return saved
-              ? { ...saved, coverImage: seed.coverImage, coverCaption: seed.coverCaption }
-              : seed;
-          }),
-          ...parsed.filter((saved) => saved.id.startsWith('draft-') && !seedIds.has(saved.id)),
-        ]
-      : parsed;
-    if (needsSeedSync) {
+    const parsedIds = new Set(parsed.map((article) => article.id));
+    const hasNewSeedArticle = seedArticles.some((article) => !parsedIds.has(article.id));
+    const merged = [
+      ...seedArticles.map((seed) => {
+        const saved = parsed.find((article) => article.id === seed.id);
+        return saved
+          ? { ...saved, coverImage: seed.coverImage, coverCaption: seed.coverCaption }
+          : seed;
+      }),
+      ...parsed.filter((saved) => saved.id.startsWith('draft-') && !seedIds.has(saved.id)),
+    ];
+    if (needsSeedSync || hasNewSeedArticle) {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
       window.localStorage.setItem(SEED_SYNC_KEY, '1');
     }

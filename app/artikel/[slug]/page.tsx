@@ -8,6 +8,8 @@ import ArticleView from '@/components/ArticleView';
 import JsonLd from '@/components/JsonLd';
 import { notFound } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

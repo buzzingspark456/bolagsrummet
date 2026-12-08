@@ -23,7 +23,7 @@ export default function HomePortal({ initialArticles }: { initialArticles: Artic
     return () => { active = false; window.removeEventListener(ARTICLES_UPDATED_EVENT, refresh); };
   }, []);
 
-  const { lead, latest, featured, partner, business, economy, innovation, more } = useMemo(() => {
+  const { lead, latest, featured, partners, business, economy, innovation, more } = useMemo(() => {
     const editorial = articles.filter((article) => !article.isSponsored);
     const leadArticle = editorial.find((article) => article.isLead) ?? editorial[0];
     const used = new Set(leadArticle ? [leadArticle.id] : []);
@@ -34,7 +34,7 @@ export default function HomePortal({ initialArticles }: { initialArticles: Artic
     const remaining = articles.filter((article) => !used.has(article.id));
     const ordinary = remaining.filter((article) => !article.isSponsored && newsEligible(article)).slice(0, 2);
     ordinary.forEach((article) => used.add(article.id));
-    const partnerArticle = articles.find((article) => article.isSponsored && !isYouthEnterpriseFocused(article));
+    const partnerArticles = articles.filter((article) => article.isSponsored && !isYouthEnterpriseFocused(article)).slice(0, 3);
     const featuredArticles = ordinary;
     const rest = articles.filter((article) => !used.has(article.id) && newsEligible(article));
     const businessArticles = rest.filter((article) => article.category === 'foretagande' || article.category === 'naringsliv').slice(0, 4);
@@ -45,7 +45,7 @@ export default function HomePortal({ initialArticles }: { initialArticles: Artic
       lead: leadArticle,
       latest: latestArticles,
       featured: featuredArticles,
-      partner: partnerArticle,
+      partners: partnerArticles,
       business: businessArticles,
       economy: economyArticles,
       innovation: innovationArticles,
@@ -69,7 +69,7 @@ export default function HomePortal({ initialArticles }: { initialArticles: Artic
       {economy.length > 0 && <section className="bg-[#F8FAFC] py-12 sm:py-16"><div className="mx-auto max-w-7xl px-4 sm:px-6"><div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Räntor, skatter & konjunktur</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Ekonomi & marknad</h2></div><Link href="/kategori/ekonomi-politik" className="inline-flex items-center gap-1 text-sm font-semibold text-[#173D58]">Utforska ämnet <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">{economy.map((article) => <ArticleCard key={article.id} article={article} />)}</div></div></section>}
       {innovation.length > 0 && <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6"><div className="mb-7 flex items-end justify-between border-b border-slate-200 pb-4"><div><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Digitalisering, AI & verktyg</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Teknik & insikter</h2></div><Link href="/kategori/tech-innovation" className="inline-flex items-center gap-1 text-sm font-semibold text-[#173D58]">Fler tekniknyheter <ArrowRight className="h-4 w-4" /></Link></div><div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">{innovation.map((article) => <ArticleCard key={article.id} article={article} />)}</div></section>}
       {more.length > 0 && <section className="mx-auto max-w-7xl px-4 sm:px-6"><div className="mb-7 border-b border-slate-200 pb-4"><p className="mb-1 text-xs font-bold uppercase tracking-widest text-[#173D58]">Fler perspektiv</p><h2 className="font-headline text-3xl font-semibold text-slate-900">Fler artiklar</h2></div><div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">{more.map((article) => <ArticleCard key={article.id} article={article} />)}</div></section>}
-      {partner && <section aria-label="Partnerinnehåll från Bokix" className="mx-auto w-full max-w-7xl px-4 sm:px-6"><div className="grid items-center gap-6 border-y border-slate-200 py-7 md:grid-cols-12"><div className="md:col-span-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Annons · Partnerstudio</p><h2 className="font-headline text-2xl font-semibold text-slate-900">Företagstips från Bokix</h2><p className="mt-2 text-sm leading-6 text-slate-600">Praktiska råd om bokföring och företagets ekonomi.</p></div><div className="md:col-span-8"><ArticleCard article={partner} /></div></div></section>}
+      {partners.length > 0 && <section aria-label="Partnerinnehåll från Bokix" className="mx-auto w-full max-w-7xl px-4 sm:px-6"><div className="grid items-start gap-6 border-y border-slate-200 py-7 md:grid-cols-12"><div className="md:col-span-4"><p className="mb-2 text-[10px] font-bold uppercase tracking-[.16em] text-slate-500">Annons · Partnerstudio</p><h2 className="font-headline text-2xl font-semibold text-slate-900">Företagstips från Bokix</h2><p className="mt-2 text-sm leading-6 text-slate-600">Kommersiella artiklar framtagna tillsammans med Bokix.</p></div><div className="grid gap-5 sm:grid-cols-2 md:col-span-8">{partners.map((article) => <ArticleCard key={article.id} article={article} />)}</div></div></section>}
     </main>
   );
 }

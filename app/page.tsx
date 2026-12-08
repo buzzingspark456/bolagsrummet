@@ -6,6 +6,8 @@ import { mergeArticles } from '@/lib/supabase/article-mapping';
 import HomePortal from '@/components/HomePortal';
 import { siteConfig } from '@/lib/siteConfig';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };

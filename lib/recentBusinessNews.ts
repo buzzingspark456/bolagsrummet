@@ -12,6 +12,87 @@ const illustration = (photographer: string, context?: string) =>
 
 export const RECENT_BUSINESS_NEWS: Article[] = [
   {
+    id: 'news-saab-noctis-counter-drone-cooperation-2026',
+    slug: 'saab-och-noctis-undersoker-samarbete-mot-dronare',
+    title: 'Saab och ukrainska NOCTIS undersöker samarbete mot drönare',
+    ingress: 'Bolagen har tecknat ett samarbetsavtal för att utvärdera teknik mot obemannade luftfarkoster. Någon order eller leveransplan har inte presenterats.',
+    body: `Saab och det ukrainska försvarsteknikbolaget NOCTIS ska undersöka möjligheter till samarbete inom teknik mot obemannade luftfarkoster. Avtalet omfattar bland annat NOCTIS drönarinterceptor ZIRKA, enligt Saab.
+
+## Ett utvärderingsarbete
+
+Bolagen ska bedöma områden där de kan samarbeta och undersöka olika sätt att möta drönarhot. Saab pekar på sin erfarenhet av försvarssystem och integration, medan NOCTIS bidrar med kunskap från utveckling av interceptordrönare.
+
+Beskedet gäller ett samarbete för att undersöka möjligheter. Saab har inte offentliggjort något ordervärde, något beslut om gemensam produktutveckling eller någon tidsplan för en eventuell leverans.
+
+## Försvarsteknik i snabb utveckling
+
+Intresset för system som kan upptäcka och hantera drönare har ökat i takt med att tekniken används i fler konflikter. Avtalet visar att Saab söker samarbete med specialiserade bolag, men utfallet av den gemensamma utvärderingen är ännu inte känt.
+
+Uppgifterna om avtalet och parternas roller kommer från Saabs pressmeddelande den 8 december 2026.`,
+    category: 'tech-innovation', articleType: 'news', author: editor,
+    publishedAt: '2026-12-08T21:50:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/laboratory-engineer.jpg',
+    coverCaption: 'Illustrationsbild: ThisisEngineering / Unsplash. Bilden visar inte Saab, NOCTIS eller deras teknik.',
+    tags: ['Saab', 'NOCTIS', 'Försvarsteknik', 'Drönare'],
+    seoDescription: 'Saab och ukrainska NOCTIS ska undersöka möjliga samarbeten kring teknik mot drönare. Inget ordervärde eller leveransdatum har angetts.',
+    isWire: true,
+    sources: [{ label: 'Saab: samarbete med NOCTIS inom teknik mot drönare', url: 'https://www.saab.com/newsroom/press-releases/2026/saab-and-noctis-collaborate-to-explore-counter-uas-opportunities' }],
+  },
+  {
+    id: 'news-isp-aralyth-review-cleared-2026',
+    slug: 'isp-stoppar-inte-stockholm-treasurys-aralyth-kop',
+    title: 'ISP stoppar inte Stockholm Treasurys planerade Aralyth-köp',
+    ingress: 'Myndighetsprövningen är avklarad, men affären kräver fortfarande ett slutligt avtal, due diligence och bolagsbeslut.',
+    body: `Inspektionen för strategiska produkter, ISP, lämnar Stockholm Treasurys anmälan om ett planerat köp av resterande aktier i Aralyth utan åtgärd. Därmed är villkoret om myndighetsprövning uppfyllt, enligt ett besked från Stockholm Treasury den 7 december.
+
+## Affären är inte slutförd
+
+Stockholm Treasury äger sedan tidigare fem procent av Aralyth och avser att köpa resterande 95 procent. Enligt bolaget ska köpeskillingen erläggas genom nyemitterade aktier. Efter affären skulle dessa motsvara omkring 45 procent av aktierna och rösterna i Stockholm Treasury.
+
+ISP:s beslut innebär att myndigheten inte vidtar någon åtgärd med anledning av investeringsanmälan. Det betyder inte att köpet är klart. Parterna behöver fortfarande ingå ett slutligt aktieöverlåtelseavtal, genomföra en due diligence och få erforderliga bolagsbeslut.
+
+## Nästa steg återstår
+
+Stockholm Treasury uppger att arbetet med ett slutligt avtal fortsätter. Bolaget har inte i beskedet presenterat något nytt tillträdesdatum.
+
+Uppgifterna bygger på Stockholm Treasurys pressmeddelande. Det är bolagets beskrivning av den planerade affären; ett slutligt avtal har ännu inte offentliggjorts.`,
+    category: 'naringsliv', articleType: 'news', author: editor,
+    publishedAt: '2026-12-08T21:50:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/laboratory-engineer.jpg',
+    coverCaption: 'Illustrationsbild: ThisisEngineering / Unsplash. Bilden visar inte Aralyth eller bolagets teknik.',
+    tags: ['Stockholm Treasury', 'Aralyth', 'ISP', 'Företagsaffärer'],
+    seoDescription: 'ISP lämnar Stockholm Treasurys anmälan om ett planerat förvärv av resterande 95 procent av Aralyth utan åtgärd. Affären är ännu inte slutförd.',
+    isWire: true,
+    sources: [{ label: 'Stockholm Treasury: ISP lämnar anmälan om Aralyth-förvärvet utan åtgärd', url: 'https://news.cision.com/se/stockholm-treasury/r/isp-lamnar-anmalan-om-stockholm-treasurys-forvarv-av-aralyth-utan-atgard,c4433874' }],
+  },
+  {
+    id: 'news-b3-skilled-new-ceo-2026',
+    slug: 'b3-skilled-far-ny-vd-i-skane',
+    title: 'B3 Skilled får ny vd i Skåne – tillträder i januari',
+    ingress: 'Edin Turcinhodzic tar över konsultbolagets regionala dotterbolag den 1 januari 2027 efter en introduktion som inleddes i december.',
+    body: `B3 Consulting Group har utsett Edin Turcinhodzic till vd för dotterbolaget B3 Skilled i Skåne. Han tillträder den 1 januari 2027 och har redan börjat på B3 för en introduktion, enligt bolagets besked den 7 december.
+
+## Kommer från Knowit i Malmö
+
+Turcinhodzic kommer närmast från en roll som konsultchef på Knowit i Malmö, där han enligt B3 har lett konsultverksamhet sedan 2020. Han har tidigare arbetat med bland annat försäljning, kundrelationer och konsultaffär.
+
+Utnämningen gäller B3 Skilled i Skåne, inte koncernens vd-roll. B3:s vd och koncernchef Daniel Juhlin beskriver rekryteringen som ett steg i dotterbolagets fortsatta utveckling.
+
+## Tillträde efter introduktion
+
+Turcinhodzic började på B3 den 1 december och tar formellt över vd-uppdraget vid årsskiftet. Bolaget har inte i pressmeddelandet lämnat uppgifter om några förändringar i verksamhetens organisation eller mål.
+
+Uppgifterna om rekryteringen och tidsplanen kommer från B3 Consulting Groups pressmeddelande.`,
+    category: 'naringsliv', articleType: 'news', author: editor,
+    publishedAt: '2026-12-08T21:50:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/business-meeting.jpg',
+    coverCaption: 'Illustrationsbild: Vitaly Gariev / Unsplash. Bilden visar inte B3 Skilled eller den nya vd:n.',
+    tags: ['B3 Consulting Group', 'B3 Skilled', 'Skåne', 'Rekrytering'],
+    seoDescription: 'B3 Consulting Group utser Edin Turcinhodzic till vd för dotterbolaget B3 Skilled i Skåne från den 1 januari 2027.',
+    isWire: true,
+    sources: [{ label: 'B3 Consulting Group: Edin Turcinhodzic blir ny vd för B3 Skilled', url: 'https://news.cision.com/se/b3-consulting-group-ab--publ-/r/edin-turcinhodzic-blir-ny-vd-for-b3-skilled,c4433867' }],
+  },
+  {
     id: 'news-record-starch-potato-harvest-2026',
     slug: 'rekordskord-av-starkelsepotatis-2026',
     title: 'Rekordskörd av stärkelsepotatis – 28 procent över fjolåret',

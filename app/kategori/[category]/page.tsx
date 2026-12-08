@@ -7,6 +7,8 @@ import { mergeArticles } from '@/lib/supabase/article-mapping';
 import CategoryView from '@/components/CategoryView';
 import { notFound } from 'next/navigation';
 
+export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
   params,
 }: {

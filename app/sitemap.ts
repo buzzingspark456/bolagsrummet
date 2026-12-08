@@ -4,6 +4,8 @@ import { getSeedArticles } from '@/lib/articles';
 import { getPublishedArticlesServer } from '@/lib/supabase/articles';
 import { mergeArticles } from '@/lib/supabase/article-mapping';
 
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const articles = mergeArticles(getSeedArticles(), await getPublishedArticlesServer());
   const latestArticleDate = articles.reduce<Date | undefined>((latest, article) => {
