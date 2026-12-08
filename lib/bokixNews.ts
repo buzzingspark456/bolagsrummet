@@ -25,7 +25,7 @@ Kortbetalning kräver ett eget Stripe-konto och omfattas av betaltjänstens vill
 
 Uppgifterna kommer från Bokix produktbesked. Bolagsrummet har inte gjort ett eget test av Stripe-kopplingen.`,
     category: 'tech-innovation', articleType: 'news', author: editor,
-    publishedAt: '2026-12-08T21:45:00+01:00', readingTimeMinutes: 3,
+    publishedAt: '2026-12-08T21:30:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/finance-charts.jpg',
     coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash. Bilden visar inte Bokix eller Stripe.',
     tags: ['Bokix', 'Fakturering', 'Stripe', 'Betalningar'],
