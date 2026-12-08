@@ -25,7 +25,14 @@ export default function HomePortal({ initialArticles }: { initialArticles: Artic
 
   const { lead, latest, featured, partners, business, economy, innovation, more } = useMemo(() => {
     const editorial = articles.filter((article) => !article.isSponsored);
-    const leadArticle = editorial.find((article) => article.isLead) ?? editorial[0];
+    // Keep the hero current: the newest published editorial item becomes lead.
+    // A manually pinned lead only wins when it is at least as recent.
+    const newestEditorial = editorial[0];
+    const pinnedLead = editorial.find((article) => article.isLead);
+    const leadArticle = pinnedLead && newestEditorial &&
+      new Date(pinnedLead.publishedAt).getTime() >= new Date(newestEditorial.publishedAt).getTime()
+      ? pinnedLead
+      : newestEditorial;
     const used = new Set(leadArticle ? [leadArticle.id] : []);
     const newsEligible = (article: Article) => !article.isSponsored && !isYouthEnterpriseFocused(article);
     const wire = articles.filter((article) => article.id !== leadArticle?.id && article.isWire && newsEligible(article));
