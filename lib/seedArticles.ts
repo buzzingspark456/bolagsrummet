@@ -1,7 +1,7 @@
 import type { Article } from './types';
 import { ADDITIONAL_ARTICLES } from './additionalArticles';
 import { RECENT_BUSINESS_NEWS } from './recentBusinessNews';
-import { BOKIX_PARTNER_ARTICLES } from './partnerArticles';
+import { BOKIX_NEWS_ARTICLES } from './bokixNews';
 
 const editor = {
   name: 'Bolagsrummets redaktion',
@@ -433,7 +433,7 @@ Välj en veckodag, gå igenom ett konto och skriv ner vilka dokument som saknas.
       { label: 'Skatteverket: bokföring – vad kräver lagen?', url: 'https://www.skatteverket.se/foretagochorganisationer/foretagare/bokforingochbokslut/bokforingvadkraverlagen.4.18e1b10334ebe8bc80005195.html' },
     ],
   },
-  ...BOKIX_PARTNER_ARTICLES,
+  ...BOKIX_NEWS_ARTICLES,
   ...ADDITIONAL_ARTICLES,
   ...RECENT_BUSINESS_NEWS,
 ];
