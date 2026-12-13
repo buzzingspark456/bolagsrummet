@@ -10,12 +10,15 @@ export default function JsonLd({ article }: { article: Article }) {
   const newsArticleSchema = {
     '@context': 'https://schema.org',
     '@type': article.articleType === 'news' ? 'NewsArticle' : 'Article',
+    '@id': `${articleUrl}#article`,
+    url: articleUrl,
     headline: article.title,
     description: article.seoDescription || article.ingress,
     image: [imageUrl],
     articleSection: category?.name || article.category,
     keywords: article.tags,
     inLanguage: 'sv-SE',
+    isAccessibleForFree: true,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt || article.publishedAt,
     author: article.author.role.toLowerCase().includes('redaktion')
@@ -23,6 +26,19 @@ export default function JsonLd({ article }: { article: Article }) {
       : { '@type': 'Person', name: article.author.name },
     publisher: {
       '@type': 'Organization',
+      '@id': `${siteConfig.url}/#organization`,
+      name: siteConfig.displayName,
+      url: siteConfig.url,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${siteConfig.url}/brand/bolagsrummet-logo.png`,
+        width: 600,
+        height: 600,
+      },
+    },
+    isPartOf: {
+      '@type': 'WebSite',
+      '@id': `${siteConfig.url}/#website`,
       name: siteConfig.displayName,
       url: siteConfig.url,
     },

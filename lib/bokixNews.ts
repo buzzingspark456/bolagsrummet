@@ -83,7 +83,7 @@ En e-postkoppling kräver att användaren godkänner åtkomst mellan tjänsterna
 
 Uppgifterna kommer från Bokix produktbesked. Bolagsrummet har inte gjort en egen granskning av integrationens behörigheter.`,
     category: 'tech-innovation', articleType: 'news', author: editor,
-    publishedAt: '2026-12-18T09:00:00+01:00', readingTimeMinutes: 3,
+    publishedAt: '2026-12-14T09:00:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/desk-business.jpg',
     coverCaption: 'Illustrationsbild: Andrew Neel / Unsplash. Bilden visar inte Bokix fakturering.',
     tags: ['Bokix', 'Gmail', 'Fakturering', 'E-post'],
@@ -292,7 +292,7 @@ Före anslutning bör företaget kontrollera vilken bank och vilka konton som om
 
 Uppgifterna om arbetsflödet kommer från Bokix produktinformation. Bolagsrummet har inte testat bankkopplingen.` ,
     category: 'tech-innovation', articleType: 'news', author: editor,
-    publishedAt: '2026-12-14T09:00:00+01:00', readingTimeMinutes: 3,
+    publishedAt: '2026-12-18T09:00:00+01:00', readingTimeMinutes: 3,
     coverImage: '/images/finance-charts.jpg',
     coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash. Bilden visar inte Bokix bankkoppling.',
     tags: ['Bokix', 'Bankkoppling', 'Bokföring', 'Betalningar'],
@@ -301,6 +301,202 @@ Uppgifterna om arbetsflödet kommer från Bokix produktinformation. Bolagsrummet
     sources: [
       { label: 'Bokix: koppla banken', url: 'https://www.bokix.se/koppla-banken' },
       { label: 'Bokix: bokföring och fakturering', url: 'https://www.bokix.se/bokforing' },
+    ],
+  },
+  {
+    id: 'news-bokix-payment-reminders',
+    slug: 'bokix-paminnelser-och-drojsmalsranta-pa-fakturor',
+    title: 'Bokix skickar påminnelser och räknar dröjsmålsränta på fakturor',
+    ingress: 'Obetalda kundfakturor kan följas upp med påminnelser och ränta utifrån förfallodatum. Företaget behöver kontrollera att villkoren stämmer med avtalet.',
+    body: `Bokix beskriver i sin information om fakturering hur obetalda kundfakturor kan följas upp med påminnelser. Enligt bolaget kan företaget skicka en påminnelse och låta systemet räkna fram dröjsmålsränta utifrån fakturans förfallodatum.
+
+## Påminnelsen ska stämma med avtalet
+
+Vilken ränta och vilka avgifter som får tas ut beror på avtalet och reglerna i räntelagen. Företaget behöver kontrollera villkoren innan en påminnelse skickas och se till att belopp och datum stämmer med den ursprungliga fakturan.
+
+## Rutinen minskar sena betalningar
+
+En tydlig rutin för att följa upp förfallna fakturor gör det lättare att upptäcka uteblivna betalningar i tid. Påminnelser ersätter inte avstämningen mot banken, men kan korta tiden innan en kund hör av sig.
+
+Uppgifterna om funktionen kommer från Bokix produktinformation. Bolagsrummet har inte testat påminnelseflödet. Ränta och avgifter bör kontrolleras mot avtal och aktuella regler.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-19T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/money-documents.jpg',
+    coverCaption: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte Bokix fakturor.',
+    tags: ['Bokix', 'Fakturering', 'Påminnelser', 'Dröjsmålsränta'],
+    seoDescription: 'Bokix beskriver påminnelser och dröjsmålsränta för obetalda fakturor. Företaget behöver kontrollera villkoren mot avtal och regler.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: påminnelser och dröjsmålsränta', url: 'https://www.bokix.se/nyheter/paminnelser-och-drojsmalsranta' },
+      { label: 'Bokix: funktioner för fakturering', url: 'https://www.bokix.se/funktioner' },
+    ],
+  },
+  {
+    id: 'news-bokix-vat-report',
+    slug: 'bokix-samlar-momsunderlaget-fore-momsdeklarationen',
+    title: 'Bokix samlar momsunderlaget inför momsdeklarationen',
+    ingress: 'Momsunderlag från försäljning och inköp kan samlas inför deklarationen. Underlaget behöver fortfarande kontrolleras mot bokföringen.',
+    body: `Bokix beskriver hur momsunderlag från försäljning och inköp kan samlas inför momsdeklarationen. Rapporten bygger på de affärshändelser som bokförts under perioden och behöver kontrolleras innan uppgifterna redovisas till Skatteverket.
+
+## Underlaget ska gå att följa
+
+Företaget behöver kontrollera att försäljning, inköp och momssatser stämmer och att korrigeringar och kreditfakturor har kommit med. Ett samlat underlag gör det lättare att se vad deklarationen bygger på.
+
+## Deklarationen lämnas av företaget
+
+Bokix kan ta fram underlag, men det är företaget som ansvarar för att deklarationen blir riktig och lämnas i tid. Kontrollera aktuella datum och regler hos Skatteverket, särskilt om verksamheten har förändrats under perioden.
+
+Uppgifterna om arbetsflödet kommer från Bokix produktinformation. Bolagsrummet har inte testat momsrapporten.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-20T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/finance-calculator.jpg',
+    coverCaption: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte Bokix momsrapport.',
+    tags: ['Bokix', 'Moms', 'Momsdeklaration', 'Bokföring'],
+    seoDescription: 'Bokix samlar momsunderlag inför momsdeklarationen. Företaget behöver kontrollera försäljning, inköp och momssatser mot bokföringen.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: moms och momsrapport', url: 'https://www.bokix.se/nyheter/momsrapport-fore-momsdeklaration' },
+      { label: 'Skatteverket: moms och momsdeklaration', url: 'https://www.skatteverket.se/foretag/moms' },
+    ],
+  },
+  {
+    id: 'news-bokix-budget-forecast',
+    slug: 'bokix-budget-och-prognos-for-nasta-ar',
+    title: 'Bokix lägger till budget och prognos för nästa år',
+    ingress: 'Ett budgetverktyg ska göra det möjligt att planera intäkter och kostnader inför nästa räkenskapsår. Siffrorna behöver följas upp mot det faktiska utfallet.',
+    body: `Bokix beskriver hur företaget kan arbeta med budget och prognos inför ett nytt räkenskapsår. Planen kan byggas upp av förväntade intäkter och kostnader och jämföras med det faktiska utfallet under året.
+
+## Budgeten är en uppskattning
+
+En budget bygger på antaganden om försäljning, priser och kostnader. Ju tydligare antagandena är, desto lättare blir det att förstå varför utfallet skiljer sig när året har börjat.
+
+## Följ upp löpande
+
+Planen får värde först när den jämförs med bokföringen. Företaget bör gå igenom avvikelser med jämna mellanrum och uppdatera prognosen när förutsättningarna ändras.
+
+Uppgifterna om funktionen kommer från Bokix produktinformation. Bolagsrummet har inte testat budgetverktyget.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-21T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/finance-charts.jpg',
+    coverCaption: 'Illustrationsbild: Jakub Żerdzicki / Unsplash. Bilden visar inte Bokix budgetverktyg.',
+    tags: ['Bokix', 'Budget', 'Prognos', 'Ekonomi'],
+    seoDescription: 'Bokix beskriver budget och prognos inför nästa räkenskapsår. Planen behöver följas upp mot bokföringen och uppdateras när förutsättningarna ändras.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: budget och prognos', url: 'https://www.bokix.se/nyheter/budget-och-prognos' },
+      { label: 'Bokix: funktioner', url: 'https://www.bokix.se/funktioner' },
+    ],
+  },
+  {
+    id: 'news-bokix-year-end-export',
+    slug: 'bokix-exporterar-bokforingen-infor-revision-och-bokslut',
+    title: 'Bokix exporterar bokföringen inför revision och bokslut',
+    ingress: 'Underlag och bokföringsposter kan samlas i en export inför bokslut och granskning. Revisorn behöver fortfarande kunna följa varje verifikation.',
+    body: `Bokix beskriver hur bokföringen kan exporteras inför bokslut och revision. Exporten samlar bokföringsposter och underlag som revisorn eller redovisningskonsulten behöver för att granska året.
+
+## Varje post ska gå att följa
+
+En export blir användbar först när verifikationer, fakturor och kvitton går att koppla till rätt bokföringspost. Företaget bör kontrollera att underlagen är läsbara och att inga affärshändelser saknas.
+
+## Stäm av före överlämning
+
+Innan materialet lämnas vidare behöver företaget stämma av bank, moms och eventuella korrigeringar. Den som ansvarar för bokföringen har fortfarande ansvar för att uppgifterna är riktiga.
+
+Uppgifterna om exporten kommer från Bokix produktinformation. Bolagsrummet har inte testat exportfunktionen.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-22T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/paperwork-stack.jpg',
+    coverCaption: 'Illustrationsbild: Camilo Rueda López / Unsplash. Bilden visar inte Bokix bokslut.',
+    tags: ['Bokix', 'Bokslut', 'Revision', 'Bokföring'],
+    seoDescription: 'Bokix beskriver en export av bokföringen inför bokslut och revision. Underlagen behöver gå att koppla till rätt post och stämmas av före överlämning.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: exportera bokföringen', url: 'https://www.bokix.se/nyheter/exportera-bokforing' },
+      { label: 'Bokix: bokföring och fakturering', url: 'https://www.bokix.se/bokforing' },
+    ],
+  },
+  {
+    id: 'news-bokix-projects-time-reports',
+    slug: 'bokix-kopplar-projekt-och-tidrapporter-till-faktureringen',
+    title: 'Bokix kopplar projekt och tidrapporter till faktureringen',
+    ingress: 'Tid som rapporteras i ett projekt kan användas som underlag för kundfakturan. Företaget behöver kontrollera timmar, pris och vad som faktiskt ingått.',
+    body: `Bokix beskriver hur projekt och tidrapporter kan kopplas samman med faktureringen. När timmarna är rapporterade kan de ligga till grund för en faktura till kunden.
+
+## Kontrollera underlaget
+
+Tidrapporteringen behöver visa vilken tid som lagts på projektet och vem som utfört arbetet. Företaget bör kontrollera timmar, avtalat pris och vilka kostnader som får faktureras vidare.
+
+## Tydliga projekt minskar frågor
+
+En tydlig projektstruktur gör det lättare att följa vad som är fakturerat och vad som återstår. Det minskar risken att timmar glöms bort eller faktureras två gånger.
+
+Uppgifterna om arbetsflödet kommer från Bokix produktinformation. Bolagsrummet har inte testat projekt- och tidrapporteringen.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-23T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/office-collaboration.jpg',
+    coverCaption: 'Illustrationsbild: Vitaly Gariev / Unsplash. Bilden visar inte Bokix projektverktyg.',
+    tags: ['Bokix', 'Projekt', 'Tidrapport', 'Fakturering'],
+    seoDescription: 'Bokix beskriver hur projekt och tidrapporter kan kopplas till faktureringen. Timmar, pris och underlag behöver kontrolleras före utskick.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: projekt och tidrapporter', url: 'https://www.bokix.se/nyheter/projekt-och-tidrapporter' },
+      { label: 'Bokix: funktioner', url: 'https://www.bokix.se/funktioner' },
+    ],
+  },
+  {
+    id: 'news-bokix-recurring-invoices',
+    slug: 'bokix-schemalagger-aterkommande-fakturor',
+    title: 'Bokix gör det möjligt att schemalägga återkommande fakturor',
+    ingress: 'Kunder som betalar samma belopp varje månad kan få fakturan schemalagd. Företaget behöver ändå kontrollera belopp, datum och avtal.',
+    body: `Bokix beskriver hur återkommande fakturor kan schemaläggas för kunder som betalar samma belopp med jämna mellanrum. Fakturan skapas då utifrån ett upplägg i stället för att skrivas manuellt varje gång.
+
+## Avtalet styr
+
+Ett fast belopp är bara riktigt så länge avtalet och kundens förutsättningar är oförändrade. Företaget bör kontrollera belopp, momssats och faktureringsperiod innan en faktura skickas iväg.
+
+## Se över upplägget med jämna mellanrum
+
+Prisändringar, uppsägningar och ändrade leveranser påverkar faktureringen. En återkommande genomgång av de schemalagda fakturorna minskar risken att gamla belopp ligger kvar.
+
+Uppgifterna om funktionen kommer från Bokix produktinformation. Bolagsrummet har inte testat schemaläggningen.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-24T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/desk-business.jpg',
+    coverCaption: 'Illustrationsbild: Andrew Neel / Unsplash. Bilden visar inte Bokix fakturering.',
+    tags: ['Bokix', 'Fakturering', 'Återkommande fakturor', 'Avtal'],
+    seoDescription: 'Bokix beskriver schemalagda återkommande fakturor. Företaget behöver kontrollera belopp, momssats och avtal innan fakturan skickas.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: återkommande fakturor', url: 'https://www.bokix.se/nyheter/aterkommande-fakturor' },
+      { label: 'Bokix: funktioner för fakturering', url: 'https://www.bokix.se/funktioner' },
+    ],
+  },
+  {
+    id: 'news-bokix-year-end-check',
+    slug: 'bokix-samlar-en-bokslutskontroll-infor-arsskiftet',
+    title: 'Bokix samlar en bokslutskontroll inför årsskiftet',
+    ingress: 'Inför årsskiftet behöver företaget ha ordning på underlag, avstämningar och obetalda fakturor. En samlad kontroll gör det lättare att se vad som återstår.',
+    body: `Bokix beskriver en kontroll inför bokslut och årsskifte där underlag, avstämningar och öppna poster samlas. Kontrollen är ett stöd för att se vad som behöver åtgärdas innan räkenskapsåret stängs.
+
+## Vanliga punkter att gå igenom
+
+Företaget behöver bland annat stämma av bank och kassa, kontrollera obetalda kundfakturor och se till att kvitton och leverantörsfakturor finns på plats. Moms och skatt ska stämmas av mot deklarationerna.
+
+## Ansvar och deadlines
+
+Bokslut och årsredovisning följer regler och datum som beror på företagets räkenskapsår. Kontrollera aktuella krav och tidsfrister hos Skatteverket och Bolagsverket, eller med en kvalificerad rådgivare.
+
+Uppgifterna om kontrollen kommer från Bokix produktinformation. Bolagsrummet har inte testat bokslutsfunktionen.`,
+    category: 'foretagande', articleType: 'news', author: editor,
+    publishedAt: '2026-12-25T09:00:00+01:00', readingTimeMinutes: 3,
+    coverImage: '/images/money-documents.jpg',
+    coverCaption: 'Illustrationsbild: Kelly Sikkema / Unsplash. Bilden visar inte Bokix bokslut.',
+    tags: ['Bokix', 'Bokslut', 'Årsskifte', 'Bokföring'],
+    seoDescription: 'Bokix samlar en kontroll inför bokslut och årsskifte. Underlag, avstämningar och öppna poster behöver gås igenom innan räkenskapsåret stängs.',
+    isWire: true,
+    sources: [
+      { label: 'Bokix: bokslutskontroll', url: 'https://www.bokix.se/nyheter/bokslutskontroll' },
+      { label: 'Bolagsverket: årsredovisning för aktiebolag', url: 'https://bolagsverket.se/foretag/aktiebolag/arsredovisningforaktiebolag.html' },
     ],
   },
 ];

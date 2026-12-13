@@ -7,7 +7,9 @@ import { mergeArticles } from '@/lib/supabase/article-mapping';
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const articles = mergeArticles(getSeedArticles(), await getPublishedArticlesServer());
+  const now = Date.now();
+  const articles = mergeArticles(getSeedArticles(), await getPublishedArticlesServer())
+    .filter((article) => new Date(article.publishedAt).getTime() <= now);
   const latestArticleDate = articles.reduce<Date | undefined>((latest, article) => {
     const date = new Date(article.updatedAt || article.publishedAt);
     return !latest || date > latest ? date : latest;
